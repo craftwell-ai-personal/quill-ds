@@ -13,6 +13,12 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.31.14] — 2026-11-30
+
+### Changed
+- chore(deps): bump the storybook group across 1 directory with 7 updates
+- chore(deps): bump @types/react from 19.3.0 to 19.3.3 in the react group
+
 ## [1.31.13] — 2026-11-24
 
 ### Changed
