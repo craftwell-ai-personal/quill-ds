@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@/components/ui/button'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { PromptComposer, toWebAddress, type ComposerAttachment } from '../../registry/lib/prompt-composer'
+import type { ModelOption } from '../../registry/lib/model-picker'
 import { usage } from '@/usage/prompt-composer.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { DoDontPair, unlessDoDont } from './DoDont'
@@ -425,6 +426,114 @@ export const AnnouncesAttachments: Story = {
     await expect(args.onSubmit).toHaveBeenCalledWith('Compare these')
     await expect(canvas.queryByText('example.com')).toBeNull()
     await expect(status).not.toHaveTextContent('example.com removed')
+  },
+}
+
+// A made-up AI system: each model brings its own levels, and Deep has none because it always thinks its hardest.
+const EFFORT = [
+  { value: 'low', label: 'Low', description: 'Quicker, lighter answers' },
+  { value: 'medium', label: 'Medium', description: 'The usual balance' },
+  { value: 'high', label: 'High', description: 'Checks its work more, uses more credits' },
+]
+const MODELS: ModelOption[] = [
+  { value: 'quick', label: 'Quick', description: 'Fast answers, fewer credits', modes: EFFORT.slice(0, 2), defaultMode: 'medium', modesLabel: 'Effort' },
+  { value: 'balanced', label: 'Balanced', description: 'Good for most work', modes: EFFORT, defaultMode: 'medium', modesLabel: 'Effort' },
+  { value: 'deep', label: 'Deep', description: 'Thinks longer on hard problems · more credits' },
+]
+const chooseFrom = async (canvas: ReturnType<typeof within>, button: string, option: RegExp) => {
+  await userEvent.click(canvas.getByRole('button', { name: button }))
+  await userEvent.click(await within(document.body).findByRole('menuitemradio', { name: option }))
+  await popUpsGone()
+}
+
+// The whole toolbar working together. The app holds the choice and gets a model and a mode that go together.
+export const ModelAndMode: Story = {
+  args: { placeholder: 'Ask anything', onAddFiles: fn(), onAddLink: fn(), models: MODELS, onModelChange: fn() },
+  render: function Render(args) {
+    const [choice, setChoice] = React.useState<{ model: string; mode?: string }>({ model: 'balanced', mode: 'high' })
+    return (
+      <PromptComposer {...args} model={choice.model} modelMode={choice.mode}
+        onModelChange={(model, mode) => { setChoice({ model, mode }); args.onModelChange?.(model, mode) }} />
+    )
+  },
+  play: async ({ canvas, args }) => {
+    // Far right, in this order: model, mode, Send.
+    const left = (name: string) => canvas.getByRole('button', { name }).getBoundingClientRect().left
+    await expect(left('Add context')).toBeLessThan(left('Model: Balanced'))
+    await expect(left('Model: Balanced')).toBeLessThan(left('Effort: High'))
+    await expect(left('Effort: High')).toBeLessThan(left('Send'))
+
+    await chooseFrom(canvas, 'Effort: High', /Low/)
+    await expect(args.onModelChange).toHaveBeenLastCalledWith('balanced', 'low')
+    await chooseFrom(canvas, 'Effort: Low', /High/)
+    // Quick has no High, so it starts on its own default.
+    await chooseFrom(canvas, 'Model: Balanced', /Quick/)
+    await expect(args.onModelChange).toHaveBeenLastCalledWith('quick', 'medium')
+    await chooseFrom(canvas, 'Model: Quick', /Auto/)
+    await expect(args.onModelChange).toHaveBeenLastCalledWith('auto', undefined)
+    await expect(canvas.queryByRole('button', { name: /Effort/ })).toBeNull()
+    await chooseFrom(canvas, 'Model: Auto', /Balanced/)
+    await expect(canvas.getByRole('button', { name: 'Effort: Medium' })).toBeVisible()
+  },
+}
+
+// A saved choice the provider has since retired: the picker falls back to its first option, and so does the mode.
+export const UnknownModel: Story = {
+  args: { models: MODELS, model: 'retired-model', modelMode: 'high', onModelChange: fn() },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Model: Auto' })).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /Effort/ })).toBeNull()
+  },
+}
+
+export const UnknownModelWithoutAuto: Story = {
+  args: { models: MODELS, autoModel: false, model: 'retired-model', modelMode: 'high', onModelChange: fn() },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole('button', { name: 'Model: Quick' })).toBeVisible()
+    // Quick is what people see, so its modes are what they get.
+    await chooseFrom(canvas, 'Effort: Medium', /Low/)
+    await expect(args.onModelChange).toHaveBeenCalledWith('quick', 'low')
+  },
+}
+
+// The next message can go to another model, so both stay usable while an answer is being written.
+export const WorkingKeepsModel: Story = {
+  args: { status: 'working', models: MODELS, model: 'balanced', modelMode: 'medium' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'Stop' })).toBeEnabled()
+    await expect(canvas.getByRole('button', { name: 'Model: Balanced' })).toBeEnabled()
+    await expect(canvas.getByRole('button', { name: 'Effort: Medium' })).toBeEnabled()
+  },
+}
+
+export const DisabledTurnsToolbarOff: Story = {
+  args: { status: 'disabled', models: MODELS, model: 'balanced', modelMode: 'medium', onAddFiles: fn(), onAddLink: fn() },
+  play: async ({ canvas }) => {
+    for (const name of ['Add context', 'Model: Balanced', 'Effort: Medium', 'Send']) {
+      await expect(canvas.getByRole('button', { name })).toBeDisabled()
+    }
+  },
+}
+
+// A side panel's width with everything on: the chip moves above, + and Send keep their corners, and the model's name gives way.
+export const NarrowPanel: Story = {
+  args: {
+    size: 'sm', onAddFiles: fn(), onAddLink: fn(), tools: [{ id: 't1', label: 'Web search' }], onRemoveTool: fn(),
+    models: [{ ...MODELS[1], label: 'Balanced for long documents and careful research' }], model: 'balanced', modelMode: 'medium',
+  },
+  render: (args) => <div className="mx-auto w-96 max-w-full"><PromptComposer {...args} /></div>,
+  play: async ({ canvas }) => {
+    const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
+    const area = (name: string | RegExp) => canvas.getByRole('button', { name }).getBoundingClientRect()
+    const add = area('Add context')
+    const send = area('Send')
+    await expect(Math.abs((add.top + add.bottom) / 2 - (send.top + send.bottom) / 2)).toBeLessThanOrEqual(1)
+    await expect(Math.abs(area('Effort: Medium').top - area(/^Model: Balanced/).top)).toBeLessThanOrEqual(1)
+    const chip = canvas.getByText('Web search').getBoundingClientRect()
+    await expect(chip.bottom).toBeLessThanOrEqual(add.top)
+    await expect(chip.height).toBeLessThan(32) // one line, not two
+    await expect(send.right).toBeLessThanOrEqual(box.getBoundingClientRect().right)
+    await expect(box.scrollWidth).toBe(box.clientWidth)
   },
 }
 

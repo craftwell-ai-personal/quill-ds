@@ -1,7 +1,7 @@
 export const usage = {
   name: 'prompt-composer',
   kind: 'component',
-  summary: 'The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, with slots for tools, files and a model picker.',
+  summary: 'The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, and takes files, images, links and a choice of model.',
   useWhen: [
     'People type a request to an AI: an assistant page, a chat thread, a side panel, or an "ask about this" bar.',
   ],
@@ -36,6 +36,18 @@ export const usage = {
       visual: false,
     },
     {
+      id: 'pass-the-models',
+      do: 'Pass `models` with each model\'s own `modes`, and save the pair `onModelChange` gives you. The composer draws both buttons beside Send.',
+      dont: 'Put a model picker of your own in `trailing`, or send a mode the chosen model does not list. The provider rejects the request.',
+      visual: false,
+    },
+    {
+      id: 'check-files-on-your-server',
+      do: 'Upload what `onAddFiles` gives you, set each attachment\'s `state`, and check size and type again on your server.',
+      dont: 'Rely on `fileAccept` to keep a file out. It only filters the system file window, and dropped files skip it.',
+      visual: false,
+    },
+    {
       id: 'mark-ai-tools-not-files',
       do: 'Show active AI tools (Analyze data, Web search) as chips with the mark, and attached files as neutral file chips.',
       dont: 'Put the AI mark on attached files — the files are the person\'s, not the AI\'s.',
@@ -66,6 +78,10 @@ export const usage = {
     'While working, the send button becomes "Stop" and keeps focus position; the edge animation stops under reduced motion.',
     'Errors are announced with `role="alert"` under the box.',
     'The `/` and `@` menu: Arrow Up and Down move through the options, Enter picks one, and Escape closes the menu without changing the text. Focus stays in the box; the active option is announced through `aria-activedescendant`.',
+    'The + button is named "Add context" and opens a menu with a row for each thing your app accepts. After a file, image or link is added, focus goes to the text box; Escape returns it to the + button.',
+    'The link field says what is wrong in words, "Enter a web address, like example.com", and is announced with `role="alert"`.',
+    'An attachment that is added, fails or is removed is announced once. Percentages are not, so an upload does not keep interrupting.',
+    'The model and mode buttons are named with their current value ("Model: Balanced", "Effort: Medium").',
     'The notebook word count is visible text, not a live region, so a screen reader is not interrupted after every word.',
   ],
   tokens: ['--ai-from', '--ai-via', '--ai-to', '--background', '--line-control', '--line-soft', '--input', '--ring', '--muted-foreground', '--card', '--primary', '--primary-foreground', '--destructive'],

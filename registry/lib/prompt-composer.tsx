@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/attachment'
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ModelModePicker, ModelPicker, modeFor, type ModelOption } from '@/components/ui/model-picker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
@@ -65,6 +66,14 @@ export type PromptComposerProps = {
   onAddLink?: (url: string) => void
   /** Enables the drop target. */
   onFilesDropped?: (files: File[]) => void
+  /** The models your AI system offers, each with its own modes. Draws the model and mode buttons beside Send. */
+  models?: ModelOption[]
+  /** The option above the list, "Auto" by default; false leaves it out. */
+  autoModel?: ModelOption | false
+  model?: string
+  modelMode?: string
+  /** Called for either button, always with a mode the model accepts, or none when it has no modes. */
+  onModelChange?: (model: string, modelMode?: string) => void
   /** Active AI tools, shown as chips with the mark. */
   tools?: ComposerTool[]
   onRemoveTool?: (id: string) => void
@@ -79,6 +88,10 @@ export type PromptComposerProps = {
   ref?: React.Ref<HTMLTextAreaElement>
   className?: string
 }
+
+/** The attachment and model settings, for a block that draws the composer for you and passes these on. */
+export type ComposerSettings = Pick<PromptComposerProps,
+  'attachments' | 'onRemoveAttachment' | 'onAddFiles' | 'fileAccept' | 'onAddLink' | 'models' | 'autoModel' | 'model' | 'modelMode' | 'onModelChange'>
 
 /** The web address someone typed, with https:// added when they left it out. Null for anything that is not http or https. */
 export function toWebAddress(text: string): string | null {
@@ -241,11 +254,12 @@ function AddContext({ onAddFiles, fileAccept, onAddLink, disabled, textareaRef }
 }
 
 // Controlled use: when you pass `value`, clear it yourself in `onSubmit`; the composer only empties its own state when uncontrolled.
-/** The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, with slots for tools, files and a model picker. */
+/** The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, and takes files, images, links and a choice of model. */
 export function PromptComposer({
   onSubmit, onStop, value, defaultValue = '', onValueChange, status = 'idle', error,
   size = 'lg', label = 'Message', placeholder, onMic, leading, trailing, className,
   attachments, onRemoveAttachment, onAddFiles, fileAccept, onAddLink, onFilesDropped, tools, onRemoveTool,
+  models, autoModel, model, modelMode, onModelChange,
   commands, onCommand, variant = 'default', autoFocus, ref,
 }: PromptComposerProps) {
   const [inner, setInner] = React.useState(defaultValue)
@@ -260,6 +274,9 @@ export function PromptComposer({
   const [dragging, setDragging] = React.useState(false)
   const receiveDrop = onFilesDropped ?? (onAddFiles ? (files: File[]) => { if (files.length) onAddFiles(files, 'file') } : undefined)
   const dropTarget = receiveDrop && !disabled
+  const hasModels = Boolean(models?.length)
+  // The model people see. With no Auto, the picker shows its first model for a value it does not know.
+  const currentModel = models?.find((m) => m.value === model) ?? (autoModel === false ? models?.[0] : undefined)
   const waiting = attachments?.some((a) => a.state === 'uploading' || a.state === 'processing') ?? false
   const [seenAttachments, setSeenAttachments] = React.useState(attachments)
   const [removedId, setRemovedId] = React.useState<string>()
@@ -454,43 +471,62 @@ export function PromptComposer({
                 : size === 'lg' ? 'min-h-16 px-4 pt-3.5 text-base md:text-base' : 'min-h-touch px-3 pt-2.5 text-sm md:text-sm',
             )}
           />
-          <div className={cn('flex items-center gap-1.5', size === 'lg' ? 'px-2.5 pb-2.5' : 'px-1.5 pb-1.5')}>
-            <AddContext onAddFiles={onAddFiles} fileAccept={fileAccept} onAddLink={onAddLink} disabled={disabled} textareaRef={textareaRef} />
-            {leading}
-            {tools?.map((t) => (
-              <span key={t.id} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-card pr-1 pl-2 text-xs font-semibold text-foreground">
-                <AiMark size="icon-xs" />
-                {t.label}
-                {onRemoveTool ? (
-                  <button type="button" aria-label={`Turn off ${t.label}`} onClick={() => onRemoveTool(t.id)}
-                    className="grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50">
-                    <Icon name="close" className="size-icon-xs" />
-                  </button>
+          <div className="@container">
+            <div className={cn('flex flex-wrap items-end gap-1.5', size === 'lg' ? 'px-2.5 pb-2.5' : 'px-1.5 pb-1.5')}>
+              <div className="flex shrink-0 items-center gap-1.5 empty:hidden">
+                <AddContext onAddFiles={onAddFiles} fileAccept={fileAccept} onAddLink={onAddLink} disabled={disabled} textareaRef={textareaRef} />
+                {leading}
+              </div>
+              {tools?.length ? (
+                // Under 448px there is no room beside a model name, so the chips take a row above and + keeps its corner.
+                <div className={cn('flex min-h-8 min-w-0 flex-wrap items-center gap-1.5', hasModels ? '-order-1 basis-full @md:order-none @md:flex-1' : 'flex-1')}>
+                  {tools.map((t) => (
+                    <span key={t.id} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-card pr-1 pl-2 text-xs font-semibold whitespace-nowrap text-foreground">
+                      <AiMark size="icon-xs" />
+                      {t.label}
+                      {onRemoveTool ? (
+                        <button type="button" aria-label={`Turn off ${t.label}`} onClick={() => onRemoveTool(t.id)}
+                          className="grid size-5 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50">
+                          <Icon name="close" className="size-icon-xs" />
+                        </button>
+                      ) : null}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+              {/* flex-1 when narrow, so a long model name is cut to the space left instead of dropping to a second line. */}
+              <div className={cn('ml-auto flex min-w-0 items-center justify-end gap-1.5', hasModels && 'flex-1 @md:flex-initial')}>
+                {trailing}
+                {models?.length ? (
+                  <div className="mr-0.5 flex min-w-0 items-center gap-0.5">
+                    <ModelPicker models={models} auto={autoModel} value={model ?? ''} disabled={disabled}
+                      onValueChange={(next) => onModelChange?.(next, modeFor(models.find((m) => m.value === next), modelMode))} />
+                    <ModelModePicker model={currentModel} value={modelMode} disabled={disabled}
+                      onValueChange={(next) => { if (currentModel) onModelChange?.(currentModel.value, next) }} />
+                  </div>
                 ) : null}
-              </span>
-            ))}
-            <span className="flex-1" />
-            {trailing}
-            {notebook ? (
-              // Plain text, not a live region: announcing every word as it is typed is noise.
-              <span className="text-xs text-muted-foreground tabular-nums">
-                {wordCount === 1 ? '1 word' : `${wordCount} words`}
-              </span>
-            ) : null}
-            {working ? (
-              <Button type="button" size="icon" className="rounded-full" aria-label="Stop" onClick={onStop}>
-                <Icon name="stop" />
-              </Button>
-            ) : !hasText && onMic ? (
-              <Button type="button" size="icon" variant="ghost" className="rounded-full" aria-label="Dictate" onClick={onMic} disabled={disabled}>
-                {/* quill-check: allow icon-size — the mic glyph is drawn larger than the Button's 16px icons (approved 2026-10-02) */}
-                <Icon name="mic" className="size-icon-xl" />
-              </Button>
-            ) : (
-              <Button type="button" size="icon" className="rounded-full" aria-label="Send" onClick={submit} disabled={!hasText || disabled || waiting}>
-                <Icon name="arrow_upward" />
-              </Button>
-            )}
+                {notebook ? (
+                  // Plain text, not a live region: announcing every word as it is typed is noise.
+                  <span className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+                    {wordCount === 1 ? '1 word' : `${wordCount} words`}
+                  </span>
+                ) : null}
+                {working ? (
+                  <Button type="button" size="icon" className="rounded-full" aria-label="Stop" onClick={onStop}>
+                    <Icon name="stop" />
+                  </Button>
+                ) : !hasText && onMic ? (
+                  <Button type="button" size="icon" variant="ghost" className="rounded-full" aria-label="Dictate" onClick={onMic} disabled={disabled}>
+                    {/* quill-check: allow icon-size — the mic glyph is drawn larger than the Button's 16px icons (approved 2026-10-02) */}
+                    <Icon name="mic" className="size-icon-xl" />
+                  </Button>
+                ) : (
+                  <Button type="button" size="icon" className="rounded-full" aria-label="Send" onClick={submit} disabled={!hasText || disabled || waiting}>
+                    <Icon name="arrow_upward" />
+                  </Button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </div>
