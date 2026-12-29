@@ -13,7 +13,7 @@ const STARTERS = [
   { title: 'Find', detail: 'Tasks due soon', prompt: 'Find tasks due soon' },
 ]
 
-/** An AI assistant's start page — a soft AI glow, a greeting, the large composer with Ask/Agent modes, and starter cards. */
+/** An AI assistant's start page — a soft AI glow, a greeting, the large composer, and starter cards. */
 export function AiHome({
   greeting = 'What should we work on?',
   starters = STARTERS,
@@ -48,10 +48,7 @@ export function AiHome({
               <Icon name="add" />
             </Button>
           ) : null}
-          modes={[
-            { value: 'ask', label: 'Ask', ai: true, placeholder: 'Ask anything. Type / for skills, @ to add context' },
-            { value: 'agent', label: 'Agent', icon: <Icon name="person" />, placeholder: 'What should your agent take on?' },
-          ]}
+          placeholder="Ask anything. Type / for skills, @ to add context"
         />
       </div>
       <SuggestedPrompts

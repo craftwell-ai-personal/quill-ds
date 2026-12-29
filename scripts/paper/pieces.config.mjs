@@ -52,15 +52,13 @@ export const CONFIG = {
   'ai-thinking': { include: ['components-aithinking--done', 'components-aithinking--done-without-steps'] },
   citations: { include: ['components-citations--sources-list', 'components-citations--one-source', 'components-citations--long-title-no-label'] },
   'model-picker': { include: ['components-modelpicker--without-auto'] },
-  'prompt-composer': { max: 10, staged: true, include: ['components-promptcomposer--working', 'components-promptcomposer--disabled', 'components-promptcomposer--error-state', 'components-promptcomposer--with-mic', 'components-promptcomposer--with-attachments', 'components-promptcomposer--with-modes', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook'] },
+  'prompt-composer': { max: 10, staged: true, include: ['components-promptcomposer--working', 'components-promptcomposer--disabled', 'components-promptcomposer--error-state', 'components-promptcomposer--with-mic', 'components-promptcomposer--with-attachments', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook'] },
   'question-card': { include: ['components-questioncard--free-text-row', 'components-questioncard--no-skip-callback-hides-the-button', 'components-questioncard--no-options', 'components-questioncard--outcome-is-announced', 'components-questioncard--recommended-is-the-stock-tag'] },
   'suggested-prompts': { include: ['components-suggestedprompts--cards', 'components-suggestedprompts--list'] },
   'ai-chat': { include: ['patterns-ai-ai-chat--app-conversation', 'patterns-ai-ai-chat--own-sidebar', 'patterns-ai-ai-chat--no-sidebar', 'patterns-ai-ai-chat--agent-pieces-in-one-thread'] },
   'ai-side-panel': { include: ['patterns-ai-ai-side-panel--no-scope', 'patterns-ai-ai-side-panel--empty-app-thread'] },
   // not `history-in-the-panel`: its play ends on a different chat in a built Storybook than in the dev server,
   // so it is not one stable picture (found when the daily job's static build disagreed with a local sync)
-  // ai-home's Agent tab is reached by a play; Phone is left out, the same page at phone width needs a phone-sized window
-  'ai-home': { include: ['patterns-ai-ai-home--agent-tab'] },
 
   // ---- the five pieces of the first spike keep their hand-picked stories where the rule differs
   // every other story of these four asserts something with a play function; these are the states worth drawing

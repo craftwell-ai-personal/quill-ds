@@ -6,7 +6,6 @@ import { PromptComposer } from '../../registry/lib/prompt-composer'
 import { usage } from '@/usage/prompt-composer.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { DoDontPair, unlessDoDont } from './DoDont'
-import { Icon } from '@/components/ui/icon'
 
 const meta = {
   title: 'Components / PromptComposer',
@@ -190,64 +189,14 @@ export const WithAttachments: Story = {
   },
 }
 
-export const WithModes: Story = {
-  args: {
-    modes: [
-      { value: 'ask', label: 'Ask', ai: true, placeholder: 'Ask anything. Type / for skills, @ to add context' },
-      { value: 'agent', label: 'Agent', icon: <Icon name="person" />, placeholder: 'What should your agent take on?' },
-    ],
-    onModeChange: fn(),
-  },
-  play: async ({ canvas, args }) => {
-    await expect(canvas.getByRole('tab', { name: 'Ask', selected: true })).toBeVisible()
-    // A non-AI mode shows its own icon (the person for Agent); the AI mode shows the mark.
-    await expect(canvas.getByRole('tab', { name: 'Agent' }).querySelector('svg')).not.toBeNull()
-    await userEvent.click(canvas.getByRole('tab', { name: 'Agent' }))
-    await expect(args.onModeChange).toHaveBeenCalledWith('agent')
-    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder', 'What should your agent take on?')
-  },
-}
-
-export const TabsTurnedOff: Story = {
-  args: {
-    showModes: false,
-    modes: [
-      { value: 'ask', label: 'Ask', ai: true },
-      { value: 'agent', label: 'Agent', icon: <Icon name="person" /> },
-    ],
-  },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('tablist')).toBeNull()
-    await expect(canvas.getByRole('textbox', { name: 'Message' })).toBeVisible()
-  },
-}
-
 // Pins the approved sketch's shape: Quill's radius scale is larger than Tailwind's default
 // (xl = 16px, 2xl = 24px), and shipping 2xl made the box visibly rounder than approved.
 export const MatchesApprovedShape: Story = {
-  args: {
-    modes: [
-      { value: 'ask', label: 'Ask', ai: true },
-      { value: 'agent', label: 'Agent', icon: <Icon name="person" /> },
-    ],
-  },
   play: async ({ canvas }) => {
     const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
     await expect(getComputedStyle(box).borderTopLeftRadius).toBe('16px')
-    const tab = canvas.getByRole('tab', { name: 'Ask' })
-    await expect(getComputedStyle(tab).borderTopLeftRadius).toBe('8px')
-    // The selected tab flares into the box: no bottom border of its own (its ends used to poke past the base), and a
-    // curved piece at each base corner where its sides meet the box edge. Unselected tabs have neither.
-    await expect(getComputedStyle(tab).borderBottomWidth).toBe('0px')
-    await expect(tab.querySelectorAll('[data-slot="tab-fillet"]')).toHaveLength(2)
-    // An unselected tab still reads as a tab: a subtle muted fill with the same 8px top corners,
-    // plus a hairline outline, because the fill alone vanishes on the dark themes.
-    const other = canvas.getByRole('tab', { name: 'Agent' })
-    await expect(getComputedStyle(other).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
-    await expect(getComputedStyle(other).borderTopLeftRadius).toBe('8px')
-    await expect(getComputedStyle(other).borderTopWidth).toBe('1px')
-    await expect(getComputedStyle(other).borderBottomWidth).toBe('0px')
-    await expect(other.querySelectorAll('[data-slot="tab-fillet"]')).toHaveLength(0)
+    // The box stands alone: nothing sits on its top edge.
+    await expect(canvas.queryByRole('tablist')).toBeNull()
   },
 }
 

@@ -31,10 +31,11 @@ export const Default: Story = {
     await expect(heading.querySelector('svg')).toBeNull()
     await expect(getComputedStyle(heading).fontSize).toBe('24px')
     await expect(getComputedStyle(heading).fontFamily).toMatch(/Fraunces/)
-    // The toolbar carries the + menu and the mic, as in the sketch; the Agent tab has its icon.
+    // The toolbar carries the + menu and the mic, and no tabs sit above the box.
     await expect(canvas.getByRole('button', { name: 'Add files or context' })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Dictate' })).toBeVisible()
-    await expect(canvas.getByRole('tab', { name: 'Agent' }).querySelector('svg')).not.toBeNull()
+    await expect(canvas.queryByRole('tablist')).toBeNull()
+    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder', 'Ask anything. Type / for skills, @ to add context')
     // The composer takes its full max-w-2xl (672px) once the page is wider than that.
     const composer = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
     await expect(composer.getBoundingClientRect().width).toBeCloseTo(672, 0)
@@ -42,17 +43,6 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole('button', { name: /Plan my week/ }))
     await expect(textbox).toHaveValue('Plan my week around my meetings')
     await expect(textbox).toHaveFocus() // the starter fills the box and hands it the cursor
-  },
-}
-
-// The same page with the Agent tab chosen: its own placeholder, and the selected tab's curves sit over Ask.
-export const AgentTab: Story = {
-  parameters: { viewport: { options: VIEWPORTS } },
-  globals: { viewport: { value: 'desktop', isRotated: false } },
-  play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole('tab', { name: 'Agent' }))
-    await expect(canvas.getByRole('tab', { name: 'Agent', selected: true })).toBeVisible()
-    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveAttribute('placeholder', 'What should your agent take on?')
   },
 }
 

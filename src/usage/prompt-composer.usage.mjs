@@ -59,12 +59,6 @@ export const usage = {
       dont: 'Use the notebook for quick questions or a help widget — its ruled page reads as "write at length".',
       visual: false,
     },
-    {
-      id: 'tabs-on-off',
-      do: 'Give each mode its own icon (`icon`) — the AI mode uses `ai: true` for the mark — and use `showModes={false}` to hide the tabs where a page has only one mode.',
-      dont: 'Remove the `modes` list just to hide the tabs; that also drops each mode\'s placeholder.',
-      visual: false,
-    },
   ],
   a11y: [
     'The text box has an accessible name (`label`, default "Message").',
@@ -72,7 +66,6 @@ export const usage = {
     'While working, the send button becomes "Stop" and keeps focus position; the edge animation stops under reduced motion.',
     'Errors are announced with `role="alert"` under the box.',
     'The `/` and `@` menu: Arrow Up and Down move through the options, Enter picks one, and Escape closes the menu without changing the text. Focus stays in the box; the active option is announced through `aria-activedescendant`.',
-    'Mode tabs (Ask, Agent) are a `tablist` of `tab` buttons named by their label, with the selected one marked `aria-selected`; Tab reaches them and Enter or Space switches mode.',
     'The notebook word count is visible text, not a live region, so a screen reader is not interrupted after every word.',
   ],
   tokens: ['--ai-from', '--ai-via', '--ai-to', '--background', '--line-control', '--line-soft', '--input', '--ring', '--muted-foreground', '--card', '--primary', '--primary-foreground', '--destructive'],

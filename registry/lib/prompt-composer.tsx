@@ -14,45 +14,8 @@ export type ComposerStatus = 'idle' | 'working' | 'disabled' | 'error'
 // gap and is far shorter than a deliberate second Enter to send.
 const IME_SETTLE_MS = 100
 
-// The selected tab flares into the box: at each base corner a small piece draws an inward curve (CURVE, 8px, the size
-// of the tab's own top corners) in place of the hard T where the tab's side meets the box's top edge. The curve is a ring the
-// edge's 1px thickness, centred on the tab's side and the box's top edge so it continues both without a step,
-// coloured from the tab side's colour into the box edge's, with the page showing inside it and the field colour
-// outside it (which hides the straight edge and side it replaces). The edge is 1px, not 1.5: Chrome and Firefox
-// draw a 1.5px border at 1px, so a 1.5px curve looked thicker than the lines it joins.
-// A fixed size, not the large-radius token: apps installed through the CLI never receive that variable.
-const CURVE = '0.5rem'
-const EDGE_A = 'color-mix(in oklab, var(--ai-from) 55%, var(--ai-text-from))'
-const EDGE_REST = (c: string) => `color-mix(in oklab, ${c} 45%, var(--line-control))`
-function filletStyle(side: 'left' | 'right', lit: boolean, notebook: boolean): React.CSSProperties {
-  const [a, b, c] = lit ? [EDGE_A, 'var(--ai-via)', 'var(--ai-to)'] : [EDGE_REST(EDGE_A), EDGE_REST('var(--ai-via)'), EDGE_REST('var(--ai-to)')]
-  // The tabs sit near the start of the box's 115deg gradient; the notebook box has a plain border instead.
-  const box = notebook ? (lit ? 'var(--ring)' : 'var(--input)') : `color-mix(in oklab, ${a} 75%, ${b})`
-  const tabSide = side === 'left' ? `color-mix(in oklab, ${a} 70%, ${b})` : `color-mix(in oklab, ${c} 70%, ${b})`
-  const at = side === 'left' ? '0 0' : '100% 0'
-  const ring = side === 'left'
-    ? `conic-gradient(from 90deg at ${at}, ${tabSide}, ${box} 90deg)`
-    : `conic-gradient(from 180deg at ${at}, ${box}, ${tabSide} 90deg)`
-  const size = `calc(${CURVE} + 1px)`
-  return {
-    position: 'absolute',
-    bottom: 0,
-    [side]: `calc(-1 * ${size})`,
-    width: size,
-    height: size,
-    pointerEvents: 'none',
-    // The ring runs from CURVE to CURVE + 1px; each side softens over half a pixel centred on its edge.
-    background: `radial-gradient(circle at ${at}, transparent calc(${CURVE} + 0.75px), var(--background) calc(${CURVE} + 1.25px)), ${ring}`,
-    // A mask reads only opacity, so any solid colour works; currentColor keeps raw colours out of shipped code.
-    mask: `radial-gradient(circle at ${at}, transparent calc(${CURVE} - 0.25px), currentColor calc(${CURVE} + 0.25px))`,
-  }
-}
-
 export type ComposerAttachment = { id: string; name: string; meta?: string; kind?: string } // kind: 'PDF', 'CSV'… shown on the thumb
 export type ComposerTool = { id: string; label: string }
-
-// ai: the tab shows the AI mark. icon: any other mode's own icon (e.g. a person for Agent); ignored when ai is set.
-export type ComposerMode = { value: string; label: string; placeholder?: string; ai?: boolean; icon?: React.ReactNode }
 export type ComposerCommand = { value: string; label: string; description?: string; trigger: '/' | '@'; ai?: boolean }
 
 export type PromptComposerProps = {
@@ -76,11 +39,6 @@ export type PromptComposerProps = {
   /** Active AI tools, shown as chips with the mark. */
   tools?: ComposerTool[]
   onRemoveTool?: (id: string) => void
-  /** Mode tabs above the box (Ask, Agent…); the selected tab shares the AI edge. */
-  modes?: ComposerMode[]
-  showModes?: boolean // false hides the tabs without removing the modes; default true
-  mode?: string
-  onModeChange?: (value: string) => void
   /** Items for the `/` and `@` menu. Picking one inserts `${trigger}${value} ` and calls onCommand. */
   commands?: ComposerCommand[]
   onCommand?: (command: ComposerCommand) => void
@@ -99,7 +57,7 @@ export function PromptComposer({
   onSubmit, onStop, value, defaultValue = '', onValueChange, status = 'idle', error,
   size = 'lg', label = 'Message', placeholder, onMic, leading, trailing, className,
   attachments, onRemoveAttachment, onFilesDropped, tools, onRemoveTool,
-  modes, showModes = true, mode, onModeChange, commands, onCommand, variant = 'default', autoFocus, ref,
+  commands, onCommand, variant = 'default', autoFocus, ref,
 }: PromptComposerProps) {
   const [inner, setInner] = React.useState(defaultValue)
   const text = value ?? inner
@@ -112,12 +70,6 @@ export function PromptComposer({
   const errorId = React.useId()
   const [dragging, setDragging] = React.useState(false)
   const dropTarget = onFilesDropped && !disabled
-
-  const [innerMode, setInnerMode] = React.useState(modes?.[0]?.value)
-  const currentMode = mode ?? innerMode
-  const activeMode = modes?.find((m) => m.value === currentMode)
-  // The selected tab lights with the box; :focus-within cannot reach a sibling, so track focus.
-  const [focused, setFocused] = React.useState(false)
 
   const match = /(^|\s)([/@])([\w-]*)$/.exec(text)
   const trigger = match?.[2] as '/' | '@' | undefined
@@ -230,50 +182,6 @@ export function PromptComposer({
             </CommandList>
           </Command>
         ) : null}
-        {showModes && modes?.length ? (
-          // pl-6 (24px) = the box's 16px corner + the tab's 8px base curve, so the curve meets the box's straight edge.
-          <div role="tablist" aria-label="Mode" className="relative z-raised -mb-px flex gap-0.5 pl-6">
-            {modes.map((m) => {
-              const selected = m.value === currentMode
-              return (
-                <button
-                  key={m.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  data-lit={selected && focused ? '' : undefined}
-                  onClick={() => { if (mode === undefined) setInnerMode(m.value); onModeChange?.(m.value) }}
-                  // ai-edge's border shorthand outranks a border-b-0 class, which left a thin gradient bottom border
-                  // whose ends poked out past the tab's base; an inline width always wins.
-                  style={selected ? { borderBottomWidth: 0 } : undefined}
-                  className={cn(
-                    // Without outline-hidden a keyboard-focused tab drew the browser's own focus ring, not Quill's. Inset, so the
-                    // ring stays inside the tab and does not lay a bar across the box edge the tab joins.
-                    'relative inline-flex items-center gap-1.5 rounded-t-lg px-3.5 pt-1.5 pb-2 text-sm font-semibold outline-hidden focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ring/50',
-                    // The selected tab shares the AI edge; the after: strip covers the box's top
-                    // edge under it so tab and box read as one shape (approved 2026-10-02). z-raised keeps its
-                    // base curves above a neighbouring tab, which would otherwise paint over the right one.
-                    selected
-                      ? 'z-raised ai-edge text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-background'
-                      // Unselected tabs keep a subtle muted fill and a hairline outline so they still
-                      // read as tabs (the fill alone vanishes on the dark themes), and stop 1px short
-                      // so the box's gradient edge runs in front of them; only the selected tab joins the box.
-                      : 'mb-px border border-b-0 border-border bg-muted text-muted-foreground hover:text-foreground',
-                  )}
-                >
-                  {selected ? (
-                    <>
-                      <span aria-hidden data-slot="tab-fillet" style={filletStyle('left', focused, notebook)} />
-                      <span aria-hidden data-slot="tab-fillet" style={filletStyle('right', focused, notebook)} />
-                    </>
-                  ) : null}
-                  {m.ai ? <AiMark size="icon-lg" /> : m.icon ? <span aria-hidden className="inline-grid size-4.5 place-items-center [&>svg]:size-4.5">{m.icon}</span> : null}
-                  {m.label}
-                </button>
-              )
-            })}
-          </div>
-        ) : null}
         <div
           data-slot="prompt-composer"
           data-size={size}
@@ -318,10 +226,8 @@ export function PromptComposer({
             aria-invalid={status === 'error' || undefined}
             aria-describedby={status === 'error' && error ? errorId : undefined}
             disabled={disabled}
-            placeholder={activeMode?.placeholder ?? placeholder}
+            placeholder={placeholder}
             ref={setTextareaRef}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onCompositionStart={() => { composingRef.current = true }}
