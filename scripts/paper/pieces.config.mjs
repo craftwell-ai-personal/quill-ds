@@ -51,8 +51,21 @@ export const CONFIG = {
   'ai-popover': { include: ['components-aipopover--empty-suggestion', 'components-aipopover--opens-from-a-button'] },
   'ai-thinking': { include: ['components-aithinking--done', 'components-aithinking--done-without-steps'] },
   citations: { include: ['components-citations--sources-list', 'components-citations--one-source', 'components-citations--long-title-no-label'] },
-  'model-picker': { include: ['components-modelpicker--without-auto'] },
-  'prompt-composer': { max: 10, staged: true, include: ['components-promptcomposer--working', 'components-promptcomposer--disabled', 'components-promptcomposer--error-state', 'components-promptcomposer--with-mic', 'components-promptcomposer--with-attachments', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook'] },
+  attachment: { include: ['components-attachment--link', 'components-attachment--uploading', 'components-attachment--failed'] },
+  'model-picker': {
+    include: ['components-modelpicker--without-auto', 'components-modelpicker--grouped-by-provider', 'components-modelpicker--mode-menu'],
+    open: { click: 'button[aria-label^="Effort"]', stories: ['components-modelpicker--mode-menu'] },
+  },
+  'prompt-composer': {
+    max: 13,
+    staged: true,
+    include: [
+      'components-promptcomposer--working', 'components-promptcomposer--disabled', 'components-promptcomposer--error-state', 'components-promptcomposer--with-mic',
+      'components-promptcomposer--with-attachments', 'components-promptcomposer--attachment-types-and-states', 'components-promptcomposer--add-context-menu',
+      'components-promptcomposer--model-and-mode', 'components-promptcomposer--narrow-panel', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook',
+    ],
+    open: { click: 'button[aria-label="Add context"]', stories: ['components-promptcomposer--add-context-menu'] },
+  },
   'question-card': { include: ['components-questioncard--free-text-row', 'components-questioncard--no-skip-callback-hides-the-button', 'components-questioncard--no-options', 'components-questioncard--outcome-is-announced', 'components-questioncard--recommended-is-the-stock-tag'] },
   'suggested-prompts': { include: ['components-suggestedprompts--cards', 'components-suggestedprompts--list'] },
   'ai-chat': { include: ['patterns-ai-ai-chat--app-conversation', 'patterns-ai-ai-chat--own-sidebar', 'patterns-ai-ai-chat--no-sidebar', 'patterns-ai-ai-chat--agent-pieces-in-one-thread'] },

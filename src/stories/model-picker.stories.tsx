@@ -56,6 +56,7 @@ export const InTheComposer: Story = {
 }
 // Choosing is the whole job of the menu, so it closes once a choice is made.
 export const ClosesOnChoice: Story = {
+  tags: ['!autodocs'],
   play: async ({ canvas, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Model: Auto' }))
     const page = within(document.body)
@@ -119,6 +120,7 @@ export const ModeMenu: Story = {
 }
 
 export const NoModesDrawsNothing: Story = {
+  tags: ['!autodocs'],
   parameters: { controls: { disable: true } },
   render: () => (
     <div data-testid="host">

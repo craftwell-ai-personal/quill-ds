@@ -249,6 +249,7 @@ export const AddContextMenu: Story = {
 }
 
 export const OnlyLinks: Story = {
+  tags: ['!autodocs'],
   args: { onAddLink: fn() },
   play: async ({ canvas, canvasElement }) => {
     const menu = await openAddMenu(canvas)
@@ -261,6 +262,7 @@ export const OnlyLinks: Story = {
 }
 
 export const NothingToAddDrawsNoButton: Story = {
+  tags: ['!autodocs'],
   play: async ({ canvas }) => {
     await expect(canvas.queryByRole('button', { name: 'Add context' })).toBeNull()
   },
@@ -268,6 +270,7 @@ export const NothingToAddDrawsNoButton: Story = {
 
 // The address is checked before the app sees it: only http and https pass, so a script or a file path never gets through.
 export const LinkRules: Story = {
+  tags: ['!autodocs'],
   parameters: { controls: { disable: true } },
   play: async () => {
     await expect(toWebAddress('example.com')).toBe('https://example.com/')
@@ -295,6 +298,7 @@ const openLinkField = async (canvas: ReturnType<typeof within>) => {
 }
 
 export const AddsALink: Story = {
+  tags: ['!autodocs'],
   args: { onAddLink: fn() },
   play: async ({ canvas, args }) => {
     await userEvent.type(await openLinkField(canvas), 'example.com{Enter}')
@@ -310,6 +314,7 @@ export const AddsALink: Story = {
 }
 
 export const InvalidLink: Story = {
+  tags: ['!autodocs'],
   args: { onAddLink: fn() },
   play: async ({ canvas, args }) => {
     const page = within(document.body)
@@ -329,6 +334,7 @@ export const InvalidLink: Story = {
 }
 
 export const PicksTheSameFileTwice: Story = {
+  tags: ['!autodocs'],
   args: { onAddFiles: fn(), fileAccept: '.pdf,.csv' },
   play: async ({ canvas, canvasElement, args }) => {
     const [fileInput, imageInput] = canvasElement.querySelectorAll<HTMLInputElement>('input[type="file"]')
@@ -347,6 +353,7 @@ export const PicksTheSameFileTwice: Story = {
 }
 
 export const SendWaitsForUploads: Story = {
+  tags: ['!autodocs'],
   args: {
     size: 'sm', defaultValue: 'Summarize this', onAddFiles: fn(), onRemoveAttachment: fn(),
     attachments: [{ id: 'a1', name: 'research-notes.docx', state: 'uploading', meta: 'Uploading 64%' }],
@@ -363,6 +370,7 @@ export const SendWaitsForUploads: Story = {
 }
 
 export const LongNameKeepsRemove: Story = {
+  tags: ['!autodocs'],
   args: {
     size: 'sm', onRemoveAttachment: fn(),
     attachments: [{ id: 'a1', name: `${'quarterly-board-report-'.repeat(5)}.pdf`, kind: 'PDF', meta: '2.4 MB' }],
@@ -379,6 +387,7 @@ export const LongNameKeepsRemove: Story = {
 }
 
 export const DropGoesToAddFiles: Story = {
+  tags: ['!autodocs'],
   args: { onAddFiles: fn() },
   play: async ({ canvas, args }) => {
     const target = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
@@ -393,6 +402,7 @@ export const DropGoesToAddFiles: Story = {
 
 // A working example: the app keeps the list, and the composer says once what was added, failed or removed.
 export const AnnouncesAttachments: Story = {
+  tags: ['!autodocs'],
   parameters: { controls: { disable: true } },
   render: function Render(args) {
     const [attachments, setAttachments] = React.useState<ComposerAttachment[]>([{ id: 'deck', name: 'Q3 board deck.pdf', kind: 'PDF', state: 'uploading' }])
@@ -468,6 +478,7 @@ export const ModelAndMode: Story = {
 
 // A saved choice the provider has since retired: the picker falls back to its first option, and so does the mode.
 export const UnknownModel: Story = {
+  tags: ['!autodocs'],
   args: { models: MODELS, model: 'retired-model', modelMode: 'high', onModelChange: fn() },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Model: Auto' })).toBeVisible()
@@ -476,6 +487,7 @@ export const UnknownModel: Story = {
 }
 
 export const UnknownModelWithoutAuto: Story = {
+  tags: ['!autodocs'],
   args: { models: MODELS, autoModel: false, model: 'retired-model', modelMode: 'high', onModelChange: fn() },
   play: async ({ canvas, args }) => {
     await expect(canvas.getByRole('button', { name: 'Model: Quick' })).toBeVisible()
@@ -487,6 +499,7 @@ export const UnknownModelWithoutAuto: Story = {
 
 // The next message can go to another model, so both stay usable while an answer is being written.
 export const WorkingKeepsModel: Story = {
+  tags: ['!autodocs'],
   args: { status: 'working', models: MODELS, model: 'balanced', modelMode: 'medium' },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('button', { name: 'Stop' })).toBeEnabled()
@@ -496,6 +509,7 @@ export const WorkingKeepsModel: Story = {
 }
 
 export const DisabledTurnsToolbarOff: Story = {
+  tags: ['!autodocs'],
   args: { status: 'disabled', models: MODELS, model: 'balanced', modelMode: 'medium', onAddFiles: fn(), onAddLink: fn() },
   play: async ({ canvas }) => {
     for (const name of ['Add context', 'Model: Balanced', 'Effort: Medium', 'Send']) {

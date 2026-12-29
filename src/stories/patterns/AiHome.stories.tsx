@@ -56,6 +56,7 @@ export const Default: Story = {
 const onAdd = fn()
 // A + that opens something of your own, such as an app library. It steps aside once the composer has a + menu.
 export const OnAddStillWorks: Story = {
+  tags: ['!autodocs'],
   parameters: { controls: { disable: true } },
   render: () => <AiHome onAdd={onAdd} />,
   play: async ({ canvas }) => {
@@ -67,6 +68,7 @@ export const OnAddStillWorks: Story = {
   },
 }
 export const OnePlusButton: Story = {
+  tags: ['!autodocs'],
   parameters: { controls: { disable: true } },
   render: () => <AiHome onAdd={onAdd} composer={{ onAddFiles: () => {} }} />,
   play: async ({ canvas }) => {
@@ -77,6 +79,7 @@ export const OnePlusButton: Story = {
 
 // A link goes in from the + menu and comes off again, on the page rather than in the bare composer.
 export const AddsContext: Story = {
+  tags: ['!autodocs'],
   play: async ({ canvas }) => {
     const page = within(document.body)
     await userEvent.click(canvas.getByRole('button', { name: 'Add context' }))
