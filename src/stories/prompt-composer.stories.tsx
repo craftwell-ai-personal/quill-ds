@@ -1,11 +1,12 @@
 import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@/components/ui/button'
-import { expect, fn, userEvent, waitFor } from 'storybook/test'
-import { PromptComposer } from '../../registry/lib/prompt-composer'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
+import { PromptComposer, toWebAddress, type ComposerAttachment } from '../../registry/lib/prompt-composer'
 import { usage } from '@/usage/prompt-composer.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { DoDontPair, unlessDoDont } from './DoDont'
+import { SAMPLE_IMAGE } from './sample-image'
 
 const meta = {
   title: 'Components / PromptComposer',
@@ -186,6 +187,244 @@ export const WithAttachments: Story = {
     await expect(args.onRemoveAttachment).toHaveBeenCalledWith('a1')
     await userEvent.click(canvas.getByRole('button', { name: 'Turn off Analyze data' }))
     await expect(args.onRemoveTool).toHaveBeenCalledWith('t1')
+  },
+}
+
+// Every kind of attachment, then every state one can be in. PDF fits the tile; DOCX does not, so it gets a file icon.
+export const AttachmentTypesAndStates: Story = {
+  args: {
+    defaultValue: 'Turn these into a launch plan.',
+    onAddFiles: fn(),
+    onAddLink: fn(),
+    onRemoveAttachment: fn(),
+    attachments: [
+      { id: 'a1', name: 'launch-hero.png', type: 'image', src: SAMPLE_IMAGE, meta: '1.2 MB' },
+      { id: 'a2', name: 'Q3 board deck.pdf', kind: 'PDF', meta: '2.4 MB' },
+      { id: 'a3', name: 'example.com', type: 'link', href: 'https://example.com/pricing', meta: 'Link' },
+      { id: 'a4', name: 'research-notes.docx', kind: 'DOCX', state: 'uploading' },
+      { id: 'a5', name: 'interviews.csv', kind: 'CSV', state: 'processing' },
+      { id: 'a6', name: 'recording.mov', kind: 'MOV', state: 'error', meta: 'Too large, 25 MB limit' },
+      { id: 'a7', name: 'budget.xlsx', kind: 'XLSX', state: 'error' },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const chip = (name: string) => canvas.getByText(name).closest('li') as HTMLElement
+    await expect(chip('launch-hero.png').querySelector('img')).toHaveAttribute('src', SAMPLE_IMAGE)
+    await expect(within(chip('Q3 board deck.pdf')).getByText('PDF')).toBeVisible()
+    await expect(within(chip('research-notes.docx')).queryByText('DOCX')).toBeNull()
+    await expect(within(chip('research-notes.docx')).getByText('Uploading')).toBeVisible()
+    await expect(within(chip('interviews.csv')).getByText('Reading')).toBeVisible()
+    await expect(within(chip('recording.mov')).getByText('Too large, 25 MB limit')).toBeVisible()
+    await expect(within(chip('budget.xlsx')).getByText("Couldn't upload")).toBeVisible()
+    // The full address is there for anyone who hovers the short site name.
+    await expect(canvas.getByText('example.com')).toHaveAttribute('title', 'https://example.com/pricing')
+  },
+}
+
+const popUpsGone = () => waitFor(() => expect(document.querySelector('[role="menu"], [role="dialog"]')).toBeNull())
+const openAddMenu = async (canvas: ReturnType<typeof within>) => {
+  await userEvent.click(canvas.getByRole('button', { name: 'Add context' }))
+  return within(await within(document.body).findByRole('menu'))
+}
+
+export const AddContextMenu: Story = {
+  args: { placeholder: 'Ask anything', onAddFiles: fn(), onAddLink: fn() },
+  play: async ({ canvas, canvasElement }) => {
+    const add = canvas.getByRole('button', { name: 'Add context' })
+    const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
+    // Bottom left corner of the box.
+    await expect(add.getBoundingClientRect().left - box.getBoundingClientRect().left).toBeLessThan(20)
+    await expect(box.getBoundingClientRect().bottom - add.getBoundingClientRect().bottom).toBeLessThan(20)
+    const menu = await openAddMenu(canvas)
+    await expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['File', 'Image', 'Link'])
+    // Each row opens its own system picker. Stopping the click keeps a real dialog from opening in the test.
+    const opened: string[] = []
+    canvasElement.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) =>
+      input.addEventListener('click', (event) => { event.preventDefault(); opened.push(input.accept) }, { once: true }))
+    await userEvent.click(menu.getByRole('menuitem', { name: 'Image' }))
+    await expect(opened).toEqual(['image/*'])
+    await popUpsGone()
+  },
+}
+
+export const OnlyLinks: Story = {
+  args: { onAddLink: fn() },
+  play: async ({ canvas, canvasElement }) => {
+    const menu = await openAddMenu(canvas)
+    await expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['Link'])
+    await expect(canvasElement.querySelector('input[type="file"]')).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Add context' })).toHaveFocus())
+    await popUpsGone()
+  },
+}
+
+export const NothingToAddDrawsNoButton: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.queryByRole('button', { name: 'Add context' })).toBeNull()
+  },
+}
+
+// The address is checked before the app sees it: only http and https pass, so a script or a file path never gets through.
+export const LinkRules: Story = {
+  parameters: { controls: { disable: true } },
+  play: async () => {
+    await expect(toWebAddress('example.com')).toBe('https://example.com/')
+    await expect(toWebAddress('  https://example.com/a?b=c#d  ')).toBe('https://example.com/a?b=c#d')
+    await expect(toWebAddress('http://example.com')).toBe('http://example.com/')
+    await expect(toWebAddress('example.com:8080/docs')).toBe('https://example.com:8080/docs')
+    await expect(toWebAddress('localhost:3000')).toBe('https://localhost:3000/')
+    // A one-word address counts when someone typed the http:// themselves, as with a company intranet.
+    await expect(toWebAddress('http://intranet/handbook')).toBe('http://intranet/handbook')
+    for (const refused of ['javascript:alert(1)', 'data:text/html,x', 'ftp://a.com', 'file:///etc/hosts', 'not a link', 'word', '', 'https://']) {
+      await expect(toWebAddress(refused)).toBeNull()
+    }
+    // An email address, or a password inside a link, is not something to send to an AI as a page.
+    await expect(toWebAddress('sam@example.com')).toBeNull()
+    await expect(toWebAddress('https://sam:secret@example.com')).toBeNull()
+  },
+}
+
+const openLinkField = async (canvas: ReturnType<typeof within>) => {
+  const menu = await openAddMenu(canvas)
+  await userEvent.click(menu.getByRole('menuitem', { name: 'Link' }))
+  const field = await within(document.body).findByRole('textbox', { name: 'Paste a link' })
+  await waitFor(() => expect(field).toHaveFocus())
+  return field
+}
+
+export const AddsALink: Story = {
+  args: { onAddLink: fn() },
+  play: async ({ canvas, args }) => {
+    await userEvent.type(await openLinkField(canvas), 'example.com{Enter}')
+    await expect(args.onAddLink).toHaveBeenCalledWith('https://example.com/')
+    await expect(args.onAddLink).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus())
+    await expect(args.onSubmit).not.toHaveBeenCalled()
+    // Opening it again starts empty.
+    await expect(await openLinkField(canvas)).toHaveValue('')
+    await userEvent.keyboard('{Escape}')
+    await popUpsGone()
+  },
+}
+
+export const InvalidLink: Story = {
+  args: { onAddLink: fn() },
+  play: async ({ canvas, args }) => {
+    const page = within(document.body)
+    const field = await openLinkField(canvas)
+    await userEvent.type(field, 'javascript:alert(1)')
+    await userEvent.click(page.getByRole('button', { name: 'Add' }))
+    await expect(await page.findByRole('alert')).toHaveTextContent('Enter a web address, like example.com')
+    await expect(field).toHaveAccessibleDescription('Enter a web address, like example.com')
+    await expect(args.onAddLink).not.toHaveBeenCalled()
+    // Typing again clears the message.
+    await userEvent.type(field, 'x')
+    await expect(page.queryByRole('alert')).toBeNull()
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Add context' })).toHaveFocus())
+    await popUpsGone()
+  },
+}
+
+export const PicksTheSameFileTwice: Story = {
+  args: { onAddFiles: fn(), fileAccept: '.pdf,.csv' },
+  play: async ({ canvas, canvasElement, args }) => {
+    const [fileInput, imageInput] = canvasElement.querySelectorAll<HTMLInputElement>('input[type="file"]')
+    await expect(fileInput.accept).toBe('.pdf,.csv')
+    const deck = new File(['x'], 'deck.pdf', { type: 'application/pdf' })
+    await userEvent.upload(fileInput, deck)
+    await expect(args.onAddFiles).toHaveBeenLastCalledWith([deck], 'file')
+    // Removed by mistake and picked again: the browser reports nothing unless the field was emptied in between.
+    await userEvent.upload(fileInput, deck)
+    await expect(args.onAddFiles).toHaveBeenCalledTimes(2)
+    const hero = new File(['x'], 'hero.png', { type: 'image/png' })
+    await userEvent.upload(imageInput, hero)
+    await expect(args.onAddFiles).toHaveBeenLastCalledWith([hero], 'image')
+    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+  },
+}
+
+export const SendWaitsForUploads: Story = {
+  args: {
+    size: 'sm', defaultValue: 'Summarize this', onAddFiles: fn(), onRemoveAttachment: fn(),
+    attachments: [{ id: 'a1', name: 'research-notes.docx', state: 'uploading', meta: 'Uploading 64%' }],
+  },
+  play: async ({ canvas, args }) => {
+    await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled()
+    const box = canvas.getByRole('textbox', { name: 'Message' })
+    await userEvent.click(box)
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onSubmit).not.toHaveBeenCalled()
+    await expect(box).toHaveValue('Summarize this')
+    await expect(canvas.getByRole('button', { name: 'Cancel research-notes.docx' })).toBeVisible()
+  },
+}
+
+export const LongNameKeepsRemove: Story = {
+  args: {
+    size: 'sm', onRemoveAttachment: fn(),
+    attachments: [{ id: 'a1', name: `${'quarterly-board-report-'.repeat(5)}.pdf`, kind: 'PDF', meta: '2.4 MB' }],
+  },
+  render: (args) => <div className="mx-auto w-96 max-w-full"><PromptComposer {...args} /></div>,
+  play: async ({ canvas }) => {
+    const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
+    const remove = canvas.getByRole('button', { name: /^Remove quarterly-board-report/ }).getBoundingClientRect()
+    await expect(remove.right).toBeLessThanOrEqual(box.getBoundingClientRect().right)
+    await expect(remove.width).toBeGreaterThanOrEqual(24)
+    await expect(remove.height).toBeGreaterThanOrEqual(24)
+    await expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth)
+  },
+}
+
+export const DropGoesToAddFiles: Story = {
+  args: { onAddFiles: fn() },
+  play: async ({ canvas, args }) => {
+    const target = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
+    const deck = new File(['x'], 'deck.pdf', { type: 'application/pdf' })
+    const dataTransfer = new DataTransfer()
+    dataTransfer.items.add(deck)
+    target.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer }))
+    await expect(args.onAddFiles).toHaveBeenCalledWith([deck], 'file')
+    await expect(args.onAddFiles).toHaveBeenCalledTimes(1)
+  },
+}
+
+// A working example: the app keeps the list, and the composer says once what was added, failed or removed.
+export const AnnouncesAttachments: Story = {
+  parameters: { controls: { disable: true } },
+  render: function Render(args) {
+    const [attachments, setAttachments] = React.useState<ComposerAttachment[]>([{ id: 'deck', name: 'Q3 board deck.pdf', kind: 'PDF', state: 'uploading' }])
+    return (
+      <div className="grid gap-3">
+        <PromptComposer {...args} attachments={attachments}
+          onSubmit={(text) => { args.onSubmit(text); setAttachments([]) }}
+          onAddLink={(href) => setAttachments((all) => [...all, { id: href, type: 'link', name: new URL(href).hostname, href, meta: 'Link' }])}
+          onRemoveAttachment={(id) => setAttachments((all) => all.filter((a) => a.id !== id))} />
+        <Button type="button" variant="outline" size="sm" className="justify-self-start"
+          onClick={() => setAttachments((all) => all.map((a) => (a.id === 'deck' ? { ...a, state: 'error', meta: 'Too large, 25 MB limit' } : a)))}>
+          Fail the upload
+        </Button>
+      </div>
+    )
+  },
+  play: async ({ canvas, args }) => {
+    const status = canvas.getByRole('status')
+    await expect(status).toBeEmptyDOMElement() // what was there on arrival is not news
+    await userEvent.type(await openLinkField(canvas), 'example.com{Enter}')
+    await waitFor(() => expect(status).toHaveTextContent('example.com added'))
+    await userEvent.click(canvas.getByRole('button', { name: 'Fail the upload' }))
+    await expect(status).toHaveTextContent('Q3 board deck.pdf: Too large, 25 MB limit')
+    // Removed with the keyboard: focus goes to the text box, never to the page.
+    canvas.getByRole('button', { name: 'Remove Q3 board deck.pdf' }).focus()
+    await userEvent.keyboard('{Enter}')
+    await expect(status).toHaveTextContent('Q3 board deck.pdf removed')
+    await expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus()
+    // Sending empties the list too, and nobody removed anything.
+    await userEvent.keyboard('Compare these{Enter}')
+    await expect(args.onSubmit).toHaveBeenCalledWith('Compare these')
+    await expect(canvas.queryByText('example.com')).toBeNull()
+    await expect(status).not.toHaveTextContent('example.com removed')
   },
 }
 

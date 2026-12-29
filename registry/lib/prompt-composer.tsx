@@ -2,10 +2,17 @@
 
 import * as React from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Icon } from '@/components/ui/icon'
+import { Spinner } from '@/components/ui/spinner'
 import { AiMark } from '@/components/ui/ai-mark'
+import {
+  Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle,
+} from '@/components/ui/attachment'
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
 export type ComposerStatus = 'idle' | 'working' | 'disabled' | 'error'
@@ -14,7 +21,23 @@ export type ComposerStatus = 'idle' | 'working' | 'disabled' | 'error'
 // gap and is far shorter than a deliberate second Enter to send.
 const IME_SETTLE_MS = 100
 
-export type ComposerAttachment = { id: string; name: string; meta?: string; kind?: string } // kind: 'PDF', 'CSV'… shown on the thumb
+export type ComposerAttachment = {
+  id: string
+  /** The file's name, or a link's site or page name. */
+  name: string
+  /** The line under the name: a size, or progress and errors in your own words ("Too large, 25 MB limit"). */
+  meta?: string
+  /** A short file type such as PDF or CSV, shown on the tile. */
+  kind?: string
+  /** Default `file`. */
+  type?: 'file' | 'image' | 'link'
+  /** An image's thumbnail. */
+  src?: string
+  /** A link's full address, shown on hover. */
+  href?: string
+  /** Default `done`. Send waits while any attachment is uploading or processing. */
+  state?: 'uploading' | 'processing' | 'error' | 'done'
+}
 export type ComposerTool = { id: string; label: string }
 export type ComposerCommand = { value: string; label: string; description?: string; trigger: '/' | '@'; ai?: boolean }
 
@@ -34,6 +57,12 @@ export type PromptComposerProps = {
   trailing?: React.ReactNode
   attachments?: ComposerAttachment[]
   onRemoveAttachment?: (id: string) => void
+  /** Shows File and Image in the + menu. Dropped files arrive here too, unless you pass `onFilesDropped`. */
+  onAddFiles?: (files: File[], kind: 'file' | 'image') => void
+  /** Limits which files File offers, as in `<input accept>`. Check again on your server. */
+  fileAccept?: string
+  /** Shows Link in the + menu. The address is always http or https. */
+  onAddLink?: (url: string) => void
   /** Enables the drop target. */
   onFilesDropped?: (files: File[]) => void
   /** Active AI tools, shown as chips with the mark. */
@@ -51,12 +80,172 @@ export type PromptComposerProps = {
   className?: string
 }
 
+/** The web address someone typed, with https:// added when they left it out. Null for anything that is not http or https. */
+export function toWebAddress(text: string): string | null {
+  const typed = text.trim()
+  if (!typed || /\s/.test(typed)) return null
+  // `localhost:3000` looks like a scheme too; a digit after the colon makes it a port.
+  const hasScheme = /^[a-z][a-z\d+.-]*:(?!\d)/i.test(typed)
+  try {
+    const url = new URL(hasScheme ? typed : `https://${typed}`)
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
+    // An email address parses as a sign-in name on a site, and a password in a link should not reach an AI.
+    if (url.username || url.password) return null
+    // A bare word is not an address unless its http:// was typed out.
+    if (!hasScheme && url.hostname !== 'localhost' && !/[^.]\.[^.]/.test(url.hostname)) return null
+    return url.href
+  } catch {
+    return null
+  }
+}
+
+const stateWords = (a: ComposerAttachment) => a.meta ?? { uploading: 'Uploading', processing: 'Reading', error: "Couldn't upload", done: undefined }[a.state ?? 'done']
+
+// What a screen reader should hear when the list changes. `removedId` is the one someone took off themselves:
+// an app also empties the list after sending, and that is not news.
+function attachmentNews(before: ComposerAttachment[], after: ComposerAttachment[], removedId?: string) {
+  const previous = new Map(before.map((a) => [a.id, a]))
+  const names = (list: ComposerAttachment[]) => list.map((a) => a.name).join(', ')
+  const failed = after.filter((a) => a.state === 'error' && previous.get(a.id)?.state !== 'error')
+  const added = after.filter((a) => a.state !== 'error' && !previous.has(a.id))
+  const removed = before.filter((a) => a.id === removedId && !after.some((b) => b.id === a.id))
+  return [
+    ...failed.map((a) => `${a.name}: ${stateWords(a)}`),
+    added.length ? `${names(added)} added` : '',
+    removed.length ? `${names(removed)} removed` : '',
+  ].filter(Boolean).join('. ')
+}
+
+function AttachmentChip({ attachment, onRemove }: { attachment: ComposerAttachment; onRemove?: () => void }) {
+  const { name, kind, type, src, href, state = 'done' } = attachment
+  const pending = state === 'uploading' || state === 'processing'
+  const thumbnail = type === 'image' && src && state !== 'error' ? src : undefined
+  const words = stateWords(attachment)
+  return (
+    // rounded-lg: stock is as round as the composer itself, too round for something inside it.
+    <Attachment size="sm" state={state} className="w-full min-w-0 flex-nowrap gap-2 rounded-lg">
+      <AttachmentMedia variant={thumbnail ? 'image' : 'icon'} className="rounded-md text-ink-soft">
+        {thumbnail ? <img src={thumbnail} alt="" />
+          : pending ? <Spinner aria-hidden role="presentation" />
+          : state === 'error' ? <Icon name="error" />
+          : type === 'link' ? <Icon name="link" />
+          // The tile holds three letters at this size; "DOCX" spilled out of it.
+          : kind && kind.length <= 3 ? <span className="text-2xs font-semibold">{kind}</span>
+          : <Icon name="draft" />}
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle className="font-semibold" title={href ?? name}>{name}</AttachmentTitle>
+        {/* Full-strength red: stock draws a failure at 80%, too faint for text this small. */}
+        {words ? <AttachmentDescription className="mt-0 tabular-nums group-data-[state=error]/attachment:text-destructive">{words}</AttachmentDescription> : null}
+      </AttachmentContent>
+      {onRemove ? (
+        <AttachmentActions>
+          <AttachmentAction className="rounded-full text-muted-foreground" aria-label={`${pending ? 'Cancel' : 'Remove'} ${name}`} onClick={onRemove}>
+            <Icon name="close" className="size-icon-sm" />
+          </AttachmentAction>
+        </AttachmentActions>
+      ) : null}
+    </Attachment>
+  )
+}
+
+function LinkField({ onAdd, inputRef }: { onAdd: (url: string) => void; inputRef: React.Ref<HTMLInputElement> }) {
+  const id = React.useId()
+  const [typed, setTyped] = React.useState('')
+  const [invalid, setInvalid] = React.useState(false)
+  return (
+    <form
+      noValidate
+      className="grid gap-1.5"
+      onSubmit={(e) => {
+        e.preventDefault()
+        // React passes events up through the pop-up, so a form around the composer would submit as well.
+        e.stopPropagation()
+        const url = toWebAddress(typed)
+        if (url) onAdd(url)
+        else setInvalid(true)
+      }}
+    >
+      <label htmlFor={id} className="text-sm font-medium">Paste a link</label>
+      <div className="flex gap-1.5">
+        <Input ref={inputRef} id={id} type="url" autoComplete="off" placeholder="example.com" value={typed}
+          aria-invalid={invalid || undefined} aria-describedby={invalid ? `${id}-error` : undefined}
+          onChange={(e) => { setTyped(e.target.value); setInvalid(false) }} />
+        <Button type="submit">Add</Button>
+      </div>
+      {invalid ? <p id={`${id}-error`} role="alert" className="text-xs text-destructive">Enter a web address, like example.com</p> : null}
+    </form>
+  )
+}
+
+function AddContext({ onAddFiles, fileAccept, onAddLink, disabled, textareaRef }: Pick<PromptComposerProps, 'onAddFiles' | 'fileAccept' | 'onAddLink'> & {
+  disabled: boolean
+  textareaRef: React.RefObject<HTMLTextAreaElement | null>
+}) {
+  const [linkOpen, setLinkOpen] = React.useState(false)
+  const linkChosen = React.useRef(false)
+  const linkAdded = React.useRef(false)
+  const buttonRef = React.useRef<HTMLButtonElement>(null)
+  const linkRef = React.useRef<HTMLInputElement>(null)
+  const fileRef = React.useRef<HTMLInputElement>(null)
+  const imageRef = React.useRef<HTMLInputElement>(null)
+  if (!onAddFiles && !onAddLink) return null
+  const systemPicker = (kind: 'file' | 'image') => (
+    <input
+      ref={kind === 'file' ? fileRef : imageRef}
+      type="file"
+      multiple
+      hidden
+      accept={kind === 'file' ? fileAccept : 'image/*'}
+      onChange={(e) => {
+        const files = [...(e.target.files ?? [])]
+        // Emptied so the same file can be picked again after it was removed; the browser reports only a change.
+        e.target.value = ''
+        if (!files.length) return
+        onAddFiles?.(files, kind)
+        textareaRef.current?.focus()
+      }}
+    />
+  )
+  return (
+    <span className="relative inline-grid shrink-0">
+      {onAddFiles ? <>{systemPicker('file')}{systemPicker('image')}</> : null}
+      {/* The link field opens once the menu has gone: opening both at once makes them fight over focus. */}
+      <DropdownMenu onOpenChangeComplete={(open) => { if (!open && linkChosen.current) { linkChosen.current = false; linkAdded.current = false; setLinkOpen(true) } }}>
+        <DropdownMenuTrigger
+          disabled={disabled}
+          render={
+            <Button ref={buttonRef} type="button" size="icon" variant="ghost" className="rounded-full border border-border" aria-label="Add context">
+              <Icon name="add" />
+            </Button>
+          }
+        />
+        <DropdownMenuContent align="start" className="w-menu">
+          {onAddFiles ? <DropdownMenuItem className="gap-2.5 py-1.5" onClick={() => fileRef.current?.click()}><Icon name="attach_file" />File</DropdownMenuItem> : null}
+          {onAddFiles ? <DropdownMenuItem className="gap-2.5 py-1.5" onClick={() => imageRef.current?.click()}><Icon name="photo_library" />Image</DropdownMenuItem> : null}
+          {onAddLink ? <DropdownMenuItem className="gap-2.5 py-1.5" onClick={() => { linkChosen.current = true }}><Icon name="link" />Link</DropdownMenuItem> : null}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {onAddLink ? (
+        <Popover open={linkOpen} onOpenChange={setLinkOpen}>
+          {/* A stand-in the size of the + button, so the field opens where the menu was. */}
+          <PopoverTrigger nativeButton={false} render={<span aria-hidden tabIndex={-1} className="pointer-events-none absolute inset-0" />} />
+          <PopoverContent align="start" aria-label="Add a link" className="w-panel" initialFocus={linkRef}
+            finalFocus={() => (linkAdded.current ? textareaRef.current : buttonRef.current)}>
+            <LinkField inputRef={linkRef} onAdd={(url) => { linkAdded.current = true; setLinkOpen(false); onAddLink(url) }} />
+          </PopoverContent>
+        </Popover>
+      ) : null}
+    </span>
+  )
+}
+
 // Controlled use: when you pass `value`, clear it yourself in `onSubmit`; the composer only empties its own state when uncontrolled.
 /** The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, with slots for tools, files and a model picker. */
 export function PromptComposer({
   onSubmit, onStop, value, defaultValue = '', onValueChange, status = 'idle', error,
   size = 'lg', label = 'Message', placeholder, onMic, leading, trailing, className,
-  attachments, onRemoveAttachment, onFilesDropped, tools, onRemoveTool,
+  attachments, onRemoveAttachment, onAddFiles, fileAccept, onAddLink, onFilesDropped, tools, onRemoveTool,
   commands, onCommand, variant = 'default', autoFocus, ref,
 }: PromptComposerProps) {
   const [inner, setInner] = React.useState(defaultValue)
@@ -69,7 +258,20 @@ export function PromptComposer({
   const wordCount = hasText ? text.trim().split(/\s+/).length : 0
   const errorId = React.useId()
   const [dragging, setDragging] = React.useState(false)
-  const dropTarget = onFilesDropped && !disabled
+  const receiveDrop = onFilesDropped ?? (onAddFiles ? (files: File[]) => { if (files.length) onAddFiles(files, 'file') } : undefined)
+  const dropTarget = receiveDrop && !disabled
+  const waiting = attachments?.some((a) => a.state === 'uploading' || a.state === 'processing') ?? false
+  const [seenAttachments, setSeenAttachments] = React.useState(attachments)
+  const [removedId, setRemovedId] = React.useState<string>()
+  const [news, setNews] = React.useState('')
+  // Compared during render, not in an effect, like the / menu below.
+  if (seenAttachments !== attachments) {
+    setSeenAttachments(attachments)
+    const latest = attachmentNews(seenAttachments ?? [], attachments ?? [], removedId)
+    if (latest) setNews(latest)
+    // Forget it once it has gone, so adding the same thing back and sending it is not announced as removing it.
+    if (removedId !== undefined && !attachments?.some((a) => a.id === removedId)) setRemovedId(undefined)
+  }
 
   const match = /(^|\s)([/@])([\w-]*)$/.exec(text)
   const trigger = match?.[2] as '/' | '@' | undefined
@@ -155,7 +357,7 @@ export function PromptComposer({
     e.timeStamp - compositionEndedAt.current < IME_SETTLE_MS
 
   const submit = () => {
-    if (!hasText || working || disabled) return
+    if (!hasText || working || disabled || waiting) return
     onSubmit(text)
     if (value === undefined) setInner('')
     // Clicking Send disables it (the box is now empty), which would drop focus to the page.
@@ -165,6 +367,7 @@ export function PromptComposer({
   return (
     <div className={cn('grid gap-1.5', className)}>
       <div className="relative">
+        {attachments || onAddFiles || onAddLink ? <div role="status" className="sr-only">{news}</div> : null}
         {options.length ? (
           <Command ref={menuRef} className={cn('absolute inset-x-0 z-dropdown h-auto rounded-xl border border-border shadow-lg', menuBelow ? 'top-full mt-2' : 'bottom-full mb-2')} data-side={menuBelow ? 'bottom' : 'top'} shouldFilter={false}
             value={options[activeIndex]?.value} onMouseDown={(e) => e.preventDefault()} onValueChange={(v) => setActive(Math.max(0, options.findIndex((o) => o.value === v)))}>
@@ -188,7 +391,7 @@ export function PromptComposer({
           onDragOver={dropTarget ? (e) => { e.preventDefault(); setDragging(true) } : undefined}
           // dragleave also fires when the pointer moves onto a child (the textarea, the hint); only leaving the box ends the drag.
           onDragLeave={dropTarget ? (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false) } : undefined}
-          onDrop={dropTarget ? (e) => { e.preventDefault(); setDragging(false); onFilesDropped([...e.dataTransfer.files]) } : undefined}
+          onDrop={dropTarget ? (e) => { e.preventDefault(); setDragging(false); receiveDrop([...e.dataTransfer.files]) } : undefined}
           className={cn(
             'shadow-md',
             notebook
@@ -202,20 +405,11 @@ export function PromptComposer({
           {/* The edge animation is off in notebook mode, so a sweeping top line carries the working cue. */}
           {notebook && working ? <span aria-hidden className="ai-line absolute inset-x-0 top-0" /> : null}
           {attachments?.length ? (
-            <ul className={cn('flex flex-wrap gap-2', size === 'lg' ? 'px-3.5 pt-3' : 'px-2.5 pt-2')} aria-label="Attached files">
+            <ul className={cn('flex flex-wrap gap-2', size === 'lg' ? 'px-3.5 pt-3' : 'px-2.5 pt-2')} aria-label="Attachments">
               {attachments.map((a) => (
-                <li key={a.id} className="relative flex max-w-chip-lg items-center gap-2 rounded-lg border border-border bg-card py-1.5 pr-8 pl-1.5 text-xs">
-                  {a.kind ? <span className="grid size-8 shrink-0 place-items-center rounded-md bg-muted text-2xs font-semibold text-ink-soft">{a.kind}</span> : null}
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold text-foreground">{a.name}</span>
-                    {a.meta ? <span className="block text-muted-foreground">{a.meta}</span> : null}
-                  </span>
-                  {onRemoveAttachment ? (
-                    <button type="button" aria-label={`Remove ${a.name}`} onClick={() => onRemoveAttachment(a.id)}
-                      className="absolute top-1/2 right-1 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground outline-hidden focus-visible:ring-3 focus-visible:ring-ring/50">
-                      <Icon name="close" className="size-icon-sm" />
-                    </button>
-                  ) : null}
+                <li key={a.id} className="max-w-chip-lg">
+                  {/* The button that was pressed goes with its chip, so focus moves to the text box, not to the page. */}
+                  <AttachmentChip attachment={a} onRemove={onRemoveAttachment ? () => { setRemovedId(a.id); onRemoveAttachment(a.id); textareaRef.current?.focus() } : undefined} />
                 </li>
               ))}
             </ul>
@@ -261,6 +455,7 @@ export function PromptComposer({
             )}
           />
           <div className={cn('flex items-center gap-1.5', size === 'lg' ? 'px-2.5 pb-2.5' : 'px-1.5 pb-1.5')}>
+            <AddContext onAddFiles={onAddFiles} fileAccept={fileAccept} onAddLink={onAddLink} disabled={disabled} textareaRef={textareaRef} />
             {leading}
             {tools?.map((t) => (
               <span key={t.id} className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border bg-card pr-1 pl-2 text-xs font-semibold text-foreground">
@@ -292,7 +487,7 @@ export function PromptComposer({
                 <Icon name="mic" className="size-icon-xl" />
               </Button>
             ) : (
-              <Button type="button" size="icon" className="rounded-full" aria-label="Send" onClick={submit} disabled={!hasText || disabled}>
+              <Button type="button" size="icon" className="rounded-full" aria-label="Send" onClick={submit} disabled={!hasText || disabled || waiting}>
                 <Icon name="arrow_upward" />
               </Button>
             )}
