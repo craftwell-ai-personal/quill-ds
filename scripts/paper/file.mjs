@@ -93,6 +93,8 @@ export async function openQuillFile(paper, { create = false, state = readState()
 }
 
 export const UNUSED = /^\(unused( \d+)?\)$/
+/** The name a page has between being made and being named. One is only left behind when a run broke off. */
+const HALF_MADE = /^\(new \d+\)$/
 
 /**
  * Work out how to get the SCRIPT'S pages into the wanted order. Paper cannot move or
@@ -139,8 +141,9 @@ export function planPages(current, wanted, owners = {}, owned = []) {
  */
 export async function arrangePages(file, wanted, owners = {}, owned = [], log = () => {}) {
   let info = await file.data('get_basic_info')
-  const plan = planPages(info.pages, wanted, owners, owned)
-  let mine = [...owned]
+  // A run that broke off never wrote its record, so its half-made pages are taken back here: they already hold drawings.
+  let mine = [...owned, ...info.pages.filter((page) => HALF_MADE.test(page.name) && !owned.includes(page.id)).map((page) => page.id)]
+  const plan = planPages(info.pages, wanted, owners, mine)
   if (!plan.inOrder) {
     const before = new Set(info.pages.map((page) => page.id))
     for (let index = 0; index < plan.create; index++) await file.call('create_page', { name: `(new ${index + 1})` })
@@ -155,7 +158,7 @@ export async function arrangePages(file, wanted, owners = {}, owned = [], log = 
       await file.call('update_styles', { updates: [{ nodeIds: fresh.moves.map((move) => move.artboardId), styles: { left: '0px', top: '0px' } }] })
     }
     const updates = fresh.renames.map((rename) => ({ pageId: slots[rename.slot].id, name: rename.to }))
-    for (let start = 0; start < updates.length; start += 50) await file.call('rename_pages', { updates: updates.slice(start, start + 50) })
+    for (let start = 0; start < updates.length; start += 50) await file.call('update_pages', { updates: updates.slice(start, start + 50) })
     log(`pages: ${plan.create} created · ${fresh.renames.length} renamed · ${fresh.moves.length} artboards moved to their page`)
     info = await file.data('get_basic_info')
   }

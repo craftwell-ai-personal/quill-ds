@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { REGRESSION_PCT, REGRESSION_PX } from './png-diff.mjs'
-import { acceptInto, check, compareValues, isOurExport, keyNodes, measured, parseTreeSummary, renderSummary, resolveColor, resolveLength, verdictOf } from './check.mjs'
+import { acceptInto, check, compareValues, isOurExport, keyNodes, measured, parseTreeSummary, renderSummary, resolveColor, stylesOf, resolveLength, verdictOf } from './check.mjs'
 import { serialize } from './convert.mjs'
 import { orderState, planPages, upsertPiece } from './file.mjs'
 import { ARTBOARD, artboardStyles, header, section } from './page.mjs'
@@ -33,6 +33,27 @@ test('Paper\'s tree summary is read into nodes, and cut-off branches are named',
   const { nodes, cut } = parseTreeSummary(summary)
   assert.deepEqual(nodes.map((node) => [node.depth, node.type, node.name, node.id]), [[0, 'Frame', 'usage-meter / card', '1T-0'], [1, 'Frame', 'usage-meter', '1U-0'], [2, 'Text', 'AI credits', '1V-0'], [2, 'Frame', 'say "hi"', '1W-0'], [2, 'SVG', 'icon', '2A-0']])
   assert.deepEqual(cut, ['1W-0'])
+})
+
+test('layers made by Paper 0.5.18 are read too: their ids have no hyphen', () => {
+  const summary = 'Frame "attachment / default" (a50RB) ?×?\n  Text "2.4 MB (PDF)" (a50RL) ?×? "2.4 MB (PDF)"\n  Frame "accordion" (4528-0) ?×?\n    ... 3 children'
+  const { nodes, cut } = parseTreeSummary(summary)
+  assert.deepEqual(nodes.map((node) => [node.type, node.name, node.id]), [['Frame', 'attachment / default', 'a50RB'], ['Text', '2.4 MB (PDF)', 'a50RL'], ['Frame', 'accordion', '4528-0']])
+  assert.deepEqual(cut, ['4528-0'])
+})
+
+test('a big piece\'s styles are asked for 100 layers at a time, the most Paper takes in one request', async () => {
+  const asked = []
+  const paper = { data: async (tool, { nodeIds }) => {
+    if (nodeIds.length > 100) throw new Error(`${tool}: Invalid arguments`)
+    asked.push(nodeIds.length)
+    return { styles: Object.fromEntries(nodeIds.map((id) => [id, { gap: id }])) }
+  } }
+  const ids = Array.from({ length: 230 }, (_, index) => `n${index}`)
+  const styles = await stylesOf(paper, ids)
+  assert.deepEqual(asked, [100, 100, 30])
+  assert.deepEqual([Object.keys(styles).length, styles.n229.gap], [230, 'n229'])
+  assert.deepEqual(await stylesOf(paper, []), {})
 })
 
 test('Paper\'s stored values resolve through its tokens', () => {

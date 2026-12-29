@@ -10,6 +10,7 @@ import { AgentSteps } from '@/components/ui/agent-steps'
 import { AiMessage, UserMessage } from '@/components/ui/ai-message'
 import { AiThinking } from '@/components/ui/ai-thinking'
 import { ConversationHistory, type Conversation } from '@registry/blocks/conversation-history'
+import { useSampleComposer } from '../sample-composer'
 import { usage } from '@/usage/ai-side-panel.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { compositeOver, contrastRatio, surfaceBehind, washedTop } from '../contrast'
@@ -37,7 +38,7 @@ const meta = {
   },
   // The panel drawn inline, as one root element: this is what the docs page and Paper show. The Sheet itself is the InASheet story.
   render: (args, { viewMode }) => (
-    <AiPanel title={args.title} scope={args.scope} onSubmit={args.onSubmit} onHistory={args.onHistory} onScopeRemove={args.onScopeRemove}
+    <AiPanel title={args.title} scope={args.scope} onSubmit={args.onSubmit} onHistory={args.onHistory} onScopeRemove={args.onScopeRemove} composer={args.composer}
       className={`${fitHeight(viewMode, 'h-[35rem]', 'h-[min(35rem,calc(100dvh-3rem))]')} w-full max-w-sm rounded-xl border border-border shadow-md`} />
   ),
 } satisfies Meta<typeof AiSidePanel>
@@ -100,6 +101,9 @@ export const Default: Story = {
     await expect(within(panel).getByRole('button', { name: 'History' })).toBeVisible()
     // Inline there is nothing to close.
     await expect(within(panel).queryByRole('button', { name: 'Close' })).toBeNull()
+    // A plain panel stays plain: no + menu and no model button until the app passes them.
+    await expect(within(panel).queryByRole('button', { name: 'Add context' })).toBeNull()
+    await expect(within(panel).queryByRole('button', { name: /^Model:/ })).toBeNull()
     // One wash, on the panel itself, top to bottom: no part paints a band or a fill of its own over it.
     await expect(getComputedStyle(panel).backgroundImage).toContain('gradient')
     for (const part of Array.from(panel.children)) {
@@ -115,6 +119,28 @@ export const Default: Story = {
     const thread = threadOf(panel)
     await expect(thread.scrollTop).toBe(0)
     await expect(fadeOf(thread)).toBe('none')
+  },
+}
+
+// The panel is 24rem wide, so the + menu, model, mode and Send have to share one narrow line.
+export const WithContext: Story = {
+  ...DESKTOP,
+  render: function Render(args, { viewMode }) {
+    return (
+      <AiPanel onSubmit={args.onSubmit} onHistory={args.onHistory} composer={useSampleComposer()}
+        className={`${fitHeight(viewMode, 'h-[35rem]', 'h-[min(35rem,calc(100dvh-3rem))]')} w-full max-w-sm rounded-xl border border-border shadow-md`} />
+    )
+  },
+  play: async ({ canvas }) => {
+    const middle = (name: string) => {
+      const { top, bottom } = canvas.getByRole('button', { name }).getBoundingClientRect()
+      return (top + bottom) / 2
+    }
+    for (const name of ['Model: Balanced', 'Effort: Medium', 'Send']) {
+      await expect(Math.abs(middle(name) - middle('Add context'))).toBeLessThanOrEqual(1)
+    }
+    const panel = canvas.getByRole('region', { name: 'Assistant' })
+    await expect(panel.scrollWidth).toBeLessThanOrEqual(panel.clientWidth)
   },
 }
 

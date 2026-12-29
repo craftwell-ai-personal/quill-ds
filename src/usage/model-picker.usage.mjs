@@ -20,9 +20,16 @@ export const usage = {
       dont: 'Make people pick a model before their first message.',
       visual: false,
     },
+    {
+      id: 'modes-belong-to-the-model',
+      do: "Give each model its own `modes` and `defaultMode`, taken from the provider's current documentation, and name them as the provider does with `modesLabel` (\"Effort\", \"Thinking\"). Check a saved choice with `validChoice` before you use it.",
+      dont: 'Show one fixed list of levels for every model. A model rejects a level it does not support.',
+      visual: false,
+    },
   ],
   a11y: [
     'The trigger is named with the current choice ("Model: Auto"); the menu is a radio group, so arrow keys move and the current model is announced as checked.',
+    '`ModelModePicker` is named the same way ("Effort: Medium") and draws nothing for a model with no modes.',
     'With no Auto option and no models there is nothing to choose, so nothing is drawn; there is never an empty button.',
   ],
   tokens: ['--popover', '--accent', '--muted', '--ink-soft', '--muted-foreground'],

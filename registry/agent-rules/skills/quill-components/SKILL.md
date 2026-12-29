@@ -122,6 +122,7 @@ Each line below is: name — when to use it · instead: the components it is mos
 - `alert-dialog` — You need the user to explicitly confirm or cancel a destructive, irreversible action — deleting a record, discarding unsaved work, removing access. · instead: `dialog`
 - `approval-card` (`@quill/`) — An AI agent is about to do something on a person's behalf (send, post, pay, delete) and needs a yes first. · instead: `alert-dialog`, `agent-steps`
 - `aspect-ratio` — You're placing an image, video, or embed that must keep a consistent shape (16:9, 1:1, 4:3) regardless of its container's width, and want to reserve that space before the media loads. · instead: `resizable`
+- `attachment` — Someone has added a file, image or link to a message, a form or a record, and needs to see it, follow its upload or remove it. · instead: `prompt-composer`, `file-upload`, `badge`
 - `avatar` — You need to represent a person or entity visually — a profile photo, initials, or a generic icon — in a list row, header, or comment. · instead: `item`
 - `badge` — You need a compact visual label for a status, category, or count next to other content — a course card, a table cell, a nav item. · instead: `tone-badge`, `button`
 - `breadcrumb` — You need to show where the current page sits inside a multi-level hierarchy (Home > Courses > Watercolor Basics) so users can jump back up a level. · instead: `page-header`

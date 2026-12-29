@@ -106,6 +106,11 @@ declare module '@/usage/aspect-ratio.usage.mjs' {
   export const usage: Usage
 }
 
+declare module '@/usage/attachment.usage.mjs' {
+  import type { Usage } from '@/usage/types'
+  export const usage: Usage
+}
+
 declare module '@/usage/avatar.usage.mjs' {
   import type { Usage } from '@/usage/types'
   export const usage: Usage

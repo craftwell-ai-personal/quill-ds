@@ -29,6 +29,8 @@ const eslintConfig = defineConfig([
     // ~1000 anonymous default exports drowned every real warning in lint output:
     "src/components/ui/icons/**",
   ]),
+  // Shipped components install into apps that may not run Next, so they cannot reach for next/image.
+  { files: ["registry/lib/**", "registry/blocks/**"], rules: { "@next/next/no-img-element": "off" } },
   ...storybook.configs["flat/recommended"]
 ]);
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { BREAK, convertTree, createBinder, dropDefaults, normalizeText, planGrid, rotationOf, serialize, shorthand, translateMargins, visibleShadows, visibleTexts } from './convert.mjs'
+import { BREAK, convertTree, createBinder, dropDefaults, inVisualOrder, normalizeText, planGrid, rotationOf, serialize, shorthand, translateMargins, visibleShadows, visibleTexts } from './convert.mjs'
 import { resolveTokens } from './tokens.mjs'
 
 // A small token table in the shape the real one has (names as Paper holds them).
@@ -97,6 +97,32 @@ test('an auto margin names the child it pushes, so the caller can grow a wrapper
   const { root } = convertTree(el('div', { used: { display: 'flex', flexDirection: 'column', rowGap: '16px', columnGap: '16px' }, children: [part('card-content'), part('card-footer', { marginTop: 'auto' })] }), TABLE)
   assert.deepEqual(root.children.map((node) => node.name), ['card-content', 'push'])
   assert.deepEqual([root.children[1].style['flex-grow'], root.children[1].style['justify-content'], root.children[1].children[0].name], ['1', 'flex-end', 'card-footer'])
+})
+
+test('an auto margin on a child that already grows does nothing, as in the browser: growing takes the free space first', () => {
+  const group = (used) => el('div', { slot: 'group', used: { display: 'flex', ...used }, spec: { marginLeft: 'auto', flexBasis: '0%', minWidth: '0px' }, children: [el('p', { children: [{ text: 'Send' }] })] })
+  const row = (used) => convertTree(el('div', { used: { display: 'flex', flexDirection: 'row' }, children: [el('button', { slot: 'add', used: { display: 'flex' } }), group(used)] }), TABLE).root
+  assert.deepEqual(row({ flexGrow: '1' }).children.map((node) => node.name), ['add', 'group'])
+  assert.deepEqual(row({ flexGrow: '0' }).children.map((node) => node.name), ['add', 'push'])
+})
+
+test('a wrapper that carries a margin may shrink when the child inside it may', () => {
+  const chip = (minWidth) => el('div', { slot: 'chip', used: { display: 'flex' }, spec: { marginRight: '2px', minWidth }, children: [el('p', { children: [{ text: 'A long model name' }] })] })
+  const row = (minWidth) => convertTree(el('div', { used: { display: 'flex', flexDirection: 'row', columnGap: '6px', rowGap: '6px' }, children: [chip(minWidth), el('button', { slot: 'send', used: { display: 'flex' } })] }), TABLE).root.children[0]
+  assert.equal(row('0px').name, 'margin')
+  assert.equal(row('0px').style['min-width'], '0px')
+  assert.equal(row('auto').style['min-width'], undefined)
+})
+
+test('a divider at the top of a menu group keeps its space above, though the group is drawn by measured position', () => {
+  // as the browser lays it out: the divider's 4px top margin falls outside its group, so the group starts at the line
+  const line = (side = {}) => el('div', { slot: 'separator', spec: { marginTop: '4px', marginBottom: '4px', marginLeft: '-4px', marginRight: '-4px', ...side }, rect: { x: -4, y: 52, w: 108, h: 1 } })
+  const label = el('p', { rect: { x: 0, y: 57, w: 100, h: 24 }, children: [{ text: 'Northwind' }] })
+  const group = (used) => el('div', { slot: 'group', used, rect: { x: 0, y: 52, w: 100, h: 29 }, children: [line(), label] })
+  const menu = (used) => convertTree(el('div', { children: [el('div', { slot: 'item', used: { display: 'flex' }, rect: { x: 0, y: 0, w: 100, h: 48 } }), group(used)] }), TABLE).root
+  assert.deepEqual(menu({}).children.map((node) => [node.name, node.style.height]), [['item', undefined], ['spacer', '4px'], ['group', '29px']])
+  // padding on the group keeps the margin inside it, where the measured positions already hold it
+  assert.deepEqual(menu({ paddingTop: '4px' }).children.map((node) => node.name), ['item', 'group'])
 })
 
 test('a transform is read as the rotation Paper can hold, plus whether anything else was in it', () => {
@@ -320,6 +346,17 @@ test('a two-column grid and a table row keep measured widths and say so', () => 
   assert.deepEqual(converted.root.children.map((node) => [node.name, node.style.width, node.style['flex-shrink']]), [['th', '246.28px', '0'], ['td', '99.72px', '0']])
   assert.equal(converted.root.children[1].children[0].style['text-align'], 'right')
   assert.equal(converted.stats.approximated, 1)
+})
+
+test('a flex row that shows its children in another order is read in the order people see', () => {
+  const row = (display) => el('div', { used: { display }, children: [
+    el('button', { classes: ['add'] }), el('div', { used: { order: '-1' }, classes: ['chips'] }), el('div', { used: { order: '0' }, classes: ['send'] }),
+  ] })
+  const names = (tree) => inVisualOrder(tree).children.map((child) => child.classes[0])
+  assert.deepEqual(names(row('flex')), ['chips', 'add', 'send'])
+  assert.deepEqual(names(el('section', { children: [row('grid')] }).children[0]), ['chips', 'add', 'send'])
+  assert.deepEqual(names(row('block')), ['add', 'chips', 'send'], 'order means nothing outside flex and grid')
+  assert.deepEqual(inVisualOrder(el('section', { children: ['Hello', row('flex')] })).children[1].children[0].classes, ['chips'], 'nested rows too, and text is left alone')
 })
 
 test('margins move to the parent: outer edge to padding, between siblings to a spacer', () => {

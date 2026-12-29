@@ -11,6 +11,7 @@ import { QuestionCard, type QuestionOption } from '@/components/ui/question-card
 import { AiFeedbackForm } from '@/components/ui/ai-feedback'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
+import { useSampleComposer } from '../sample-composer'
 import { usage } from '@/usage/ai-chat.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { expectFocusRing, tabTo } from '../focus-ring'
@@ -55,6 +56,19 @@ export const Default: Story = {
     await expect(canvas.getByText('You stopped this answer.')).toBeVisible()
     // Stop unmounts with the working state; the cursor must land back in the box, not on the page.
     await expect(box).toHaveFocus()
+  },
+}
+
+// Your own models take the place of the sample picker, so there is never a second one.
+export const WithModels: Story = {
+  render: function Render(args) {
+    return <AiChat {...args} composer={useSampleComposer()} />
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getAllByRole('button', { name: /^Model:/ })).toHaveLength(1)
+    await expect(canvas.getByRole('button', { name: 'Model: Balanced' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Effort: Medium' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Add context' })).toBeVisible()
   },
 }
 

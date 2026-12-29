@@ -9,7 +9,7 @@ import { join, relative, resolve, dirname, extname } from 'node:path'
 import { createRequire } from 'node:module'
 
 export const DATA = {
- "version": "1.31.14",
+ "version": "1.32.0",
  "prefixes": [
   "bg",
   "text",
@@ -2080,7 +2080,7 @@ export function inlineStyleFindings(text) {
 // when the icon is written inside it in the same file. (1.30.0)
 // The parts, from the stock primitives' own svg rules (quill-check.test.mjs re-derives them):
 // these size every svg inside them…
-export const SIZES_ANY = new Set(['Button', 'ButtonGroupText', 'ComboboxItem', 'ComboboxTrigger', 'CommandItem', 'ContextMenuCheckboxItem', 'ContextMenuItem', 'ContextMenuRadioItem', 'ContextMenuSubTrigger', 'DropdownMenuCheckboxItem', 'DropdownMenuItem', 'DropdownMenuRadioItem', 'DropdownMenuSubTrigger', 'InputGroupText', 'InputOTPSeparator', 'Kbd', 'MenubarCheckboxItem', 'MenubarItem', 'MenubarRadioItem', 'MenubarSubTrigger', 'NavigationMenuLink', 'PaginationEllipsis', 'SelectItem', 'SelectScrollDownButton', 'SelectScrollUpButton', 'SelectTrigger', 'SidebarMenuButton', 'TabsTrigger', 'Toggle', 'ToggleGroupItem'])
+export const SIZES_ANY = new Set(['AttachmentMedia', 'Button', 'ButtonGroupText', 'ComboboxItem', 'ComboboxTrigger', 'CommandItem', 'ContextMenuCheckboxItem', 'ContextMenuItem', 'ContextMenuRadioItem', 'ContextMenuSubTrigger', 'DropdownMenuCheckboxItem', 'DropdownMenuItem', 'DropdownMenuRadioItem', 'DropdownMenuSubTrigger', 'InputGroupText', 'InputOTPSeparator', 'Kbd', 'MenubarCheckboxItem', 'MenubarItem', 'MenubarRadioItem', 'MenubarSubTrigger', 'NavigationMenuLink', 'PaginationEllipsis', 'SelectItem', 'SelectScrollDownButton', 'SelectScrollUpButton', 'SelectTrigger', 'SidebarMenuButton', 'TabsTrigger', 'Toggle', 'ToggleGroupItem'])
 // …these only an svg that is their direct child…
 export const SIZES_CHILD = new Set(['Alert', 'AlertDialogMedia', 'AvatarBadge', 'AvatarGroupCount', 'Badge', 'BreadcrumbEllipsis', 'BreadcrumbSeparator', 'InputGroupAddon', 'InputGroupButton', 'SidebarGroupAction', 'SidebarGroupLabel', 'SidebarMenuAction', 'SidebarMenuSubButton'])
 // …and these only in their `variant="icon"`.

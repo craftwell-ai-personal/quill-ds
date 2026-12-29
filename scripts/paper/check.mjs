@@ -56,7 +56,7 @@ export function parseTreeSummary(summary) {
   const cut = []
   for (const line of summary.split('\n')) {
     const depth = line.match(/^ */)[0].length / 2
-    const node = line.match(/^\s*(\w+) "(.*?)" \(([0-9A-Za-z]+-[0-9A-Za-z]+)\)/)
+    const node = line.match(/^\s*(\w+) "(.*?)" \(([0-9A-Za-z]+(?:-[0-9A-Za-z]+)?)\)/)
     if (node) nodes.push({ depth, type: node[1], name: node[2], id: node[3] })
     else if (/^\s*\.\.\. \d+ children/.test(line)) cut.push(nodes.findLast((candidate) => candidate.depth === depth - 1)?.id)
   }
@@ -75,6 +75,15 @@ async function paperTree(file, nodeId, asked = new Set()) {
     nodes.splice(at + 1, 0, ...deeper)
   }
   return nodes
+}
+
+/** Every layer's styles, by id. Paper answers for at most 100 layers per request. */
+export async function stylesOf(file, nodeIds) {
+  const styles = {}
+  for (let start = 0; start < nodeIds.length; start += 100) {
+    Object.assign(styles, (await file.data('get_computed_styles', { nodeIds: nodeIds.slice(start, start + 100) })).styles)
+  }
+  return styles
 }
 
 // ------------------------------------------------------------------ resolving Paper's values (pure)
@@ -278,7 +287,7 @@ async function checkStory(file, page, piece, story, { table, out, base, open, st
       // when the story IS a button, the layer carries the story's name, not `button`
       const paperIds = { text: texts[0]?.id, button: keys.button === live.tree ? recorded.nodeId : nodes.find((node) => node.type === 'Frame' && node.name === 'button')?.id }
       const wanted = [...new Set([...frames, paperIds.text].filter(Boolean))]
-      const styles = wanted.length ? (await file.data('get_computed_styles', { nodeIds: wanted })).styles : {}
+      const styles = await stylesOf(file, wanted)
       paperIds.surface = frames.find((id) => styles[id]?.backgroundColor)
       for (const kind of ['text', 'button', 'surface']) {
         if (!keys[kind]) continue

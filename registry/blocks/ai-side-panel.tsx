@@ -5,7 +5,7 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/s
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { AiMark } from '@/components/ui/ai-mark'
-import { PromptComposer } from '@/components/ui/prompt-composer'
+import { PromptComposer, type ComposerSettings } from '@/components/ui/prompt-composer'
 import { AiMessage, UserMessage } from '@/components/ui/ai-message'
 import { AiThinking } from '@/components/ui/ai-thinking'
 import { Citation, type Source } from '@/components/ui/citations'
@@ -54,6 +54,8 @@ export type AiPanelProps = {
   /** The message box's text. Pass a string to control it (and clear it yourself after onSubmit); leave it out and the panel keeps its own. */
   value?: string
   onValueChange?: (value: string) => void
+  /** Files, images, links, models and modes for the message box: see the prompt-composer guide. */
+  composer?: ComposerSettings
   /** Shown in place of the thread (the scope chip and the messages) for as long as it is passed: your list of past chats while History is open, for example. The header and the composer stay. Anything React draws nothing for (undefined, null, true, false, an empty string) means "no body", so `open ? <List /> : null` and `open && <List />` both work, and the thread is back where it was. */
   body?: React.ReactNode
   className?: string
@@ -62,7 +64,7 @@ export type AiPanelProps = {
 /** The assistant panel on its own (header, scope chip, thread and composer on one AI wash), for a layout that gives it its own column. */
 export function AiPanel({
   title = 'Assistant', scope, onScopeRemove, onHistory, close, composerRef: givenComposerRef, onSubmit = () => {},
-  children, status = 'idle', onStop, value: givenValue, onValueChange, body, className,
+  children, status = 'idle', onStop, value: givenValue, onValueChange, composer, body, className,
 }: AiPanelProps) {
   const titleId = React.useId()
   const [ownScope, setOwnScope] = React.useState<string | null>('Q3 report')
@@ -206,6 +208,7 @@ export function AiPanel({
       </div>
       <div className="px-3 pt-2 pb-3">
         <PromptComposer
+          {...composer}
           ref={composerRef}
           size="sm"
           value={value}

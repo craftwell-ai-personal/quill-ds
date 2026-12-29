@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { PromptComposer } from '@/components/ui/prompt-composer'
+import { PromptComposer, type ComposerSettings } from '@/components/ui/prompt-composer'
 import { AiMessage, UserMessage } from '@/components/ui/ai-message'
 import { AiThinking } from '@/components/ui/ai-thinking'
 import { Citation, Sources, type Source } from '@/components/ui/citations'
@@ -40,12 +40,14 @@ export type AiChatProps = {
   onValueChange?: (value: string) => void
   /** Your list of past chats for the left column, in place of the sample one: the conversation-history block, for example. undefined is the sample list; anything else React draws nothing for (null, true, false, an empty string) is no column at all, so `cond && <List />` gives no column while cond is false. */
   sidebar?: React.ReactNode
-  /** What sits in the composer's trailing slot, in place of the sample model picker. undefined is the sample picker; anything else React draws nothing for (null, true, false, an empty string) shows nothing there. */
+  /** Files, images, links, models and modes for the message box: see the prompt-composer guide. Passing `models` takes the place of the sample model picker. */
+  composer?: ComposerSettings
+  /** What sits in the composer's trailing slot, in place of the sample model picker. undefined is the sample picker (or nothing, once `composer.models` is passed); anything else React draws nothing for (null, true, false, an empty string) shows nothing there. */
   composerTrailing?: React.ReactNode
 }
 
 /** A full AI conversation page — past chats on the left, the thread in a readable column with reasoning, source chips and follow-ups, and the composer with the model picker and AI notice pinned to the bottom. */
-export function AiChat({ onSubmit = () => {}, children, status = 'idle', onStop, value: givenValue, onValueChange, sidebar, composerTrailing }: AiChatProps) {
+export function AiChat({ onSubmit = () => {}, children, status = 'idle', onStop, value: givenValue, onValueChange, sidebar, composer, composerTrailing }: AiChatProps) {
   const [ownValue, setOwnValue] = React.useState('')
   const value = givenValue === undefined ? ownValue : givenValue
   const setValue = (next: string) => {
@@ -112,6 +114,7 @@ export function AiChat({ onSubmit = () => {}, children, status = 'idle', onStop,
         </div>
         <div className="sticky bottom-0 mx-auto grid w-full max-w-thread gap-1.5 bg-background px-4 pt-2 pb-3">
           <PromptComposer
+            {...composer}
             ref={composerRef}
             size="sm"
             value={value}
@@ -129,7 +132,7 @@ export function AiChat({ onSubmit = () => {}, children, status = 'idle', onStop,
               // A value the app controls is the app's to clear.
               if (givenValue === undefined) setOwnValue('')
             }}
-            trailing={composerTrailing === undefined ? <ModelPicker models={MODELS} value={model} onValueChange={setModel} /> : noTrailing ? undefined : composerTrailing}
+            trailing={composerTrailing === undefined ? (composer?.models ? undefined : <ModelPicker models={MODELS} value={model} onValueChange={setModel} />) : noTrailing ? undefined : composerTrailing}
             placeholder="Ask a follow-up"
           />
           <AiNotice />

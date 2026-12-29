@@ -1,7 +1,7 @@
 export const usage = {
   name: 'ai-home',
   kind: 'pattern',
-  summary: "An AI assistant's start page — a soft AI glow, a greeting, the large composer with Ask/Agent modes, and starter cards.",
+  summary: "An AI assistant's start page — a soft AI glow, a greeting, the large composer, and starter cards.",
   useWhen: ['An app has a page whose main job is talking to its AI assistant, and people land on it with nothing typed yet.'],
   alternatives: [
     { name: 'prompt-composer', when: 'you only need the box, inside a page that is about something else.' },
@@ -12,6 +12,12 @@ export const usage = {
       id: 'one-glow-per-page',
       do: 'Keep the AI glow to this one start page.',
       dont: 'Add the glow behind other sections or pages — it marks the AI home, and repeated it becomes decoration.',
+      visual: false,
+    },
+    {
+      id: 'wire-the-plus',
+      do: 'Pass `composer` with `onAddFiles`, `onAddLink` and your `models`, so + and the model button do something. Use `onAdd` only when + should open something of your own.',
+      dont: 'Pass an `onAdd` that does nothing. People press + to attach a file.',
       visual: false,
     },
   ],

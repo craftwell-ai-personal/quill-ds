@@ -78,7 +78,7 @@
       "name": "model-picker",
       "kind": "component",
       "summary": "Lets people choose which AI model answers — a quiet name-and-chevron trigger in the composer that opens a list with Auto first, a line on what each model is good for, and a check on the current one.",
-      "hash": "90013e98daa28a094bbd0e7aed4d8b819e4c40d1995e198d786c0c9ecc3534d3"
+      "hash": "3bbd21d7fd6a62f971f395b431acafc7a0a0aafac0013dfc21f9d54d1acf1285"
     },
     {
       "name": "alert",
@@ -123,6 +123,13 @@
       "kind": "component",
       "summary": "Constrains any child to a fixed width-to-height ratio — a CSS-only box, most often used to reserve space for images, video embeds, and thumbnails.",
       "hash": "ec9500b72cc12c2dc4f811ee287d84f132670d5e81cedb364a69ab5d3d6444c0",
+      "code": true
+    },
+    {
+      "name": "attachment",
+      "kind": "component",
+      "summary": "A file, image or link someone has added, with its name, a thumbnail or icon, and its upload state.",
+      "hash": "f87224404933b9e7527ed19e8a781a4cb80c3ca895a4b38ff491fe3fe27aad74",
       "code": true
     },
     {
@@ -215,20 +222,20 @@
     {
       "name": "ai-home",
       "kind": "pattern",
-      "summary": "An AI assistant's start page — a soft AI glow, a greeting, the large composer with Ask/Agent modes, and starter cards.",
-      "hash": "7c95b1fb919400bcfd7c7b02704615d1e02fc984af68a28ffb6884e3d79056ac"
+      "summary": "An AI assistant's start page — a soft AI glow, a greeting, the large composer, and starter cards.",
+      "hash": "60a103c5d95c5f53d1bdd8d1e8298b3cdd0fefe8729f8549bf3c6803a7f5302e"
     },
     {
       "name": "ai-chat",
       "kind": "pattern",
       "summary": "A full AI conversation page — past chats on the left, the thread in a readable column with reasoning, source chips and follow-ups, and the composer with the model picker and AI notice pinned to the bottom.",
-      "hash": "d2b1189408bbd96f21adfd4c12fac334b41655bc904df60c79c93f105d57d2c3"
+      "hash": "95ebe0f808e0b52bbcd20cdd38265f32f31e70aa069db483057a5d9ec6b0651d"
     },
     {
       "name": "ai-side-panel",
       "kind": "pattern",
       "summary": "An AI assistant docked beside the page — a header with History and Close, a removable chip saying what it is looking at, a short thread, and the small composer, on one soft top-to-bottom AI wash.",
-      "hash": "993a0bb710282f06966f885a8190d58090510e285f02c23f51ed90a39ea8cdec"
+      "hash": "5f6d5f1bbcb898e64a5ab752aed2f91c41e4bf364d316c8c43c51ef5d76ef210"
     },
     {
       "name": "conversation-history",
@@ -616,8 +623,8 @@
     {
       "name": "prompt-composer",
       "kind": "component",
-      "summary": "The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, with slots for tools, files and a model picker.",
-      "hash": "094811d6a01c67d6cfc07560eb595a2bb946782721d2326361e77de924e9afe5"
+      "summary": "The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, and takes files, images, links and a choice of model.",
+      "hash": "9a396a207391ae24b7149280e9e96b463f8b5c2c64fd7b06b03ed9290ef5c479"
     },
     {
       "name": "question-card",
