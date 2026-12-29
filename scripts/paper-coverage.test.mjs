@@ -51,8 +51,9 @@ test('declined in the config and declined in the record agree', () => {
 
 test('a synced entry names its page, artboard, stories and the code it was drawn from', () => {
   for (const entry of state.pieces.filter((candidate) => candidate.status === 'synced')) {
-    assert.match(entry.pageId ?? '', /^p-[0-9A-Z]+-\d+$/, `${entry.slug}: page id`)
-    assert.match(entry.artboardId ?? '', /^[0-9A-Z]+-\d+$/, `${entry.slug}: artboard id`)
+    // Paper writes ids two ways: `p-1A-0` and `7EJ-0` up to 0.5.17, `Pa3O` and `a50R2` from 0.5.18
+    assert.match(entry.pageId ?? '', /^(p-[0-9A-Z]+-\d+|P[0-9A-Za-z]+)$/, `${entry.slug}: page id`)
+    assert.match(entry.artboardId ?? '', /^([0-9A-Z]+-\d+|a[0-9A-Za-z]+)$/, `${entry.slug}: artboard id`)
     assert.match(entry.sourceHash ?? '', /^[0-9a-f]{16}$/, `${entry.slug}: source hash`)
     assert.ok(entry.stories?.length >= 1, `${entry.slug}: at least one story`)
     for (const story of entry.stories) {

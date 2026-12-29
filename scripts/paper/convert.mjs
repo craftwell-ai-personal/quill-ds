@@ -608,6 +608,20 @@ const marginOf = (node) => Object.fromEntries(['top', 'right', 'bottom', 'left']
   return [side, value === 'auto' ? 'auto' : parseFloat(value) || 0]
 }))
 
+/**
+ * The margin a block's first or last child pushes out through the block's own edge (the browser collapses the two).
+ * Only for a block drawn by measured position (its children overlap): there the margin is outside the measured box
+ * and would be lost. Any other block carries it as padding.
+ */
+function escapedMargin(node, side) {
+  const { used } = node
+  const edge = side === 'top' ? 'Top' : 'Bottom'
+  if (used.display !== 'block' || used.overflowY !== 'visible' || num(used[`padding${edge}`]) > 0 || num(used[`border${edge}Width`]) > 0) return 0
+  const inside = (node.children ?? []).filter((child) => isText(child) || !['absolute', 'fixed'].includes(child.used.position))
+  if (!inside.length || inside.some(isText) || !inside.some((child) => Object.values(marginOf(child)).some((value) => value < 0))) return 0
+  return Math.max(0, Number(marginOf(side === 'top' ? inside[0] : inside.at(-1))[side]) || 0)
+}
+
 /** Does this element draw or size a box of its own (as opposed to being a bare run of text)? */
 function hasBox(node) {
   const { used } = node
@@ -941,7 +955,15 @@ export function convertTree(tree, tokenTable, { images = {} } = {}) {
     let extraPadding
     let traced = false
     if (marginItems.length) {
-      const moved = translateMargins({ axis, gap, collapse }, marginItems.map((child) => ({ margin: isText(child) ? { top: 0, right: 0, bottom: 0, left: 0 } : marginOf(child) })))
+      // A child that grows takes the free space before an auto margin along the row can, so that margin is nothing.
+      const along = axis === 'row' ? ['left', 'right'] : ['top', 'bottom']
+      const marginIn = (child) => {
+        const margin = { ...marginOf(child) }
+        if (layout.kind === 'flex' && Number(child.used.flexGrow) > 0) for (const side of along) if (margin[side] === 'auto') margin[side] = 0
+        if (collapse) for (const side of ['top', 'bottom']) if (margin[side] !== 'auto' && margin[side] >= 0) margin[side] = Math.max(margin[side], escapedMargin(child, side))
+        return margin
+      }
+      const moved = translateMargins({ axis, gap, collapse }, marginItems.map((child) => ({ margin: isText(child) ? { top: 0, right: 0, bottom: 0, left: 0 } : marginIn(child) })))
       for (const entry of moved.align) if (!children[entry.index].raw) children[entry.index].style['align-self'] = entry.value
       const boxes = marginItems.every((child) => !isText(child))
       if (moved.negative && boxes) {
@@ -966,6 +988,8 @@ export function convertTree(tree, tokenTable, { images = {} } = {}) {
           const inner = children[wrap.index]
           const wrapper = inner.wrapper ?? emit({ tag: 'div', name: 'margin', wrapper: true, style: { display: 'flex', 'flex-direction': axis === 'column' ? 'column' : 'row' }, children: [inner] })
           wrapper.style[`padding-${wrap.side}`] = px(wrap.size)
+          // the wrapper is what the row squeezes now, so it needs the child's leave to go below its content's width
+          if (inner.style?.['min-width'] === '0px') wrapper.style['min-width'] = '0px'
           inner.wrapper = wrapper
         }
 
@@ -1129,6 +1153,17 @@ export function serialize(node, { children = true } = {}) {
   return `<${node.tag}${name} style="${escapeAttr(css)}">${inner}</${node.tag}>`
 }
 
+/**
+ * A captured tree with every flex and grid box's children in the order people see them. CSS `order` can show
+ * them in another order than the code lists them; Paper has no such setting and lays layers out as they come.
+ */
+export function inVisualOrder(node) {
+  if (isText(node) || !node.children) return node
+  const children = node.children.map(inVisualOrder)
+  const place = (child) => (isText(child) ? 0 : Number(child.used?.order) || 0)
+  return { ...node, children: /flex|grid/.test(node.used.display) ? children.sort((a, b) => place(a) - place(b)) : children }
+}
+
 /** The visible text of a captured tree, in order: what Paper's text layers should read. */
 export function visibleTexts(tree) {
   const texts = []
@@ -1149,7 +1184,7 @@ export function visibleTexts(tree) {
 
 /* The properties read from the browser. `used` are resolved values (px, rgb); `spec` are
    the values the cascade asked for (`auto`, `100%`), which is how a rule is told from a result. */
-const USED = ['display', 'position', 'visibility', 'flexDirection', 'flexWrap', 'alignItems', 'justifyContent', 'alignSelf', 'alignContent', 'justifyItems', 'flexGrow', 'flexShrink', 'columnGap', 'rowGap', 'gridTemplateColumns',
+const USED = ['display', 'order', 'position', 'visibility', 'flexDirection', 'flexWrap', 'alignItems', 'justifyContent', 'alignSelf', 'alignContent', 'justifyItems', 'flexGrow', 'flexShrink', 'columnGap', 'rowGap', 'gridTemplateColumns',
   'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'overflowX', 'overflowY', 'backgroundColor', 'backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat', 'backgroundClip',
   'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
   'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius', 'boxShadow', 'opacity', 'outlineStyle', 'outlineWidth', 'outlineColor', 'outlineOffset',
@@ -1617,6 +1652,7 @@ export async function captureStory(page, storyId, { base = STORYBOOK, screenshot
   }
   const { roots, images, unread } = await page.evaluate(captureInPage, { usedProperties: USED, specProperties: SPEC, panelSelector: PANELS, breakMark: BREAK, maxImageBytes: MAX_IMAGE_BYTES, unwrap: staged })
   if (!roots.length) throw new Error(`${storyId}: the story rendered nothing visible`)
+  for (const root of roots) root.tree = inVisualOrder(root.tree)
   for (const [position, url] of unread.entries()) {
     try { images[url] = `data:image/png;base64,${(await page.locator(`[data-paper-image="${position}"]`).screenshot({ type: 'png' })).toString('base64')}` } catch { /* stays a placeholder, and is reported */ }
   }

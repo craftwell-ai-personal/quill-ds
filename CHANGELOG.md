@@ -31,6 +31,10 @@ footer reads `package.json` directly, so the displayed version updates with the 
 ### Removed
 - **Prompt Composer's mode tabs** (Ask, Agent): the `modes`, `showModes`, `mode` and `onModeChange` props and the `ComposerMode` type. No installed app used them. To switch between modes of your own, put Quill's Tabs above the composer.
 
+### Fixed
+- **Paper sync works with Paper 0.5.18**, which renamed a command and changed what its ids look like. A sync that breaks off halfway is now finished by the next one, with no stray page left behind.
+- **Paper drawings follow the order people see.** Command and Command Palette were drawn with the search icon after the text; it is back in front of it, as in the code.
+
 ## [1.31.14] — 2026-11-30
 
 ### Changed

@@ -21,7 +21,7 @@
     "sourceHash": "cfd115cbbdbe3056",
     "theme": "light",
     "notRepresentable": 148,
-    "syncedAt": "2026-10-20"
+    "syncedAt": "2026-12-29"
   },
   "foundations": {
     "page": "Foundations",
@@ -33,20 +33,21 @@
   },
   "pages": {
     "Foundations": "p-1-0",
-    "❖ Accordion": "p-3N-0",
-    "❖ Agent Steps": "p-3M-0",
-    "❖ AI Badge": "p-3L-0",
-    "❖ AI Button": "p-3K-0",
-    "❖ AI Feedback": "p-3J-0",
-    "❖ AI Mark": "p-3I-0",
-    "❖ AI Message": "p-3H-0",
-    "❖ AI Notice": "p-3G-0",
-    "❖ AI Popover": "p-3F-0",
-    "❖ AI Thinking": "p-3E-0",
-    "❖ Alert": "p-3D-0",
-    "❖ Alert Dialog": "p-3C-0",
-    "❖ Approval Card": "p-3B-0",
-    "❖ Aspect Ratio": "p-3A-0",
+    "❖ Accordion": "Pa3O",
+    "❖ Agent Steps": "p-3N-0",
+    "❖ AI Badge": "p-3M-0",
+    "❖ AI Button": "p-3L-0",
+    "❖ AI Feedback": "p-3K-0",
+    "❖ AI Mark": "p-3J-0",
+    "❖ AI Message": "p-3I-0",
+    "❖ AI Notice": "p-3H-0",
+    "❖ AI Popover": "p-3G-0",
+    "❖ AI Thinking": "p-3F-0",
+    "❖ Alert": "p-3E-0",
+    "❖ Alert Dialog": "p-3D-0",
+    "❖ Approval Card": "p-3C-0",
+    "❖ Aspect Ratio": "p-3B-0",
+    "❖ Attachment": "p-3A-0",
     "❖ Avatar": "p-39-0",
     "❖ Badge": "p-38-0",
     "❖ Breadcrumb": "p-37-0",
@@ -166,6 +167,7 @@
   },
   "ownedPages": [
     "p-1-0",
+    "Pa3O",
     "p-3N-0",
     "p-3M-0",
     "p-3L-0",
@@ -305,7 +307,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Accordion",
-      "pageId": "p-3N-0",
+      "pageId": "Pa3O",
       "artboardId": "7EJ-0",
       "sources": [
         "src/components/ui/accordion.tsx",
@@ -393,7 +395,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Agent Steps",
-      "pageId": "p-3M-0",
+      "pageId": "p-3N-0",
       "artboardId": "7HP-0",
       "sources": [
         "registry/lib/agent-steps.tsx",
@@ -401,7 +403,7 @@
         "src/usage/agent-steps.usage.mjs"
       ],
       "sourceHash": "33277e29a1c7936b",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 4,
         "nodes": 111,
@@ -424,7 +426,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4R9F-0",
+              "nodeId": "4WV5-0",
               "size": [
                 448,
                 224.44
@@ -444,7 +446,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RBE-0",
+              "nodeId": "4WX4-0",
               "size": [
                 448,
                 90.81
@@ -464,7 +466,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RC7-0",
+              "nodeId": "4WXX-0",
               "size": [
                 448,
                 90.81
@@ -484,7 +486,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RCX-0",
+              "nodeId": "4WYN-0",
               "size": [
                 448,
                 124.22
@@ -501,7 +503,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Badge",
-      "pageId": "p-3L-0",
+      "pageId": "p-3M-0",
       "artboardId": "7JU-0",
       "sources": [
         "registry/lib/ai-badge.tsx",
@@ -509,7 +511,7 @@
         "src/usage/ai-badge.usage.mjs"
       ],
       "sourceHash": "95b0096bb0c3c053",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 12,
@@ -532,7 +534,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RE5-0",
+              "nodeId": "4WZV-0",
               "size": [
                 75.13,
                 20
@@ -552,7 +554,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4REG-0",
+              "nodeId": "4X06-0",
               "size": [
                 95.23,
                 20
@@ -572,7 +574,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RER-0",
+              "nodeId": "4X0H-0",
               "size": [
                 182.17,
                 20
@@ -589,7 +591,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Button",
-      "pageId": "p-3K-0",
+      "pageId": "p-3L-0",
       "artboardId": "7L0-0",
       "sources": [
         "registry/lib/ai-button.tsx",
@@ -597,7 +599,7 @@
         "src/usage/ai-button.usage.mjs"
       ],
       "sourceHash": "f0e2ca249612d5e9",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 21,
@@ -620,7 +622,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RFA-0",
+              "nodeId": "4X10-0",
               "size": [
                 84.83,
                 32
@@ -640,7 +642,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RFM-0",
+              "nodeId": "4X1C-0",
               "size": [
                 117.8,
                 32
@@ -660,7 +662,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RFY-0",
+              "nodeId": "4X1O-0",
               "size": [
                 534.86,
                 36
@@ -677,7 +679,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Feedback",
-      "pageId": "p-3J-0",
+      "pageId": "p-3K-0",
       "artboardId": "7LU-0",
       "sources": [
         "registry/lib/ai-feedback.tsx",
@@ -787,7 +789,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Mark",
-      "pageId": "p-3I-0",
+      "pageId": "p-3J-0",
       "artboardId": "7MT-0",
       "sources": [
         "registry/lib/ai-mark.tsx",
@@ -795,7 +797,7 @@
         "src/usage/ai-mark.usage.mjs"
       ],
       "sourceHash": "b1ebc2c6da4bcc65",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 2,
         "nodes": 7,
@@ -818,7 +820,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RH2-0",
+              "nodeId": "4X2S-0",
               "size": [
                 18,
                 18
@@ -838,7 +840,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RHC-0",
+              "nodeId": "4X32-0",
               "size": [
                 162,
                 28
@@ -855,7 +857,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Message",
-      "pageId": "p-3H-0",
+      "pageId": "p-3I-0",
       "artboardId": "7N6-0",
       "sources": [
         "registry/lib/ai-message.tsx",
@@ -886,7 +888,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VCM-0",
+              "nodeId": "4X3V-0",
               "size": [
                 576,
                 167.63
@@ -906,7 +908,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VDO-0",
+              "nodeId": "4X4X-0",
               "size": [
                 576,
                 139.63
@@ -926,7 +928,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VEJ-0",
+              "nodeId": "4X5S-0",
               "size": [
                 576,
                 86.75
@@ -946,7 +948,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VF9-0",
+              "nodeId": "4X6I-0",
               "size": [
                 576,
                 63.41
@@ -966,7 +968,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VFY-0",
+              "nodeId": "4X77-0",
               "size": [
                 576,
                 113.11
@@ -986,7 +988,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VGQ-0",
+              "nodeId": "4X7Z-0",
               "size": [
                 576,
                 50
@@ -1006,7 +1008,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VHC-0",
+              "nodeId": "4X8L-0",
               "size": [
                 576,
                 82.66
@@ -1023,7 +1025,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Notice",
-      "pageId": "p-3G-0",
+      "pageId": "p-3H-0",
       "artboardId": "7P9-0",
       "sources": [
         "registry/lib/ai-notice.tsx",
@@ -1091,7 +1093,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Popover",
-      "pageId": "p-3F-0",
+      "pageId": "p-3G-0",
       "artboardId": "7PN-0",
       "sources": [
         "registry/lib/ai-popover.tsx",
@@ -1124,7 +1126,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VI8-0",
+              "nodeId": "4X9H-0",
               "size": [
                 416,
                 66.23
@@ -1133,7 +1135,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4VIR-0",
+              "nodeId": "4XA0-0",
               "size": [
                 384,
                 184.73
@@ -1153,7 +1155,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VJJ-0",
+              "nodeId": "4XAS-0",
               "size": [
                 416,
                 66.23
@@ -1162,7 +1164,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4VK2-0",
+              "nodeId": "4XBB-0",
               "size": [
                 384,
                 97.41
@@ -1182,7 +1184,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VKS-0",
+              "nodeId": "4XC1-0",
               "size": [
                 416,
                 32
@@ -1191,7 +1193,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4VL4-0",
+              "nodeId": "4XCD-0",
               "size": [
                 384,
                 184.73
@@ -1208,7 +1210,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ AI Thinking",
-      "pageId": "p-3E-0",
+      "pageId": "p-3F-0",
       "artboardId": "7QV-0",
       "sources": [
         "registry/lib/ai-thinking.tsx",
@@ -1216,7 +1218,7 @@
         "src/usage/ai-thinking.usage.mjs"
       ],
       "sourceHash": "93582ca9c8cfa644",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 19,
@@ -1239,7 +1241,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RRH-0",
+              "nodeId": "4XD7-0",
               "size": [
                 320,
                 47.41
@@ -1259,7 +1261,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RRZ-0",
+              "nodeId": "4XDP-0",
               "size": [
                 320,
                 95.41
@@ -1279,7 +1281,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RSI-0",
+              "nodeId": "4XE8-0",
               "size": [
                 320,
                 19.41
@@ -1296,7 +1298,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Alert",
-      "pageId": "p-3D-0",
+      "pageId": "p-3E-0",
       "artboardId": "7RJ-0",
       "sources": [
         "src/components/ui/alert.tsx",
@@ -1424,7 +1426,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Alert Dialog",
-      "pageId": "p-3C-0",
+      "pageId": "p-3D-0",
       "artboardId": "61G-0",
       "sources": [
         "src/components/ui/alert-dialog.tsx",
@@ -1542,7 +1544,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Approval Card",
-      "pageId": "p-3B-0",
+      "pageId": "p-3C-0",
       "artboardId": "54-0",
       "sources": [
         "registry/lib/approval-card.tsx",
@@ -1550,7 +1552,7 @@
         "src/usage/approval-card.usage.mjs"
       ],
       "sourceHash": "1a4cb21ffe435cfa",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 70,
@@ -1575,7 +1577,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RSY-0",
+              "nodeId": "4XEO-0",
               "size": [
                 480,
                 256.44
@@ -1595,7 +1597,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RU6-0",
+              "nodeId": "4XFW-0",
               "size": [
                 480,
                 117.41
@@ -1615,12 +1617,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RUY-0",
+              "nodeId": "4XGO-0",
               "size": [
                 480,
                 256.44
               ],
-              "htmlHash": "36e3326fba939b66"
+              "htmlHash": "7c33c374b11c9527"
             }
           ]
         }
@@ -1632,7 +1634,7 @@
       "kind": "component",
       "status": "synced",
       "page": "❖ Aspect Ratio",
-      "pageId": "p-3A-0",
+      "pageId": "p-3B-0",
       "artboardId": "80T-0",
       "sources": [
         "src/components/ui/aspect-ratio.tsx",
@@ -1729,6 +1731,176 @@
                 80
               ],
               "htmlHash": "785e4a056cba5d13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "attachment",
+      "name": "Attachment",
+      "kind": "component",
+      "status": "synced",
+      "page": "❖ Attachment",
+      "pageId": "p-3A-0",
+      "artboardId": "a50R2",
+      "sources": [
+        "src/components/ui/attachment.tsx",
+        "src/stories/attachment.stories.tsx",
+        "src/usage/attachment.usage.mjs"
+      ],
+      "sourceHash": "49ac1facead9a3e7",
+      "syncedAt": "2026-12-29",
+      "counts": {
+        "stories": 7,
+        "nodes": 91,
+        "approximated": 0,
+        "bound": 300,
+        "bindable": 313,
+        "bindingRate": 0.958
+      },
+      "notes": [],
+      "lost": [
+        "attachment-group: mask not carried"
+      ],
+      "stories": [
+        {
+          "id": "components-attachment--default",
+          "title": "Default",
+          "opened": "none",
+          "nodes": 10,
+          "approximated": 0,
+          "bound": 30,
+          "bindable": 31,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50RB",
+              "size": [
+                215.8,
+                58
+              ],
+              "htmlHash": "54be58e0a7493fda"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--image",
+          "title": "Image",
+          "opened": "none",
+          "nodes": 10,
+          "approximated": 0,
+          "bound": 29,
+          "bindable": 30,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50RV",
+              "size": [
+                203.38,
+                58
+              ],
+              "htmlHash": "31e0c76cf1c6931a"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--sizes",
+          "title": "Sizes",
+          "opened": "none",
+          "nodes": 22,
+          "approximated": 0,
+          "bound": 76,
+          "bindable": 79,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50SE",
+              "size": [
+                183.8,
+                172
+              ],
+              "htmlHash": "0b98feca9ac18233"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--group",
+          "title": "Group",
+          "opened": "none",
+          "nodes": 17,
+          "approximated": 0,
+          "bound": 72,
+          "bindable": 75,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50TB",
+              "size": [
+                320,
+                152.98
+              ],
+              "htmlHash": "0a02b16ab51469ba"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--link",
+          "title": "Link",
+          "opened": "none",
+          "nodes": 11,
+          "approximated": 0,
+          "bound": 30,
+          "bindable": 31,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50U5",
+              "size": [
+                183.84,
+                58
+              ],
+              "htmlHash": "e0415cfae90f87e6"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--uploading",
+          "title": "Uploading",
+          "opened": "none",
+          "nodes": 11,
+          "approximated": 0,
+          "bound": 33,
+          "bindable": 36,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50UR",
+              "size": [
+                228.5,
+                58
+              ],
+              "htmlHash": "8a39977bf1d69ed7"
+            }
+          ]
+        },
+        {
+          "id": "components-attachment--failed",
+          "title": "Failed",
+          "opened": "none",
+          "nodes": 10,
+          "approximated": 0,
+          "bound": 30,
+          "bindable": 31,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a50VC",
+              "size": [
+                216.38,
+                58
+              ],
+              "htmlHash": "20020b56d7556bfe"
             }
           ]
         }
@@ -3054,7 +3226,7 @@
         "src/usage/citations.usage.mjs"
       ],
       "sourceHash": "8e36c1c3ecd3fa30",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 4,
         "nodes": 82,
@@ -3077,7 +3249,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RW7-0",
+              "nodeId": "4XHX-0",
               "size": [
                 544,
                 107.36
@@ -3097,7 +3269,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RX6-0",
+              "nodeId": "4XIW-0",
               "size": [
                 544,
                 204.22
@@ -3117,7 +3289,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RYP-0",
+              "nodeId": "4XKF-0",
               "size": [
                 544,
                 97.41
@@ -3137,7 +3309,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4RZG-0",
+              "nodeId": "4XL6-0",
               "size": [
                 544,
                 20.45
@@ -3232,7 +3404,7 @@
         "src/usage/combobox.usage.mjs"
       ],
       "sourceHash": "ce96db870fc02959",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-29",
       "counts": {
         "stories": 3,
         "nodes": 43,
@@ -3257,7 +3429,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "488X-0",
+              "nodeId": "a5263",
               "size": [
                 256,
                 157.41
@@ -3266,12 +3438,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4897-0",
+              "nodeId": "a526D",
               "size": [
                 208,
                 71.41
               ],
-              "htmlHash": "16728839a1395955"
+              "htmlHash": "eab4a725c1071821"
             }
           ]
         },
@@ -3286,7 +3458,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "489Q-0",
+              "nodeId": "a526X",
               "size": [
                 256,
                 258.44
@@ -3295,7 +3467,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48A3-0",
+              "nodeId": "a527B",
               "size": [
                 179,
                 172.44
@@ -3315,7 +3487,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48AU-0",
+              "nodeId": "a5282",
               "size": [
                 256,
                 80
@@ -3340,7 +3512,7 @@
         "src/usage/command.usage.mjs"
       ],
       "sourceHash": "1daf08b05ff3d16c",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-29",
       "counts": {
         "stories": 3,
         "nodes": 64,
@@ -3365,12 +3537,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48BC-0",
+              "nodeId": "a528K",
               "size": [
                 288,
                 213.22
               ],
-              "htmlHash": "1412513aef3a80cd"
+              "htmlHash": "02bd798f2b799565"
             }
           ]
         },
@@ -3385,7 +3557,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48CQ-0",
+              "nodeId": "a529Z",
               "size": [
                 189.92,
                 80
@@ -3405,12 +3577,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48D4-0",
+              "nodeId": "a52AD",
               "size": [
                 288,
                 144.81
               ],
-              "htmlHash": "195300707c8565ed"
+              "htmlHash": "4c097f5ff2ded7fb"
             }
           ]
         }
@@ -4134,7 +4306,7 @@
         "src/usage/icon.usage.mjs"
       ],
       "sourceHash": "bbcb99e3bc018eb9",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 4,
         "nodes": 489,
@@ -4157,7 +4329,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4S02-0",
+              "nodeId": "4XLS-0",
               "size": [
                 24,
                 24
@@ -4177,7 +4349,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4S0B-0",
+              "nodeId": "4XM1-0",
               "size": [
                 145.67,
                 19.41
@@ -4197,7 +4369,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4S0O-0",
+              "nodeId": "4XME-0",
               "size": [
                 20,
                 20
@@ -4217,7 +4389,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4S0X-0",
+              "nodeId": "4XMN-0",
               "size": [
                 1200,
                 934.5
@@ -5168,48 +5340,39 @@
         "src/stories/model-picker.stories.tsx",
         "src/usage/model-picker.usage.mjs"
       ],
-      "sourceHash": "00862a760af1e1c3",
-      "syncedAt": "2026-10-18",
+      "sourceHash": "fda17fa726a060a6",
+      "syncedAt": "2026-12-29",
       "counts": {
-        "stories": 2,
-        "nodes": 46,
-        "approximated": 2,
-        "bound": 146,
-        "bindable": 152,
-        "bindingRate": 0.961
+        "stories": 4,
+        "nodes": 87,
+        "approximated": 3,
+        "bound": 240,
+        "bindable": 249,
+        "bindingRate": 0.964
       },
       "notes": [],
       "lost": [
         "button: background-clip: padding-box not carried",
-        "dropdown-menu-trigger: background-clip: padding-box not carried"
+        "dropdown-menu-trigger: background-clip: padding-box not carried ×2"
       ],
       "stories": [
         {
           "id": "components-modelpicker--in-the-composer",
           "title": "In The Composer",
-          "opened": "story",
-          "nodes": 43,
-          "approximated": 2,
-          "bound": 138,
-          "bindable": 143,
+          "opened": "none",
+          "nodes": 15,
+          "approximated": 1,
+          "bound": 31,
+          "bindable": 35,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4SKS-0",
+              "nodeId": "a52VR",
               "size": [
                 544,
                 84
               ],
-              "htmlHash": "e0e72240bf034682"
-            },
-            {
-              "part": "panel-1",
-              "nodeId": "4SLJ-0",
-              "size": [
-                288,
-                249
-              ],
-              "htmlHash": "aa135738b7985b9c"
+              "htmlHash": "65192757e62062f2"
             }
           ]
         },
@@ -5224,12 +5387,70 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4SMR-0",
+              "nodeId": "a52WN",
               "size": [
-                96.64,
+                92.64,
                 28
               ],
-              "htmlHash": "0d263b43d4ec3bdf"
+              "htmlHash": "bc31a33624c0777a"
+            }
+          ]
+        },
+        {
+          "id": "components-modelpicker--grouped-by-provider",
+          "title": "Grouped By Provider",
+          "opened": "story",
+          "nodes": 41,
+          "approximated": 2,
+          "bound": 115,
+          "bindable": 117,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a52X1",
+              "size": [
+                127.13,
+                211.94
+              ],
+              "htmlHash": "fc16892e4a66f4ca"
+            },
+            {
+              "part": "panel-1",
+              "nodeId": "a52XB",
+              "size": [
+                288,
+                266
+              ],
+              "htmlHash": "0667f3c3821377a9"
+            }
+          ]
+        },
+        {
+          "id": "components-modelpicker--mode-menu",
+          "title": "Mode Menu",
+          "opened": "click",
+          "nodes": 28,
+          "approximated": 0,
+          "bound": 86,
+          "bindable": 88,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a52YQ",
+              "size": [
+                133.16,
+                272.94
+              ],
+              "htmlHash": "8f09291bbecb61c9"
+            },
+            {
+              "part": "panel-1",
+              "nodeId": "a52Z0",
+              "size": [
+                240,
+                192
+              ],
+              "htmlHash": "190029b9a3a48d96"
             }
           ]
         }
@@ -5808,38 +6029,38 @@
         "src/stories/prompt-composer.stories.tsx",
         "src/usage/prompt-composer.usage.mjs"
       ],
-      "sourceHash": "7fdcbfbb35deed9d",
-      "syncedAt": "2026-10-20",
+      "sourceHash": "e94a53d933795e95",
+      "syncedAt": "2026-12-29",
       "counts": {
-        "stories": 10,
-        "nodes": 149,
-        "approximated": 13,
-        "bound": 384,
-        "bindable": 416,
-        "bindingRate": 0.923
+        "stories": 13,
+        "nodes": 324,
+        "approximated": 16,
+        "bound": 735,
+        "bindable": 791,
+        "bindingRate": 0.929
       },
       "notes": [],
       "lost": [
-        "button: background-clip: padding-box not carried ×9"
+        "button: background-clip: padding-box not carried ×12"
       ],
       "stories": [
         {
           "id": "components-promptcomposer--large",
           "title": "Large",
           "opened": "none",
-          "nodes": 11,
+          "nodes": 13,
           "approximated": 1,
-          "bound": 26,
-          "bindable": 29,
+          "bound": 27,
+          "bindable": 30,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VLY-0",
+              "nodeId": "a52BG",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "2b4e548fc8f9f815"
+              "htmlHash": "6183ffd8a80ae911"
             }
           ]
         },
@@ -5847,19 +6068,19 @@
           "id": "components-promptcomposer--small",
           "title": "Small",
           "opened": "none",
-          "nodes": 11,
+          "nodes": 13,
           "approximated": 1,
-          "bound": 26,
-          "bindable": 29,
+          "bound": 27,
+          "bindable": 30,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VMP-0",
+              "nodeId": "a52C9",
               "size": [
                 576,
                 84
               ],
-              "htmlHash": "dcbd3e9e133e218a"
+              "htmlHash": "99c15e7119375b08"
             }
           ]
         },
@@ -5867,19 +6088,19 @@
           "id": "components-promptcomposer--working",
           "title": "Working",
           "opened": "none",
-          "nodes": 11,
+          "nodes": 13,
           "approximated": 1,
-          "bound": 28,
-          "bindable": 30,
+          "bound": 29,
+          "bindable": 31,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VNG-0",
+              "nodeId": "a52D2",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "57935d27c03d9f34"
+              "htmlHash": "2c1f57be956fc0d2"
             }
           ]
         },
@@ -5887,19 +6108,19 @@
           "id": "components-promptcomposer--disabled",
           "title": "Disabled",
           "opened": "none",
-          "nodes": 11,
+          "nodes": 13,
           "approximated": 1,
-          "bound": 26,
-          "bindable": 29,
+          "bound": 27,
+          "bindable": 30,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VO7-0",
+              "nodeId": "a52DV",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "7eb98f997bb010eb"
+              "htmlHash": "a3dce58609cc5213"
             }
           ]
         },
@@ -5907,19 +6128,19 @@
           "id": "components-promptcomposer--error-state",
           "title": "Error State",
           "opened": "none",
-          "nodes": 15,
+          "nodes": 17,
           "approximated": 1,
-          "bound": 33,
-          "bindable": 36,
+          "bound": 34,
+          "bindable": 37,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VOY-0",
+              "nodeId": "a52EO",
               "size": [
                 576,
                 133.41
               ],
-              "htmlHash": "52b3a329c02522ec"
+              "htmlHash": "24ab9ab33fb5889d"
             }
           ]
         },
@@ -5927,19 +6148,19 @@
           "id": "components-promptcomposer--with-mic",
           "title": "With Mic",
           "opened": "none",
-          "nodes": 10,
+          "nodes": 12,
           "approximated": 1,
-          "bound": 21,
-          "bindable": 24,
+          "bound": 22,
+          "bindable": 25,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VPO-0",
+              "nodeId": "a52FG",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "139bf18d3009795e"
+              "htmlHash": "012b634504851db2"
             }
           ]
         },
@@ -5947,39 +6168,108 @@
           "id": "components-promptcomposer--with-attachments",
           "title": "With Attachments",
           "opened": "none",
-          "nodes": 33,
+          "nodes": 40,
           "approximated": 2,
           "bound": 101,
-          "bindable": 106,
+          "bindable": 108,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VQE-0",
+              "nodeId": "a52G8",
               "size": [
                 576,
                 166
               ],
-              "htmlHash": "6eaa78ca215daa66"
+              "htmlHash": "3839529d1af935ea"
             }
           ]
         },
         {
-          "id": "components-promptcomposer--with-modes",
-          "title": "With Modes",
+          "id": "components-promptcomposer--attachment-types-and-states",
+          "title": "Attachment Types And States",
           "opened": "none",
-          "nodes": 24,
-          "approximated": 4,
-          "bound": 65,
-          "bindable": 71,
+          "nodes": 91,
+          "approximated": 2,
+          "bound": 223,
+          "bindable": 238,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VRW-0",
+              "nodeId": "a52I0",
               "size": [
                 576,
-                142.41
+                328
               ],
-              "htmlHash": "cb577c83a5d8873e"
+              "htmlHash": "3bea98167baaa763"
+            }
+          ]
+        },
+        {
+          "id": "components-promptcomposer--add-context-menu",
+          "title": "Add Context Menu",
+          "opened": "click",
+          "nodes": 28,
+          "approximated": 2,
+          "bound": 82,
+          "bindable": 85,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a52LO",
+              "size": [
+                576,
+                108
+              ],
+              "htmlHash": "4eb0dbecc5cfb24f"
+            },
+            {
+              "part": "panel-1",
+              "nodeId": "a52MK",
+              "size": [
+                192,
+                102.22
+              ],
+              "htmlHash": "6d8289736073c9ea"
+            }
+          ]
+        },
+        {
+          "id": "components-promptcomposer--model-and-mode",
+          "title": "Model And Mode",
+          "opened": "none",
+          "nodes": 26,
+          "approximated": 2,
+          "bound": 47,
+          "bindable": 52,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a52N5",
+              "size": [
+                576,
+                108
+              ],
+              "htmlHash": "0c0ff688414594aa"
+            }
+          ]
+        },
+        {
+          "id": "components-promptcomposer--narrow-panel",
+          "title": "Narrow Panel",
+          "opened": "none",
+          "nodes": 31,
+          "approximated": 1,
+          "bound": 56,
+          "bindable": 61,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a52OE",
+              "size": [
+                576,
+                122
+              ],
+              "htmlHash": "513294ed65630397"
             }
           ]
         },
@@ -5987,19 +6277,19 @@
           "id": "components-promptcomposer--slash-commands",
           "title": "Slash Commands",
           "opened": "none",
-          "nodes": 11,
+          "nodes": 13,
           "approximated": 1,
-          "bound": 25,
-          "bindable": 28,
+          "bound": 26,
+          "bindable": 29,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VT5-0",
+              "nodeId": "a52Q2",
               "size": [
                 576,
                 84
               ],
-              "htmlHash": "fd0dc76626015eb9"
+              "htmlHash": "d4850cb025f5f64e"
             }
           ]
         },
@@ -6007,19 +6297,19 @@
           "id": "components-promptcomposer--notebook",
           "title": "Notebook",
           "opened": "none",
-          "nodes": 12,
+          "nodes": 14,
           "approximated": 0,
-          "bound": 33,
-          "bindable": 34,
+          "bound": 34,
+          "bindable": 35,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VTW-0",
+              "nodeId": "a52QV",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "a7c649c213188feb"
+              "htmlHash": "16958e7dc3014d60"
             }
           ]
         }
@@ -6039,7 +6329,7 @@
         "src/usage/question-card.usage.mjs"
       ],
       "sourceHash": "1d06e5717aeb51f7",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 6,
         "nodes": 224,
@@ -6064,7 +6354,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4SW1-0",
+              "nodeId": "4YHR-0",
               "size": [
                 480,
                 321.03
@@ -6084,7 +6374,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4SXN-0",
+              "nodeId": "4YJD-0",
               "size": [
                 480,
                 361.03
@@ -6104,7 +6394,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4SZC-0",
+              "nodeId": "4YL2-0",
               "size": [
                 480,
                 321.03
@@ -6124,7 +6414,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T0U-0",
+              "nodeId": "4YMK-0",
               "size": [
                 480,
                 190.22
@@ -6144,7 +6434,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T1R-0",
+              "nodeId": "4YNH-0",
               "size": [
                 480,
                 305.03
@@ -6164,7 +6454,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T39-0",
+              "nodeId": "4YOZ-0",
               "size": [
                 480,
                 321.03
@@ -7411,7 +7701,7 @@
         "src/usage/suggested-prompts.usage.mjs"
       ],
       "sourceHash": "6b588439513cac1d",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 42,
@@ -7434,7 +7724,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T4Y-0",
+              "nodeId": "4YQO-0",
               "size": [
                 640,
                 32
@@ -7454,7 +7744,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T5J-0",
+              "nodeId": "4YR9-0",
               "size": [
                 640,
                 59.41
@@ -7474,7 +7764,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T6F-0",
+              "nodeId": "4YS5-0",
               "size": [
                 640,
                 81.81
@@ -8521,7 +8811,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VUS-0",
+              "nodeId": "4YSX-0",
               "size": [
                 448,
                 321.86
@@ -8545,15 +8835,15 @@
         "src/stories/patterns/AiChat.stories.tsx",
         "src/usage/ai-chat.usage.mjs"
       ],
-      "sourceHash": "43ebca88501af15e",
-      "syncedAt": "2026-10-17",
+      "sourceHash": "23e391a5ab535876",
+      "syncedAt": "2026-12-29",
       "counts": {
         "stories": 5,
-        "nodes": 442,
+        "nodes": 452,
         "approximated": 37,
-        "bound": 1339,
-        "bindable": 1378,
-        "bindingRate": 0.972
+        "bound": 1356,
+        "bindable": 1383,
+        "bindingRate": 0.98
       },
       "notes": [],
       "lost": [
@@ -8564,19 +8854,19 @@
           "id": "patterns-ai-ai-chat--default",
           "title": "Default",
           "opened": "none",
-          "nodes": 86,
+          "nodes": 88,
           "approximated": 8,
-          "bound": 266,
-          "bindable": 277,
+          "bound": 271,
+          "bindable": 278,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Q5B-0",
+              "nodeId": "a51GN",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "2b4f5bb0daf11f3a"
+              "htmlHash": "442cb9c47556d555"
             }
           ]
         },
@@ -8584,19 +8874,19 @@
           "id": "patterns-ai-ai-chat--app-conversation",
           "title": "App Conversation",
           "opened": "none",
-          "nodes": 74,
+          "nodes": 76,
           "approximated": 6,
-          "bound": 242,
-          "bindable": 247,
+          "bound": 244,
+          "bindable": 248,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Q8T-0",
+              "nodeId": "a51K7",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "729c04f3fff637be"
+              "htmlHash": "ea929d64784755bc"
             }
           ]
         },
@@ -8604,19 +8894,19 @@
           "id": "patterns-ai-ai-chat--own-sidebar",
           "title": "Own Sidebar",
           "opened": "none",
-          "nodes": 55,
+          "nodes": 57,
           "approximated": 4,
-          "bound": 176,
-          "bindable": 183,
+          "bound": 178,
+          "bindable": 184,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4QBK-0",
+              "nodeId": "a51N0",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "3555555f54c67ce1"
+              "htmlHash": "84c585a0f0f3c896"
             }
           ]
         },
@@ -8624,19 +8914,19 @@
           "id": "patterns-ai-ai-chat--no-sidebar",
           "title": "No Sidebar",
           "opened": "none",
-          "nodes": 66,
+          "nodes": 68,
           "approximated": 7,
-          "bound": 180,
-          "bindable": 189,
+          "bound": 185,
+          "bindable": 190,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4QDK-0",
+              "nodeId": "a51P2",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "b38d0d0515c79c02"
+              "htmlHash": "fc45b6f5accd26e1"
             }
           ]
         },
@@ -8644,19 +8934,19 @@
           "id": "patterns-ai-ai-chat--agent-pieces-in-one-thread",
           "title": "Agent Pieces In One Thread",
           "opened": "none",
-          "nodes": 161,
+          "nodes": 163,
           "approximated": 12,
-          "bound": 475,
-          "bindable": 482,
+          "bound": 478,
+          "bindable": 483,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4QGB-0",
+              "nodeId": "a51RV",
               "size": [
                 1232,
-                1367.25
+                1369.31
               ],
-              "htmlHash": "a0e6cd5f2ef38d94"
+              "htmlHash": "8ba08288b32d1df8"
             }
           ]
         }
@@ -8675,14 +8965,14 @@
         "src/stories/patterns/AiHome.stories.tsx",
         "src/usage/ai-home.usage.mjs"
       ],
-      "sourceHash": "0d4f01bc31c078e1",
-      "syncedAt": "2026-10-18",
+      "sourceHash": "c9a63476273edd66",
+      "syncedAt": "2026-12-29",
       "counts": {
-        "stories": 2,
-        "nodes": 92,
-        "approximated": 10,
-        "bound": 316,
-        "bindable": 332,
+        "stories": 1,
+        "nodes": 46,
+        "approximated": 3,
+        "bound": 138,
+        "bindable": 145,
         "bindingRate": 0.952
       },
       "notes": [],
@@ -8695,38 +8985,18 @@
           "title": "Default",
           "opened": "none",
           "nodes": 46,
-          "approximated": 5,
-          "bound": 158,
-          "bindable": 166,
+          "approximated": 3,
+          "bound": 138,
+          "bindable": 145,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4T9T-0",
+              "nodeId": "a52RT",
               "size": [
                 1232,
                 480
               ],
-              "htmlHash": "5c7bb9c27bb270ad"
-            }
-          ]
-        },
-        {
-          "id": "patterns-ai-ai-home--agent-tab",
-          "title": "Agent Tab",
-          "opened": "none",
-          "nodes": 46,
-          "approximated": 5,
-          "bound": 158,
-          "bindable": 166,
-          "parts": [
-            {
-              "part": "main",
-              "nodeId": "4TBT-0",
-              "size": [
-                1232,
-                480
-              ],
-              "htmlHash": "0cf1f8ee9cb23730"
+              "htmlHash": "c2ccaf48ca1592af"
             }
           ]
         }
@@ -8745,15 +9015,15 @@
         "src/stories/patterns/AiSidePanel.stories.tsx",
         "src/usage/ai-side-panel.usage.mjs"
       ],
-      "sourceHash": "50b51a1ac21cb5a9",
-      "syncedAt": "2026-10-18",
+      "sourceHash": "c9fd6248ae2646f6",
+      "syncedAt": "2026-12-29",
       "counts": {
         "stories": 3,
-        "nodes": 117,
+        "nodes": 123,
         "approximated": 9,
-        "bound": 311,
-        "bindable": 336,
-        "bindingRate": 0.926
+        "bound": 320,
+        "bindable": 339,
+        "bindingRate": 0.944
       },
       "notes": [],
       "lost": [
@@ -8764,19 +9034,19 @@
           "id": "patterns-ai-ai-side-panel--default",
           "title": "Default",
           "opened": "none",
-          "nodes": 49,
+          "nodes": 51,
           "approximated": 4,
-          "bound": 127,
-          "bindable": 137,
+          "bound": 131,
+          "bindable": 138,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TDY-0",
+              "nodeId": "a520M",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "9a4583871004debc"
+              "htmlHash": "eb99704b95835a2b"
             }
           ]
         },
@@ -8784,19 +9054,19 @@
           "id": "patterns-ai-ai-side-panel--no-scope",
           "title": "No Scope",
           "opened": "none",
-          "nodes": 44,
+          "nodes": 46,
           "approximated": 4,
-          "bound": 116,
-          "bindable": 126,
+          "bound": 120,
+          "bindable": 127,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TG3-0",
+              "nodeId": "a522T",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "feeec1366839b201"
+              "htmlHash": "00992a145248c327"
             }
           ]
         },
@@ -8804,19 +9074,19 @@
           "id": "patterns-ai-ai-side-panel--empty-app-thread",
           "title": "Empty App Thread",
           "opened": "none",
-          "nodes": 24,
+          "nodes": 26,
           "approximated": 1,
-          "bound": 68,
-          "bindable": 73,
+          "bound": 69,
+          "bindable": 74,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TI0-0",
+              "nodeId": "a524S",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "c7979e46265fe89c"
+              "htmlHash": "cce85e9a54dfe78e"
             }
           ]
         }
@@ -8836,7 +9106,7 @@
         "src/usage/alerts.usage.mjs"
       ],
       "sourceHash": "7d500ba27562184f",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -8859,7 +9129,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TJ6-0",
+              "nodeId": "4Z4W-0",
               "size": [
                 560,
                 208.44
@@ -8932,7 +9202,7 @@
         "src/usage/announcement-banner.usage.mjs"
       ],
       "sourceHash": "ce888821b518981f",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 21,
@@ -8957,7 +9227,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TK8-0",
+              "nodeId": "4Z5Y-0",
               "size": [
                 880,
                 120
@@ -9128,7 +9398,7 @@
         "src/usage/chat.usage.mjs"
       ],
       "sourceHash": "4623cb41b09c4ccd",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 25,
@@ -9153,7 +9423,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TL8-0",
+              "nodeId": "4Z6Y-0",
               "size": [
                 384,
                 480
@@ -9178,7 +9448,7 @@
         "src/usage/checkout.usage.mjs"
       ],
       "sourceHash": "c4f9fc09c51da8f8",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 63,
@@ -9203,7 +9473,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TMB-0",
+              "nodeId": "4Z81-0",
               "size": [
                 880,
                 461.67
@@ -9228,7 +9498,7 @@
         "src/usage/command-palette.usage.mjs"
       ],
       "sourceHash": "b33b2ffb75a37942",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-12-29",
       "counts": {
         "stories": 1,
         "nodes": 43,
@@ -9251,12 +9521,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TOT-0",
+              "nodeId": "a52TV",
               "size": [
                 448,
                 274.03
               ],
-              "htmlHash": "9b3c5f515274934e"
+              "htmlHash": "85420f4336f88421"
             }
           ]
         }
@@ -9326,7 +9596,7 @@
         "src/usage/conversation-history.usage.mjs"
       ],
       "sourceHash": "619146c9cd167b06",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 3,
         "nodes": 108,
@@ -9349,7 +9619,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TQO-0",
+              "nodeId": "4ZCE-0",
               "size": [
                 300,
                 350
@@ -9369,7 +9639,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TS7-0",
+              "nodeId": "4ZDX-0",
               "size": [
                 300,
                 582
@@ -9389,7 +9659,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TUL-0",
+              "nodeId": "4ZGB-0",
               "size": [
                 300,
                 89.41
@@ -9414,7 +9684,7 @@
         "src/usage/cookie-consent.usage.mjs"
       ],
       "sourceHash": "346d52d6533ba377",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 12,
@@ -9439,7 +9709,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TV6-0",
+              "nodeId": "4ZGW-0",
               "size": [
                 560,
                 110.81
@@ -9464,7 +9734,7 @@
         "src/usage/dashboard.usage.mjs"
       ],
       "sourceHash": "f50bc4fa295f9e95",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 59,
@@ -9489,7 +9759,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TVV-0",
+              "nodeId": "4ZHL-0",
               "size": [
                 1232,
                 560
@@ -9514,7 +9784,7 @@
         "src/usage/data-table.usage.mjs"
       ],
       "sourceHash": "325e3caba48a0997",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 77,
@@ -9539,7 +9809,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4TYK-0",
+              "nodeId": "4ZKA-0",
               "size": [
                 1200,
                 295.13
@@ -9564,7 +9834,7 @@
         "src/usage/empty-state.usage.mjs"
       ],
       "sourceHash": "3d3fd02405ea80e1",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 9,
@@ -9589,7 +9859,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U1J-0",
+              "nodeId": "4ZN9-0",
               "size": [
                 448,
                 246.03
@@ -9614,7 +9884,7 @@
         "src/usage/error-404.usage.mjs"
       ],
       "sourceHash": "25ea1078f6069b6f",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 11,
@@ -9639,7 +9909,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U27-0",
+              "nodeId": "4ZNX-0",
               "size": [
                 1232,
                 480
@@ -9712,7 +9982,7 @@
         "src/usage/feature-section.usage.mjs"
       ],
       "sourceHash": "51b2c5d8ea1c47f9",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -9735,7 +10005,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U2W-0",
+              "nodeId": "4ZOM-0",
               "size": [
                 1200,
                 406.63
@@ -9760,7 +10030,7 @@
         "src/usage/file-upload.usage.mjs"
       ],
       "sourceHash": "be4abf56a3b673c7",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 46,
@@ -9785,7 +10055,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U43-0",
+              "nodeId": "4ZPT-0",
               "size": [
                 448,
                 483.7
@@ -9858,7 +10128,7 @@
         "src/usage/forgot-password.usage.mjs"
       ],
       "sourceHash": "06479f73d0cd0f70",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 16,
@@ -9883,7 +10153,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U65-0",
+              "nodeId": "4ZRV-0",
               "size": [
                 384,
                 268.3
@@ -9908,7 +10178,7 @@
         "src/usage/hero.usage.mjs"
       ],
       "sourceHash": "aa325ecea9205beb",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 12,
@@ -9933,7 +10203,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U6Z-0",
+              "nodeId": "4ZSP-0",
               "size": [
                 1232,
                 610.77
@@ -9958,7 +10228,7 @@
         "src/usage/invoice.usage.mjs"
       ],
       "sourceHash": "476bd0a544ac78ff",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 71,
@@ -9981,7 +10251,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4U7R-0",
+              "nodeId": "4ZTH-0",
               "size": [
                 672,
                 429.97
@@ -10006,7 +10276,7 @@
         "src/usage/kanban.usage.mjs"
       ],
       "sourceHash": "8fe6b6393fa30f52",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 70,
@@ -10029,7 +10299,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UAG-0",
+              "nodeId": "4ZW6-0",
               "size": [
                 1200,
                 258.22
@@ -10077,7 +10347,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VXE-0",
+              "nodeId": "4ZYW-0",
               "size": [
                 1232,
                 560
@@ -10177,7 +10447,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VZ4-0",
+              "nodeId": "500M-0",
               "size": [
                 320,
                 236.61
@@ -10227,7 +10497,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4VZX-0",
+              "nodeId": "501F-0",
               "size": [
                 320,
                 424.02
@@ -10277,7 +10547,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4W1E-0",
+              "nodeId": "502W-0",
               "size": [
                 1232,
                 560
@@ -10327,7 +10597,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4W30-0",
+              "nodeId": "504I-0",
               "size": [
                 1232,
                 560
@@ -10352,7 +10622,7 @@
         "src/usage/navbar.usage.mjs"
       ],
       "sourceHash": "01d6d973b7419d3e",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -10377,7 +10647,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UK8-0",
+              "nodeId": "507F-0",
               "size": [
                 1232,
                 56
@@ -10427,7 +10697,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4W5X-0",
+              "nodeId": "508F-0",
               "size": [
                 560,
                 299.81
@@ -10452,7 +10722,7 @@
         "src/usage/notifications.usage.mjs"
       ],
       "sourceHash": "1f298a70b0904699",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 38,
@@ -10475,7 +10745,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UM0-0",
+              "nodeId": "5097-0",
               "size": [
                 384,
                 266.44
@@ -10500,7 +10770,7 @@
         "src/usage/onboarding.usage.mjs"
       ],
       "sourceHash": "d10d2303f23a9c80",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 26,
@@ -10523,7 +10793,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UNL-0",
+              "nodeId": "50AS-0",
               "size": [
                 384,
                 276.3
@@ -10548,7 +10818,7 @@
         "src/usage/order-summary.usage.mjs"
       ],
       "sourceHash": "dbadc588b7896c37",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 27,
@@ -10573,7 +10843,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UOP-0",
+              "nodeId": "50BW-0",
               "size": [
                 384,
                 326.73
@@ -10648,7 +10918,7 @@
         "src/usage/page-header.usage.mjs"
       ],
       "sourceHash": "26c0fe3c9ed97ffb",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 24,
@@ -10673,7 +10943,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UPU-0",
+              "nodeId": "50D1-0",
               "size": [
                 1200,
                 97.47
@@ -10698,7 +10968,7 @@
         "src/usage/pricing.usage.mjs"
       ],
       "sourceHash": "bd25df8530851549",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 75,
@@ -10723,7 +10993,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UQY-0",
+              "nodeId": "50E5-0",
               "size": [
                 1200,
                 328.52
@@ -10748,7 +11018,7 @@
         "src/usage/profile-card.usage.mjs"
       ],
       "sourceHash": "93483397c14adeb7",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 26,
@@ -10773,7 +11043,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UTZ-0",
+              "nodeId": "50H6-0",
               "size": [
                 320,
                 331.83
@@ -10798,7 +11068,7 @@
         "src/usage/search-results.usage.mjs"
       ],
       "sourceHash": "4548b7fab46b5df9",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 44,
@@ -10821,7 +11091,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UV3-0",
+              "nodeId": "50IA-0",
               "size": [
                 448,
                 314.63
@@ -11019,7 +11289,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4W6P-0",
+              "nodeId": "50K4-0",
               "size": [
                 384,
                 428.88
@@ -11211,7 +11481,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4W86-0",
+              "nodeId": "50LL-0",
               "size": [
                 880,
                 332.28
@@ -11259,7 +11529,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WAG-0",
+              "nodeId": "50NV-0",
               "size": [
                 560,
                 319.95
@@ -11284,7 +11554,7 @@
         "src/usage/theme-selector.usage.mjs"
       ],
       "sourceHash": "06e2c818e87e5467",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 2,
         "nodes": 27,
@@ -11309,7 +11579,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UZ7-0",
+              "nodeId": "50OF-0",
               "size": [
                 92.05,
                 28
@@ -11329,7 +11599,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4UZL-0",
+              "nodeId": "50OT-0",
               "size": [
                 520,
                 366.5
@@ -11354,7 +11624,7 @@
         "src/usage/wizard.usage.mjs"
       ],
       "sourceHash": "8c9f8a06e7d49f60",
-      "syncedAt": "2026-10-18",
+      "syncedAt": "2026-10-20",
       "counts": {
         "stories": 1,
         "nodes": 37,
@@ -11379,7 +11649,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4V0M-0",
+              "nodeId": "50PU-0",
               "size": [
                 448,
                 312.48
