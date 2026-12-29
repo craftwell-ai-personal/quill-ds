@@ -3062,6 +3062,21 @@
    "piece": "prompt-composer",
    "at": "2026-12-29"
   },
+  "components-promptcomposer--default": {
+   "diffPct": 0.6,
+   "paper": [
+    576,
+    108
+   ],
+   "storybook": [
+    576,
+    108
+   ],
+   "text": true,
+   "values": "14/21",
+   "piece": "prompt-composer",
+   "at": "2026-12-29"
+  },
   "components-promptcomposer--disabled": {
    "diffPct": 0.29,
    "paper": [
@@ -3107,21 +3122,6 @@
    "piece": "prompt-composer",
    "at": "2026-12-29"
   },
-  "components-promptcomposer--model-and-mode": {
-   "diffPct": 0.6,
-   "paper": [
-    576,
-    108
-   ],
-   "storybook": [
-    576,
-    108
-   ],
-   "text": true,
-   "values": "14/21",
-   "piece": "prompt-composer",
-   "at": "2026-12-29"
-  },
   "components-promptcomposer--narrow-panel": {
    "diffPct": 0.33,
    "paper": [
@@ -3149,6 +3149,21 @@
    ],
    "text": true,
    "values": "16/21",
+   "piece": "prompt-composer",
+   "at": "2026-12-29"
+  },
+  "components-promptcomposer--several-providers": {
+   "diffPct": 0.6,
+   "paper": [
+    864,
+    314
+   ],
+   "storybook": [
+    864,
+    314
+   ],
+   "text": true,
+   "values": "12/21",
    "piece": "prompt-composer",
    "at": "2026-12-29"
   },

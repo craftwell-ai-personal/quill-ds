@@ -6029,21 +6029,42 @@
         "src/stories/prompt-composer.stories.tsx",
         "src/usage/prompt-composer.usage.mjs"
       ],
-      "sourceHash": "e94a53d933795e95",
+      "sourceHash": "1b504c51f7aba575",
       "syncedAt": "2026-12-29",
       "counts": {
-        "stories": 13,
-        "nodes": 324,
-        "approximated": 16,
-        "bound": 735,
-        "bindable": 791,
-        "bindingRate": 0.929
+        "stories": 14,
+        "nodes": 390,
+        "approximated": 20,
+        "bound": 903,
+        "bindable": 964,
+        "bindingRate": 0.937
       },
       "notes": [],
       "lost": [
-        "button: background-clip: padding-box not carried ×12"
+        "button: background-clip: padding-box not carried ×13",
+        "dropdown-menu-trigger: background-clip: padding-box not carried"
       ],
       "stories": [
+        {
+          "id": "components-promptcomposer--default",
+          "title": "Default",
+          "opened": "none",
+          "nodes": 26,
+          "approximated": 2,
+          "bound": 47,
+          "bindable": 52,
+          "parts": [
+            {
+              "part": "main",
+              "nodeId": "a541R",
+              "size": [
+                576,
+                108
+              ],
+              "htmlHash": "0c0ff688414594aa"
+            }
+          ]
+        },
         {
           "id": "components-promptcomposer--large",
           "title": "Large",
@@ -6055,7 +6076,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52BG",
+              "nodeId": "a5430",
               "size": [
                 576,
                 108
@@ -6075,7 +6096,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52C9",
+              "nodeId": "a543T",
               "size": [
                 576,
                 84
@@ -6095,7 +6116,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52D2",
+              "nodeId": "a544M",
               "size": [
                 576,
                 108
@@ -6115,7 +6136,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52DV",
+              "nodeId": "a545F",
               "size": [
                 576,
                 108
@@ -6135,7 +6156,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52EO",
+              "nodeId": "a5468",
               "size": [
                 576,
                 133.41
@@ -6155,7 +6176,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52FG",
+              "nodeId": "a5470",
               "size": [
                 576,
                 108
@@ -6175,7 +6196,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52G8",
+              "nodeId": "a547S",
               "size": [
                 576,
                 166
@@ -6195,7 +6216,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52I0",
+              "nodeId": "a549K",
               "size": [
                 576,
                 328
@@ -6215,7 +6236,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52LO",
+              "nodeId": "a54D8",
               "size": [
                 576,
                 108
@@ -6224,7 +6245,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a52MK",
+              "nodeId": "a54E4",
               "size": [
                 192,
                 102.22
@@ -6234,22 +6255,31 @@
           ]
         },
         {
-          "id": "components-promptcomposer--model-and-mode",
-          "title": "Model And Mode",
-          "opened": "none",
-          "nodes": 26,
-          "approximated": 2,
-          "bound": 47,
-          "bindable": 52,
+          "id": "components-promptcomposer--several-providers",
+          "title": "Several Providers",
+          "opened": "story",
+          "nodes": 66,
+          "approximated": 4,
+          "bound": 168,
+          "bindable": 173,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52N5",
+              "nodeId": "a54ES",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "0c0ff688414594aa"
+              "htmlHash": "0b81797290cc3857"
+            },
+            {
+              "part": "panel-1",
+              "nodeId": "a54FY",
+              "size": [
+                288,
+                314
+              ],
+              "htmlHash": "5bcbf4d1cb1f8f20"
             }
           ]
         },
@@ -6264,7 +6294,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52OE",
+              "nodeId": "a54HF",
               "size": [
                 576,
                 122
@@ -6284,7 +6314,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52Q2",
+              "nodeId": "a54J3",
               "size": [
                 576,
                 84
@@ -6304,7 +6334,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52QV",
+              "nodeId": "a54JW",
               "size": [
                 576,
                 108
@@ -8835,14 +8865,14 @@
         "src/stories/patterns/AiChat.stories.tsx",
         "src/usage/ai-chat.usage.mjs"
       ],
-      "sourceHash": "23e391a5ab535876",
+      "sourceHash": "cbdb8641a71f6f15",
       "syncedAt": "2026-12-29",
       "counts": {
         "stories": 5,
-        "nodes": 452,
-        "approximated": 37,
-        "bound": 1356,
-        "bindable": 1383,
+        "nodes": 462,
+        "approximated": 38,
+        "bound": 1368,
+        "bindable": 1396,
         "bindingRate": 0.98
       },
       "notes": [],
@@ -8854,19 +8884,19 @@
           "id": "patterns-ai-ai-chat--default",
           "title": "Default",
           "opened": "none",
-          "nodes": 88,
-          "approximated": 8,
-          "bound": 271,
-          "bindable": 278,
+          "nodes": 98,
+          "approximated": 9,
+          "bound": 283,
+          "bindable": 291,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a51GN",
+              "nodeId": "a54KU",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "442cb9c47556d555"
+              "htmlHash": "f72f995b295f4038"
             }
           ]
         },
@@ -8881,7 +8911,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a51K7",
+              "nodeId": "a54P2",
               "size": [
                 1232,
                 640
@@ -8901,7 +8931,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a51N0",
+              "nodeId": "a54RV",
               "size": [
                 1232,
                 640
@@ -8921,7 +8951,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a51P2",
+              "nodeId": "a54TX",
               "size": [
                 1232,
                 640
@@ -8941,7 +8971,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a51RV",
+              "nodeId": "a54WQ",
               "size": [
                 1232,
                 1369.31

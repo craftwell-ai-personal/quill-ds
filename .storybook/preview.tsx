@@ -60,7 +60,10 @@ const WithTheme: Decorator = (Story, context) => {
   const isCentered = context.parameters.quillCentered === true
   // The wrapper's own padding is the story's margin on every side, in every window: stories size themselves to the
   // window minus it (see AiSidePanel.stories.tsx) rather than the wrapper giving it up.
-  const fillsWindow = isFullscreen && !(isCentered && context.viewMode === 'docs')
+  // quillFitsInDocs: for a small piece whose stories need the whole window in the canvas. On the Docs page each example
+  // is then as tall as what is in it, not a screen of empty space.
+  const fitsInDocs = isCentered || context.parameters.quillFitsInDocs === true
+  const fillsWindow = isFullscreen && !(fitsInDocs && context.viewMode === 'docs')
   const wrapperRef = useRef<HTMLDivElement | null>(null)
   // A centred story is the only thing in a window-sized box; growing its bottom padding for an open overlay (the Sheet
   // drawer is full height) would push it off-centre the moment it opens.
