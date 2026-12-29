@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/attachment'
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from '@/components/ui/command'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { ModelModePicker, ModelPicker, modeFor, type ModelOption } from '@/components/ui/model-picker'
+import { ModelModePicker, ModelPicker, modeFor, validChoice, type ModelOption } from '@/components/ui/model-picker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
@@ -70,6 +70,7 @@ export type PromptComposerProps = {
   models?: ModelOption[]
   /** The option above the list, "Auto" by default; false leaves it out. */
   autoModel?: ModelOption | false
+  /** The chosen model and mode, kept by your app. Run a saved pair through `validChoice` before you send it. */
   model?: string
   modelMode?: string
   /** Called for either button, always with a mode the model accepts, or none when it has no modes. */
@@ -114,6 +115,8 @@ export function toWebAddress(text: string): string | null {
 
 const stateWords = (a: ComposerAttachment) => a.meta ?? { uploading: 'Uploading', processing: 'Reading', error: "Couldn't upload", done: undefined }[a.state ?? 'done']
 
+const isPending = (a?: ComposerAttachment) => a?.state === 'uploading' || a?.state === 'processing'
+
 // What a screen reader should hear when the list changes. `removedId` is the one someone took off themselves:
 // an app also empties the list after sending, and that is not news.
 function attachmentNews(before: ComposerAttachment[], after: ComposerAttachment[], removedId?: string) {
@@ -121,17 +124,20 @@ function attachmentNews(before: ComposerAttachment[], after: ComposerAttachment[
   const names = (list: ComposerAttachment[]) => list.map((a) => a.name).join(', ')
   const failed = after.filter((a) => a.state === 'error' && previous.get(a.id)?.state !== 'error')
   const added = after.filter((a) => a.state !== 'error' && !previous.has(a.id))
+  // Send opens again when an upload finishes, and only the eye can see that.
+  const ready = after.filter((a) => !isPending(a) && a.state !== 'error' && previous.has(a.id) && isPending(previous.get(a.id)))
   const removed = before.filter((a) => a.id === removedId && !after.some((b) => b.id === a.id))
   return [
     ...failed.map((a) => `${a.name}: ${stateWords(a)}`),
     added.length ? `${names(added)} added` : '',
+    ready.length ? `${names(ready)} ready` : '',
     removed.length ? `${names(removed)} removed` : '',
   ].filter(Boolean).join('. ')
 }
 
-function AttachmentChip({ attachment, onRemove }: { attachment: ComposerAttachment; onRemove?: () => void }) {
+function AttachmentChip({ attachment, disabled, onRemove }: { attachment: ComposerAttachment; disabled?: boolean; onRemove?: () => void }) {
   const { name, kind, type, src, href, state = 'done' } = attachment
-  const pending = state === 'uploading' || state === 'processing'
+  const pending = isPending(attachment)
   const thumbnail = type === 'image' && src && state !== 'error' ? src : undefined
   const words = stateWords(attachment)
   return (
@@ -153,7 +159,7 @@ function AttachmentChip({ attachment, onRemove }: { attachment: ComposerAttachme
       </AttachmentContent>
       {onRemove ? (
         <AttachmentActions>
-          <AttachmentAction className="rounded-full text-muted-foreground" aria-label={`${pending ? 'Cancel' : 'Remove'} ${name}`} onClick={onRemove}>
+          <AttachmentAction className="rounded-full text-muted-foreground" aria-label={`${pending ? 'Cancel' : 'Remove'} ${name}`} disabled={disabled} onClick={onRemove}>
             <Icon name="close" className="size-icon-sm" />
           </AttachmentAction>
         </AttachmentActions>
@@ -275,17 +281,21 @@ export function PromptComposer({
   const receiveDrop = onFilesDropped ?? (onAddFiles ? (files: File[]) => { if (files.length) onAddFiles(files, 'file') } : undefined)
   const dropTarget = receiveDrop && !disabled
   const hasModels = Boolean(models?.length)
-  // The model people see. With no Auto, the picker shows its first model for a value it does not know.
-  const currentModel = models?.find((m) => m.value === model) ?? (autoModel === false ? models?.[0] : undefined)
-  const waiting = attachments?.some((a) => a.state === 'uploading' || a.state === 'processing') ?? false
+  // What the buttons show: a model or mode the app saved and the list no longer has is replaced by one that works.
+  const choice = validChoice(models ?? [], { model, mode: modelMode }, autoModel)
+  const currentModel = models?.find((m) => m.value === choice.model)
+  const pendingNames = attachments?.filter(isPending).map((a) => a.name).join(', ')
+  const waiting = Boolean(pendingNames)
   const [seenAttachments, setSeenAttachments] = React.useState(attachments)
   const [removedId, setRemovedId] = React.useState<string>()
-  const [news, setNews] = React.useState('')
+  const [news, setNews] = React.useState({ text: '', count: 0 })
+  // Counted, so the same words said twice are read twice: each one is drawn as a new element.
+  const announce = (words: string) => setNews((last) => ({ text: words, count: last.count + 1 }))
   // Compared during render, not in an effect, like the / menu below.
   if (seenAttachments !== attachments) {
     setSeenAttachments(attachments)
     const latest = attachmentNews(seenAttachments ?? [], attachments ?? [], removedId)
-    if (latest) setNews(latest)
+    if (latest) announce(latest)
     // Forget it once it has gone, so adding the same thing back and sending it is not announced as removing it.
     if (removedId !== undefined && !attachments?.some((a) => a.id === removedId)) setRemovedId(undefined)
   }
@@ -374,7 +384,8 @@ export function PromptComposer({
     e.timeStamp - compositionEndedAt.current < IME_SETTLE_MS
 
   const submit = () => {
-    if (!hasText || working || disabled || waiting) return
+    if (!hasText || working || disabled) return
+    if (waiting) return announce(`Not sent yet. Waiting for ${pendingNames}`)
     onSubmit(text)
     if (value === undefined) setInner('')
     // Clicking Send disables it (the box is now empty), which would drop focus to the page.
@@ -384,7 +395,7 @@ export function PromptComposer({
   return (
     <div className={cn('grid gap-1.5', className)}>
       <div className="relative">
-        {attachments || onAddFiles || onAddLink ? <div role="status" className="sr-only">{news}</div> : null}
+        {attachments || onAddFiles || onAddLink ? <div role="status" className="sr-only">{news.text ? <span key={news.count}>{news.text}</span> : null}</div> : null}
         {options.length ? (
           <Command ref={menuRef} className={cn('absolute inset-x-0 z-dropdown h-auto rounded-xl border border-border shadow-lg', menuBelow ? 'top-full mt-2' : 'bottom-full mb-2')} data-side={menuBelow ? 'bottom' : 'top'} shouldFilter={false}
             value={options[activeIndex]?.value} onMouseDown={(e) => e.preventDefault()} onValueChange={(v) => setActive(Math.max(0, options.findIndex((o) => o.value === v)))}>
@@ -405,6 +416,9 @@ export function PromptComposer({
         <div
           data-slot="prompt-composer"
           data-size={size}
+          // The whole box is off, attached files included, and a screen reader should know that too.
+          role={disabled ? 'group' : undefined}
+          aria-disabled={disabled || undefined}
           onDragOver={dropTarget ? (e) => { e.preventDefault(); setDragging(true) } : undefined}
           // dragleave also fires when the pointer moves onto a child (the textarea, the hint); only leaving the box ends the drag.
           onDragLeave={dropTarget ? (e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDragging(false) } : undefined}
@@ -427,7 +441,7 @@ export function PromptComposer({
               {attachments.map((a) => (
                 <li key={a.id} className="max-w-chip-lg">
                   {/* The button that was pressed goes with its chip, so focus moves to the text box, not to the page. */}
-                  <AttachmentChip attachment={a} onRemove={onRemoveAttachment ? () => { setRemovedId(a.id); onRemoveAttachment(a.id); textareaRef.current?.focus() } : undefined} />
+                  <AttachmentChip attachment={a} disabled={disabled} onRemove={onRemoveAttachment ? () => { setRemovedId(a.id); onRemoveAttachment(a.id); textareaRef.current?.focus() } : undefined} />
                 </li>
               ))}
             </ul>
@@ -500,9 +514,9 @@ export function PromptComposer({
                 {trailing}
                 {models?.length ? (
                   <div className="mr-0.5 flex min-w-0 items-center gap-0.5">
-                    <ModelPicker models={models} auto={autoModel} value={model ?? ''} disabled={disabled}
+                    <ModelPicker models={models} auto={autoModel} value={choice.model} disabled={disabled}
                       onValueChange={(next) => onModelChange?.(next, modeFor(models.find((m) => m.value === next), modelMode))} />
-                    <ModelModePicker model={currentModel} value={modelMode} disabled={disabled}
+                    <ModelModePicker model={currentModel} value={choice.mode} disabled={disabled}
                       onValueChange={(next) => { if (currentModel) onModelChange?.(currentModel.value, next) }} />
                   </div>
                 ) : null}

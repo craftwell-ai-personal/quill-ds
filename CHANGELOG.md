@@ -19,7 +19,7 @@ footer reads `package.json` directly, so the displayed version updates with the 
 - **Prompt Composer: a + menu.** Pass `onAddFiles` and `onAddLink`, and a + button in the bottom left corner offers File, Image and Link. Links are checked first: only http and https addresses reach your app. Dropped files arrive in `onAddFiles` too.
 - **Prompt Composer: model and mode.** Pass `models` and two buttons appear beside Send. Each model carries its own modes ("Effort", "Thinking"), so people only see what that model accepts, and `onModelChange` always hands back a pair that works together. Both stay usable while the AI is answering.
 - **Prompt Composer: images, links and upload states.** An attachment can now be a file, an image with a thumbnail, or a link, and can be uploading, processing or failed. Send waits until uploads finish.
-- **Model Picker:** `ModelModePicker` and `modeFor` for a model's modes, `group` for lists from several providers, and `disabled`.
+- **Model Picker:** `ModelModePicker` and `modeFor` for a model's modes, `validChoice` to check a saved model and mode against today's list, `group` for lists from several providers, and `disabled`.
 - **Attachment**, shadcn's part for a file, image or link someone has added, with a guide and stories. Its failure text is full-strength red here; the stock 80% was too faint to read at that size.
 - **AI Home, AI Chat and AI Side Panel** take `composer`, which passes all of the above to their message box.
 

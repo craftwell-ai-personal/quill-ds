@@ -354,18 +354,44 @@ export const PicksTheSameFileTwice: Story = {
 
 export const SendWaitsForUploads: Story = {
   tags: ['!autodocs'],
-  args: {
-    size: 'sm', defaultValue: 'Summarize this', onAddFiles: fn(), onRemoveAttachment: fn(),
-    attachments: [{ id: 'a1', name: 'research-notes.docx', state: 'uploading', meta: 'Uploading 64%' }],
+  parameters: { controls: { disable: true } },
+  args: { size: 'sm', defaultValue: 'Summarize this', onAddFiles: fn(), onRemoveAttachment: fn() },
+  render: function Render(args) {
+    const [state, setState] = React.useState<ComposerAttachment['state']>('uploading')
+    return (
+      <div className="grid gap-3">
+        <PromptComposer {...args} attachments={[{ id: 'a1', name: 'research-notes.docx', state }]} />
+        <Button type="button" variant="outline" size="sm" className="justify-self-start" onClick={() => setState(state === 'uploading' ? 'processing' : 'done')}>
+          Next step
+        </Button>
+      </div>
+    )
   },
   play: async ({ canvas, args }) => {
-    await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled()
+    const status = canvas.getByRole('status')
     const box = canvas.getByRole('textbox', { name: 'Message' })
+    const nextStep = () => userEvent.click(canvas.getByRole('button', { name: 'Next step' }))
+    await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Cancel research-notes.docx' })).toBeVisible()
     await userEvent.click(box)
     await userEvent.keyboard('{Enter}')
     await expect(args.onSubmit).not.toHaveBeenCalled()
     await expect(box).toHaveValue('Summarize this')
-    await expect(canvas.getByRole('button', { name: 'Cancel research-notes.docx' })).toBeVisible()
+    // Someone who cannot see the greyed Send button still hears why nothing happened, each time they try.
+    await expect(status).toHaveTextContent('Not sent yet. Waiting for research-notes.docx')
+    const first = status.firstElementChild
+    await userEvent.keyboard('{Enter}')
+    await expect(status).toHaveTextContent('Not sent yet. Waiting for research-notes.docx')
+    await expect(status.firstElementChild).not.toBe(first)
+
+    await nextStep() // uploaded, now being read: still not ready
+    await expect(canvas.getByRole('button', { name: 'Send' })).toBeDisabled()
+    await expect(status).not.toHaveTextContent('ready')
+    await nextStep()
+    await expect(status).toHaveTextContent('research-notes.docx ready')
+    await userEvent.click(box)
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onSubmit).toHaveBeenCalledWith('Summarize this')
   },
 }
 
@@ -510,9 +536,13 @@ export const WorkingKeepsModel: Story = {
 
 export const DisabledTurnsToolbarOff: Story = {
   tags: ['!autodocs'],
-  args: { status: 'disabled', models: MODELS, model: 'balanced', modelMode: 'medium', onAddFiles: fn(), onAddLink: fn() },
+  args: {
+    status: 'disabled', models: MODELS, model: 'balanced', modelMode: 'medium', onAddFiles: fn(), onAddLink: fn(), onRemoveAttachment: fn(),
+    attachments: [{ id: 'a1', name: 'Q3 board deck.pdf', kind: 'PDF', meta: '2.4 MB' }],
+  },
   play: async ({ canvas }) => {
-    for (const name of ['Add context', 'Model: Balanced', 'Effort: Medium', 'Send']) {
+    await expect(canvas.getByRole('group')).toHaveAttribute('aria-disabled', 'true')
+    for (const name of ['Remove Q3 board deck.pdf', 'Add context', 'Model: Balanced', 'Effort: Medium', 'Send']) {
       const button = canvas.getByRole('button', { name })
       await expect(button).toBeDisabled()
       // The box fades as one. A button that faded again on top of that left its label close to invisible.

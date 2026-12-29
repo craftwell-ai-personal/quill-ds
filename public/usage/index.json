@@ -78,7 +78,7 @@
       "name": "model-picker",
       "kind": "component",
       "summary": "Lets people choose which AI model answers — a quiet name-and-chevron trigger in the composer that opens a list with Auto first, a line on what each model is good for, and a check on the current one.",
-      "hash": "382ac61bdb82838d1ad125c610e5603b905ac4065417e9b38fed41ddc2534f89"
+      "hash": "3bbd21d7fd6a62f971f395b431acafc7a0a0aafac0013dfc21f9d54d1acf1285"
     },
     {
       "name": "alert",
@@ -624,7 +624,7 @@
       "name": "prompt-composer",
       "kind": "component",
       "summary": "The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, and takes files, images, links and a choice of model.",
-      "hash": "ad27fef47d0d9db814e3961dae250a3d6d9870cc7f2f059146b7a0b38e29e1cf"
+      "hash": "9a396a207391ae24b7149280e9e96b463f8b5c2c64fd7b06b03ed9290ef5c479"
     },
     {
       "name": "question-card",

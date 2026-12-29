@@ -22,7 +22,7 @@ export const usage = {
     },
     {
       id: 'modes-belong-to-the-model',
-      do: "Give each model its own `modes` and `defaultMode`, taken from the provider's current documentation, and name them as the provider does with `modesLabel` (\"Effort\", \"Thinking\").",
+      do: "Give each model its own `modes` and `defaultMode`, taken from the provider's current documentation, and name them as the provider does with `modesLabel` (\"Effort\", \"Thinking\"). Check a saved choice with `validChoice` before you use it.",
       dont: 'Show one fixed list of levels for every model. A model rejects a level it does not support.',
       visual: false,
     },

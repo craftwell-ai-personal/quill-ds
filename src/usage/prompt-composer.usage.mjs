@@ -37,14 +37,20 @@ export const usage = {
     },
     {
       id: 'pass-the-models',
-      do: 'Pass `models` with each model\'s own `modes`, and save the pair `onModelChange` gives you. The composer draws both buttons beside Send.',
-      dont: 'Put a model picker of your own in `trailing`, or send a mode the chosen model does not list. The provider rejects the request.',
+      do: 'Pass `models` with each model\'s own `modes`, keep `model` and `modelMode` in your app, and save the pair `onModelChange` gives you. Start from `validChoice(models, saved)`, so what you send is what the buttons say.',
+      dont: 'Put a model picker of your own in `trailing`, or send a saved model or mode the list no longer has. The provider rejects the request.',
+      visual: false,
+    },
+    {
+      id: 'keep-the-attachments',
+      do: 'Keep the attachment list in your app: give every item its own `id`, send the list with the text in `onSubmit`, then empty it. Stop the upload when `onRemoveAttachment` fires.',
+      dont: 'Use the file name as the `id`, or expect the composer to clear the chips. People add the same file twice, and `onSubmit` only carries the text.',
       visual: false,
     },
     {
       id: 'check-files-on-your-server',
-      do: 'Upload what `onAddFiles` gives you, set each attachment\'s `state`, and check size and type again on your server.',
-      dont: 'Rely on `fileAccept` to keep a file out. It only filters the system file window, and dropped files skip it.',
+      do: 'Upload what `onAddFiles` gives you, set each attachment\'s `state`, and check size and type again on your server. Check a link there too before you fetch it, and refuse private and local addresses.',
+      dont: 'Rely on `fileAccept` to keep a file out. It only filters the system file window, and dropped files skip it. Do not fetch a link because `onAddLink` passed it: that only means it is a well-formed http or https address.',
       visual: false,
     },
     {
@@ -80,7 +86,7 @@ export const usage = {
     'The `/` and `@` menu: Arrow Up and Down move through the options, Enter picks one, and Escape closes the menu without changing the text. Focus stays in the box; the active option is announced through `aria-activedescendant`.',
     'The + button is named "Add context" and opens a menu with a row for each thing your app accepts. After a file, image or link is added, focus goes to the text box; Escape returns it to the + button.',
     'The link field says what is wrong in words, "Enter a web address, like example.com", and is announced with `role="alert"`.',
-    'An attachment that is added, fails or is removed is announced once. Percentages are not, so an upload does not keep interrupting.',
+    'An attachment that is added, finishes, fails or is removed is announced once. Percentages are not, so an upload does not keep interrupting. Pressing Enter during an upload says which file Send is waiting for.',
     'The model and mode buttons are named with their current value ("Model: Balanced", "Effort: Medium").',
     'The notebook word count is visible text, not a live region, so a screen reader is not interrupted after every word.',
   ],

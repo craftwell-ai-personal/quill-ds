@@ -38,6 +38,15 @@ export function modeFor(model: ModelOption | undefined, current?: string): strin
   return offered(current) ?? offered(model?.defaultMode) ?? model?.modes?.[0]?.value
 }
 
+/**
+ * A saved choice, made safe to show and to send: the model when it is still offered, otherwise Auto (or the first
+ * model when there is no Auto), with a mode that model accepts. The buttons show exactly this.
+ */
+export function validChoice(models: ModelOption[], saved: { model?: string; mode?: string }, auto: ModelOption | false = AUTO_MODEL): { model: string; mode?: string } {
+  const found = models.find((m) => m.value === saved.model) ?? (auto ? undefined : models[0])
+  return { model: found?.value ?? (auto ? auto.value : ''), mode: modeFor(found, saved.mode) }
+}
+
 function OptionRow({ option }: { option: Pick<ModelOption, 'value' | 'label' | 'description' | 'badge'> }) {
   return (
     // items-start keeps the check on the name row's line, not centred on the name plus description.

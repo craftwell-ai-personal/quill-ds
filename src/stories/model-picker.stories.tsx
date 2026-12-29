@@ -1,7 +1,7 @@
 import * as React from 'react'
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
-import { ModelModePicker, ModelPicker, modeFor, type ModelOption } from '../../registry/lib/model-picker'
+import { ModelModePicker, ModelPicker, modeFor, validChoice, type ModelOption } from '../../registry/lib/model-picker'
 import { PromptComposer } from '../../registry/lib/prompt-composer'
 import { usage } from '@/usage/model-picker.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
@@ -103,6 +103,36 @@ export const ModesFollowTheModel: Story = {
 }
 
 const onModeChange = fn()
+// A choice saved last month can name a model or a mode the provider has since dropped.
+export const SavedChoice: Story = {
+  tags: ['!autodocs'],
+  parameters: { controls: { disable: true } },
+  render: function Render() {
+    const models = [quick, balanced, deep]
+    const choice = validChoice(models, { model: 'quick', mode: 'high' })
+    return (
+      <div className="flex items-center gap-0.5">
+        <ModelPicker models={models} value={choice.model} onValueChange={() => {}} />
+        <ModelModePicker model={models.find((m) => m.value === choice.model)} value={choice.mode} onValueChange={() => {}} />
+      </div>
+    )
+  },
+  play: async ({ canvas }) => {
+    const models = [quick, balanced, deep]
+    await expect(validChoice(models, { model: 'balanced', mode: 'high' })).toEqual({ model: 'balanced', mode: 'high' })
+    await expect(validChoice(models, { model: 'quick', mode: 'high' })).toEqual({ model: 'quick', mode: 'medium' })
+    await expect(validChoice(models, { model: 'balanced' })).toEqual({ model: 'balanced', mode: 'medium' })
+    await expect(validChoice(models, { model: 'deep', mode: 'high' })).toEqual({ model: 'deep', mode: undefined })
+    // A retired model falls back to what the button shows: Auto, or the first model when there is no Auto.
+    await expect(validChoice(models, { model: 'retired', mode: 'high' })).toEqual({ model: 'auto', mode: undefined })
+    await expect(validChoice(models, { model: 'retired', mode: 'high' }, false)).toEqual({ model: 'quick', mode: 'medium' })
+    await expect(validChoice(models, {}, { value: 'best', label: 'Best' })).toEqual({ model: 'best', mode: undefined })
+    // What it returns is what the buttons say.
+    await expect(canvas.getByRole('button', { name: 'Model: Quick' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: 'Effort: Medium' })).toBeVisible()
+  },
+}
+
 export const ModeMenu: Story = {
   parameters: { controls: { disable: true } },
   render: () => <ModelModePicker model={balanced} value="medium" onValueChange={onModeChange} />,
