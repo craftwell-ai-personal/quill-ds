@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { PromptComposer } from '@/components/ui/prompt-composer'
+import { PromptComposer, type ComposerSettings } from '@/components/ui/prompt-composer'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { SuggestedPrompts } from '@/components/ui/suggested-prompts'
@@ -18,17 +18,21 @@ export function AiHome({
   greeting = 'What should we work on?',
   starters = STARTERS,
   onSubmit = () => {},
+  composer,
   onAdd,
   onMic,
 }: {
   greeting?: string
   starters?: { title: string; detail: string; prompt: string }[]
   onSubmit?: (value: string) => void
-  onAdd?: () => void // shows the + button (files, apps or context)
+  /** Files, images, links, models and modes for the message box: see the prompt-composer guide. */
+  composer?: ComposerSettings
+  onAdd?: () => void // a + button that opens something of your own; the + menu from `composer` takes its place
   onMic?: () => void // shows the mic while the box is empty
 }) {
   const [value, setValue] = React.useState('')
   const composerRef = React.useRef<HTMLTextAreaElement>(null)
+  const hasAddMenu = Boolean(composer?.onAddFiles || composer?.onAddLink)
   return (
     // Not place-content-center: that sizes the one column to its widest child (the
     // starter row, 592px), so the composer's max-w-2xl never reached 672px.
@@ -37,13 +41,14 @@ export function AiHome({
       <h1 className="fraunces-text text-center font-heading text-xl font-medium tracking-normal">{greeting}</h1>
       <div className="w-full max-w-measure">
         <PromptComposer
+          {...composer}
           ref={composerRef}
           size="lg"
           value={value}
           onValueChange={setValue}
           onSubmit={(v) => { onSubmit(v); setValue('') }}
           onMic={onMic}
-          leading={onAdd ? (
+          leading={onAdd && !hasAddMenu ? (
             <Button type="button" size="icon" variant="ghost" className="rounded-full border border-border" aria-label="Add files or context" onClick={onAdd}>
               <Icon name="add" />
             </Button>

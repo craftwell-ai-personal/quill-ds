@@ -3,10 +3,10 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@/components/ui/button'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { PromptComposer, toWebAddress, type ComposerAttachment } from '../../registry/lib/prompt-composer'
-import type { ModelOption } from '../../registry/lib/model-picker'
 import { usage } from '@/usage/prompt-composer.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { DoDontPair, unlessDoDont } from './DoDont'
+import { SAMPLE_MODELS as MODELS } from './sample-composer'
 import { SAMPLE_IMAGE } from './sample-image'
 
 const meta = {
@@ -429,17 +429,6 @@ export const AnnouncesAttachments: Story = {
   },
 }
 
-// A made-up AI system: each model brings its own levels, and Deep has none because it always thinks its hardest.
-const EFFORT = [
-  { value: 'low', label: 'Low', description: 'Quicker, lighter answers' },
-  { value: 'medium', label: 'Medium', description: 'The usual balance' },
-  { value: 'high', label: 'High', description: 'Checks its work more, uses more credits' },
-]
-const MODELS: ModelOption[] = [
-  { value: 'quick', label: 'Quick', description: 'Fast answers, fewer credits', modes: EFFORT.slice(0, 2), defaultMode: 'medium', modesLabel: 'Effort' },
-  { value: 'balanced', label: 'Balanced', description: 'Good for most work', modes: EFFORT, defaultMode: 'medium', modesLabel: 'Effort' },
-  { value: 'deep', label: 'Deep', description: 'Thinks longer on hard problems · more credits' },
-]
 const chooseFrom = async (canvas: ReturnType<typeof within>, button: string, option: RegExp) => {
   await userEvent.click(canvas.getByRole('button', { name: button }))
   await userEvent.click(await within(document.body).findByRole('menuitemradio', { name: option }))

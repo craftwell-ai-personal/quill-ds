@@ -29,7 +29,7 @@ export const usage = {
     },
     {
       id: 'small-composer-in-a-panel',
-      do: 'Use the small composer and the list layout for suggestions; the panel is narrow.',
+      do: 'Use the small composer and the list layout for suggestions; the panel is narrow. Pass `composer` to add the + menu, model and mode; they fit on one line here.',
       dont: 'Put the large composer or starter cards in the panel — they belong to the AI home page.',
       visual: false,
     },

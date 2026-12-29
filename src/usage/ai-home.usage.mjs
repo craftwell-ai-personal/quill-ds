@@ -14,6 +14,12 @@ export const usage = {
       dont: 'Add the glow behind other sections or pages — it marks the AI home, and repeated it becomes decoration.',
       visual: false,
     },
+    {
+      id: 'wire-the-plus',
+      do: 'Pass `composer` with `onAddFiles`, `onAddLink` and your `models`, so + and the model button do something. Use `onAdd` only when + should open something of your own.',
+      dont: 'Pass an `onAdd` that does nothing. People press + to attach a file.',
+      visual: false,
+    },
   ],
   a11y: [
     'The greeting is the page heading; the composer and starter cards follow in reading order.',
