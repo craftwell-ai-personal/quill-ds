@@ -13,6 +13,19 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.32.1] — 2026-12-29
+
+### Changed
+- **The Prompt Composer page opens with the whole toolbar**: the + menu, model, mode and Send, all working. It used to open with a plain box, so the switchers were easy to miss.
+- **A new example with models from two AI providers** in one menu. The mode button follows the model: one provider has Effort, the other Thinking, and a model with no modes shows no button.
+- **AI Chat's main example** now has the + menu and the mode button beside the model.
+
+### Fixed
+- **The Prompt Composer page no longer jumps to the bottom when it opens.** One example took the cursor as the page loaded, so people landed past all the others.
+- **Examples on that page are as tall as what is in them.** Each one used to take a whole screen, mostly empty, so the page is now less than half as long.
+
+Examples and Paper drawings only. No component changed.
+
 ## [1.32.0] — 2026-12-29
 
 ### Added

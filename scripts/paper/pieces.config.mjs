@@ -57,12 +57,12 @@ export const CONFIG = {
     open: { click: 'button[aria-label^="Effort"]', stories: ['components-modelpicker--mode-menu'] },
   },
   'prompt-composer': {
-    max: 13,
+    max: 14,
     staged: true,
     include: [
       'components-promptcomposer--working', 'components-promptcomposer--disabled', 'components-promptcomposer--error-state', 'components-promptcomposer--with-mic',
       'components-promptcomposer--with-attachments', 'components-promptcomposer--attachment-types-and-states', 'components-promptcomposer--add-context-menu',
-      'components-promptcomposer--model-and-mode', 'components-promptcomposer--narrow-panel', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook',
+      'components-promptcomposer--several-providers', 'components-promptcomposer--narrow-panel', 'components-promptcomposer--slash-commands', 'components-promptcomposer--notebook',
     ],
     open: { click: 'button[aria-label="Add context"]', stories: ['components-promptcomposer--add-context-menu'] },
   },

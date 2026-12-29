@@ -3,17 +3,18 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { Button } from '@/components/ui/button'
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 import { PromptComposer, toWebAddress, type ComposerAttachment } from '../../registry/lib/prompt-composer'
+import { cn } from '@/lib/utils'
 import { usage } from '@/usage/prompt-composer.usage.mjs'
 import { renderUsageDocs } from '@/usage/render.mjs'
 import { DoDontPair, unlessDoDont } from './DoDont'
-import { SAMPLE_MODELS as MODELS } from './sample-composer'
+import { SAMPLE_MODELS as MODELS, SAMPLE_PROVIDERS, emptyAttachments, useSampleComposer } from './sample-composer'
 import { SAMPLE_IMAGE } from './sample-image'
 
 const meta = {
   title: 'Components / PromptComposer',
   component: PromptComposer,
   tags: ['autodocs'],
-  parameters: { layout: 'fullscreen', docs: { description: { component: renderUsageDocs(usage) } } },
+  parameters: { layout: 'fullscreen', quillFitsInDocs: true, docs: { description: { component: renderUsageDocs(usage) } } },
   args: { onSubmit: fn(), onStop: fn() },
   argTypes: {
     size: { control: 'select', options: ['lg', 'sm'] },
@@ -21,10 +22,11 @@ const meta = {
   },
   // Every story frames the composer the same way: centred across and down the canvas at one width. On a story
   // page the frame fills the screen, less the preview's 24px padding; on the Docs page each example keeps its own
-  // height. The / and @ menu has room to open upward from the centre.
+  // height. The / and @ menu has room to open upward from the centre: it opens inside the example's box, which cuts off
+  // anything taller, so on the Docs page the examples that have one get a taller box.
   // The Do/Don't pair steps aside (unlessDoDont): it needs the whole canvas, not a max-w-xl column.
-  decorators: [unlessDoDont((Story, { viewMode }) => (
-    <div className={viewMode === 'story' ? 'grid min-h-[calc(100vh-3rem)] place-items-center p-4' : 'grid place-items-center p-4'}>
+  decorators: [unlessDoDont((Story, { viewMode, args }) => (
+    <div className={cn('grid place-items-center p-4', viewMode === 'story' ? 'min-h-[calc(100vh-3rem)]' : Boolean(args.commands) && 'min-h-96')}>
       <div className="mx-auto w-full max-w-xl"><Story /></div>
     </div>
   ))],
@@ -32,6 +34,82 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+// The complete composer comes first, wired as an app would: + adds to the box, and the model and mode change.
+export const Default: Story = {
+  args: { placeholder: 'Ask anything' },
+  parameters: { docs: { description: { story: 'The whole toolbar: + to add a file, image or link, then the model, its mode and Send. Each part appears when your app passes it: `onAddFiles` and `onAddLink` for the + menu, `models` for the other two.' } } },
+  render: function Render(args) {
+    const composer = useSampleComposer()
+    return <PromptComposer {...args} {...composer} onSubmit={(text) => { args.onSubmit(text); emptyAttachments(composer) }} />
+  },
+  play: async ({ canvas }) => {
+    // + in the left corner; model, mode and Send at the far right, in that order.
+    const names = ['Add context', 'Model: Balanced', 'Effort: Medium', 'Send']
+    const lefts = names.map((name) => canvas.getByRole('button', { name }).getBoundingClientRect().left)
+    await expect(lefts).toEqual([...lefts].sort((a, b) => a - b))
+  },
+}
+
+const popUpsGone = () => waitFor(() => expect(document.querySelector('[role="menu"], [role="dialog"]')).toBeNull())
+const openAddMenu = async (canvas: ReturnType<typeof within>) => {
+  await userEvent.click(canvas.getByRole('button', { name: 'Add context' }))
+  return within(await within(document.body).findByRole('menu'))
+}
+const chooseFrom = async (canvas: ReturnType<typeof within>, button: string, option: RegExp) => {
+  await userEvent.click(canvas.getByRole('button', { name: button }))
+  await userEvent.click(await within(document.body).findByRole('menuitemradio', { name: option }))
+  await popUpsGone()
+}
+
+// Any AI system fits, because the menus are built from the list the app passes.
+export const SeveralProviders: Story = {
+  args: { placeholder: 'Ask anything' },
+  parameters: { docs: { description: { story: 'Models from two AI providers in one menu, each under its provider\'s name (`group`). The mode button follows the model: North 1 has Effort, River 2 has Thinking, and River Lite has no modes, so the button goes away.' } } },
+  render: function Render(args) {
+    const composer = useSampleComposer(SAMPLE_PROVIDERS, { model: 'north-1', mode: 'high' })
+    return <PromptComposer {...args} {...composer} onSubmit={(text) => { args.onSubmit(text); emptyAttachments(composer) }} />
+  },
+  play: async ({ canvas }) => {
+    const page = within(document.body)
+    await expect(canvas.getByRole('button', { name: 'Effort: High' })).toBeVisible()
+    // The other provider names its modes its own way, and starts on its own default.
+    await chooseFrom(canvas, 'Model: North 1', /River 2/)
+    await expect(canvas.queryByRole('button', { name: /^Effort/ })).toBeNull()
+    await chooseFrom(canvas, 'Thinking: Standard', /Extended/)
+    await expect(canvas.getByRole('button', { name: 'Thinking: Extended' })).toBeVisible()
+    // A model with no modes draws no mode button.
+    await chooseFrom(canvas, 'Model: River 2', /River Lite/)
+    await expect(canvas.queryByRole('button', { name: /^(Effort|Thinking)/ })).toBeNull()
+    await chooseFrom(canvas, 'Model: River Lite', /North 1/)
+    await expect(canvas.getByRole('button', { name: 'Effort: Medium' })).toBeVisible()
+    // Ends with the menu open, which is what Paper draws.
+    await userEvent.click(canvas.getByRole('button', { name: 'Model: North 1' }))
+    for (const provider of ['Northwind', 'Riverbed']) {
+      await expect(within(await page.findByRole('group', { name: provider })).getAllByRole('menuitemradio')).toHaveLength(2)
+    }
+  },
+}
+
+export const AddContextMenu: Story = {
+  args: { placeholder: 'Ask anything', onAddFiles: fn(), onAddLink: fn() },
+  play: async ({ canvas, canvasElement }) => {
+    const add = canvas.getByRole('button', { name: 'Add context' })
+    const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
+    // Bottom left corner of the box.
+    await expect(add.getBoundingClientRect().left - box.getBoundingClientRect().left).toBeLessThan(20)
+    await expect(box.getBoundingClientRect().bottom - add.getBoundingClientRect().bottom).toBeLessThan(20)
+    const menu = await openAddMenu(canvas)
+    await expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['File', 'Image', 'Link'])
+    // Each row opens its own system picker. Stopping the click keeps a real dialog from opening in the test.
+    const opened: string[] = []
+    canvasElement.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) =>
+      input.addEventListener('click', (event) => { event.preventDefault(); opened.push(input.accept) }, { once: true }))
+    await userEvent.click(menu.getByRole('menuitem', { name: 'Image' }))
+    await expect(opened).toEqual(['image/*'])
+    await popUpsGone()
+  },
+}
 
 export const Large: Story = { args: { size: 'lg', placeholder: 'Ask anything' } }
 export const Small: Story = { args: { size: 'sm', placeholder: 'Ask about this account' } }
@@ -219,32 +297,6 @@ export const AttachmentTypesAndStates: Story = {
     await expect(within(chip('budget.xlsx')).getByText("Couldn't upload")).toBeVisible()
     // The full address is there for anyone who hovers the short site name.
     await expect(canvas.getByText('example.com')).toHaveAttribute('title', 'https://example.com/pricing')
-  },
-}
-
-const popUpsGone = () => waitFor(() => expect(document.querySelector('[role="menu"], [role="dialog"]')).toBeNull())
-const openAddMenu = async (canvas: ReturnType<typeof within>) => {
-  await userEvent.click(canvas.getByRole('button', { name: 'Add context' }))
-  return within(await within(document.body).findByRole('menu'))
-}
-
-export const AddContextMenu: Story = {
-  args: { placeholder: 'Ask anything', onAddFiles: fn(), onAddLink: fn() },
-  play: async ({ canvas, canvasElement }) => {
-    const add = canvas.getByRole('button', { name: 'Add context' })
-    const box = canvas.getByRole('textbox', { name: 'Message' }).closest('[data-slot="prompt-composer"]') as HTMLElement
-    // Bottom left corner of the box.
-    await expect(add.getBoundingClientRect().left - box.getBoundingClientRect().left).toBeLessThan(20)
-    await expect(box.getBoundingClientRect().bottom - add.getBoundingClientRect().bottom).toBeLessThan(20)
-    const menu = await openAddMenu(canvas)
-    await expect(menu.getAllByRole('menuitem').map((item) => item.textContent)).toEqual(['File', 'Image', 'Link'])
-    // Each row opens its own system picker. Stopping the click keeps a real dialog from opening in the test.
-    const opened: string[] = []
-    canvasElement.querySelectorAll<HTMLInputElement>('input[type="file"]').forEach((input) =>
-      input.addEventListener('click', (event) => { event.preventDefault(); opened.push(input.accept) }, { once: true }))
-    await userEvent.click(menu.getByRole('menuitem', { name: 'Image' }))
-    await expect(opened).toEqual(['image/*'])
-    await popUpsGone()
   },
 }
 
@@ -465,14 +517,10 @@ export const AnnouncesAttachments: Story = {
   },
 }
 
-const chooseFrom = async (canvas: ReturnType<typeof within>, button: string, option: RegExp) => {
-  await userEvent.click(canvas.getByRole('button', { name: button }))
-  await userEvent.click(await within(document.body).findByRole('menuitemradio', { name: option }))
-  await popUpsGone()
-}
-
 // The whole toolbar working together. The app holds the choice and gets a model and a mode that go together.
+// Default shows the same picture, so this one stays off the Docs page.
 export const ModelAndMode: Story = {
+  tags: ['!autodocs'],
   args: { placeholder: 'Ask anything', onAddFiles: fn(), onAddLink: fn(), models: MODELS, onModelChange: fn() },
   render: function Render(args) {
     const [choice, setChoice] = React.useState<{ model: string; mode?: string }>({ model: 'balanced', mode: 'high' })
@@ -769,7 +817,9 @@ export const DisabledIgnoresDrops: Story = {
   },
 }
 
+// Off the Docs page: there it takes the cursor as the page loads, and the page jumps to it, past every other example.
 export const AutoFocus: Story = {
+  tags: ['!autodocs'],
   args: { size: 'sm', autoFocus: true },
   play: async ({ canvas }) => {
     await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Message' })).toHaveFocus())
