@@ -1,6 +1,6 @@
 # Prompt Composer: add context, switch model and mode
 
-Date: 2026-12-28 · Status: look and behaviour approved 2026-12-29, with the tabs removed · Target version: 2.0.0
+Date: 2026-12-28 · Status: look and behaviour approved 2026-12-29, with the tabs removed · Target version: 1.32.0
 
 ## Goal
 
@@ -74,7 +74,7 @@ For chips, shadcn's `Attachment` was chosen over extending the composer's own ch
 
 ## What changes in code
 
-Removing the tabs breaks any app that passes `modes`, so by Quill's version rule this is 2.0.0. Everything else is optional and added.
+Removing the tabs takes five exports away. No installed app uses the composer, so nothing breaks and this ships as a minor version, 1.32.0. Everything else is optional and added.
 
 - **`Attachment`** joins `src/components/ui` as a stock part with a usage guide and stories. Apps install it from shadcn, like Button. It is copied in by hand: shadcn's installer would also overwrite Quill's `button.tsx`, and its current files import a `cn` package Quill does not use.
 - **`model-picker`**: `ModelOption` gains `group`, `modes`, `defaultMode` and `modesLabel`. The picker gains `disabled`. The mode menu ships in the same file, as `ModelModePicker`, with `modeFor(model, current)`, which returns a mode the model accepts.
