@@ -9,7 +9,7 @@ import { join, relative, resolve, dirname, extname } from 'node:path'
 import { createRequire } from 'node:module'
 
 export const DATA = {
- "version": "1.31.14",
+ "version": "1.32.0",
  "prefixes": [
   "bg",
   "text",

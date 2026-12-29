@@ -499,7 +499,10 @@ export const DisabledTurnsToolbarOff: Story = {
   args: { status: 'disabled', models: MODELS, model: 'balanced', modelMode: 'medium', onAddFiles: fn(), onAddLink: fn() },
   play: async ({ canvas }) => {
     for (const name of ['Add context', 'Model: Balanced', 'Effort: Medium', 'Send']) {
-      await expect(canvas.getByRole('button', { name })).toBeDisabled()
+      const button = canvas.getByRole('button', { name })
+      await expect(button).toBeDisabled()
+      // The box fades as one. A button that faded again on top of that left its label close to invisible.
+      await expect(getComputedStyle(button).opacity).toBe('1')
     }
   },
 }

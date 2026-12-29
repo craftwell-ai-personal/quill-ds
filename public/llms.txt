@@ -1,6 +1,6 @@
 # Quill Design System
 
-> Warm neutral grounds, moss accents, Fraunces display type, and ink-toned type. A low-contrast editorial theme for digital products. A self-hosted shadcn registry with a five-theme, four-accent token layer, WCAG 2.1 AA targets, and 55 composable blocks. Version 1.31.14.
+> Warm neutral grounds, moss accents, Fraunces display type, and ink-toned type. A low-contrast editorial theme for digital products. A self-hosted shadcn registry with a five-theme, four-accent token layer, WCAG 2.1 AA targets, and 55 composable blocks. Version 1.32.0.
 
 Install any item with the shadcn CLI against `https://www.quilldesignsystem.com/r/<name>.json` (e.g. `npx shadcn@latest add https://www.quilldesignsystem.com/r/quill.json` for the theme, then blocks). Primitives are stock shadcn restyled by the theme layer — Quill ships the theme, 18 components of its own (`agent-steps`, `ai-badge`, `ai-button`, `ai-feedback`, `ai-mark`, `ai-message`, `ai-notice`, `ai-popover`, `ai-thinking`, `approval-card`, `citations`, `icon`, `model-picker`, `prompt-composer`, `question-card`, `suggested-prompts`, `tone-badge` and `usage-meter`, from `@quill/`), and the blocks below, not re-copied primitives.
 
@@ -354,6 +354,7 @@ Per-primitive usage rules — when to use, what to reach for instead, do/don't, 
 - [alert-dialog](https://www.quilldesignsystem.com/usage/alert-dialog.md) — A modal that forces an explicit response to a destructive or irreversible action — unlike Dialog, it cannot be dismissed by clicking outside.
 - [approval-card](https://www.quilldesignsystem.com/usage/approval-card.md) (`@quill/`) — Asks before an AI agent acts — an inline card that names the action, shows exactly what will happen, lets people edit it in place, and has a main button that says what it does.
 - [aspect-ratio](https://www.quilldesignsystem.com/usage/aspect-ratio.md) — Constrains any child to a fixed width-to-height ratio — a CSS-only box, most often used to reserve space for images, video embeds, and thumbnails.
+- [attachment](https://www.quilldesignsystem.com/usage/attachment.md) — A file, image or link someone has added, with its name, a thumbnail or icon, and its upload state.
 - [avatar](https://www.quilldesignsystem.com/usage/avatar.md) — A round image, initials, or icon representing a person or entity — reserves its shape immediately and swaps in the real photo once it loads.
 - [badge](https://www.quilldesignsystem.com/usage/badge.md) — A small, non-interactive label for status, category, or count — not a button or a link on its own.
 - [breadcrumb](https://www.quilldesignsystem.com/usage/breadcrumb.md) — A trail of links showing the current page's position in a hierarchy — the last crumb is always the current, non-link page.
@@ -388,7 +389,7 @@ Per-primitive usage rules — when to use, what to reach for instead, do/don't, 
 - [pagination](https://www.quilldesignsystem.com/usage/pagination.md) — Page navigation for splitting a long list of records into discrete numbered pages, with Previous/Next controls and an ellipsis for skipped ranges.
 - [popover](https://www.quilldesignsystem.com/usage/popover.md) — A small, click-triggered overlay anchored to its trigger — for inline forms, filters, and contextual editing, not a blocking task.
 - [progress](https://www.quilldesignsystem.com/usage/progress.md) — A determinate progress bar for a real, measurable completion value — pass a numeric `value` and pair it with ProgressLabel/ProgressValue for a labeled, live-updating readout.
-- [prompt-composer](https://www.quilldesignsystem.com/usage/prompt-composer.md) (`@quill/`) — The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, with slots for tools, files and a model picker.
+- [prompt-composer](https://www.quilldesignsystem.com/usage/prompt-composer.md) (`@quill/`) — The box people type to an AI in — grows with the text, sends on Enter, turns Send into Stop while the AI works, and takes files, images, links and a choice of model.
 - [question-card](https://www.quilldesignsystem.com/usage/question-card.md) (`@quill/`) — An AI agent asks the person to choose — the question, options as full rows with the recommended one first, a free-text row for anything else, and Continue that waits for an answer.
 - [radio-group](https://www.quilldesignsystem.com/usage/radio-group.md) — A set of mutually exclusive options rendered as visible radio buttons — pick exactly one from a short, always-visible list.
 - [resizable](https://www.quilldesignsystem.com/usage/resizable.md) — Drag-resizable split panels — the user controls how space is divided between two or more regions by dragging a handle between them.

@@ -415,7 +415,8 @@ export function PromptComposer({
               // The margin rule and border replace the AI edge; focus-within stands in for the textarea's cancelled ring.
               ? 'relative overflow-hidden rounded-l-sm rounded-r-xl border border-input bg-background focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/40'
               : cn('rounded-xl', working ? 'ai-edge-working' : 'ai-edge'),
-            disabled && 'cursor-not-allowed opacity-disabled',
+            // The box fades as one, so its buttons do not fade a second time on their own.
+            disabled && 'cursor-not-allowed opacity-disabled [&_button:disabled]:opacity-100',
           )}
         >
           {notebook ? <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-[linear-gradient(180deg,var(--ai-from),var(--ai-via),var(--ai-to))]" /> : null}

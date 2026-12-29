@@ -12,9 +12,11 @@ Lets people choose which AI model answers — a quiet name-and-chevron trigger i
 ### Rules
 - **Do:** Give every model a one-line description of what it is good for ("Fast answers, fewer credits"). **Don't:** List bare model names — people cannot choose between names they do not know.
 - **Do:** Offer Auto first so people who do not care never have to choose. **Don't:** Make people pick a model before their first message.
+- **Do:** Give each model its own `modes` and `defaultMode`, taken from the provider's current documentation, and name them as the provider does with `modesLabel` ("Effort", "Thinking"). **Don't:** Show one fixed list of levels for every model. A model rejects a level it does not support.
 
 ### Accessibility
 - The trigger is named with the current choice ("Model: Auto"); the menu is a radio group, so arrow keys move and the current model is announced as checked.
+- `ModelModePicker` is named the same way ("Effort: Medium") and draws nothing for a model with no modes.
 - With no Auto option and no models there is nothing to choose, so nothing is drawn; there is never an empty button.
 
 ### Design tokens

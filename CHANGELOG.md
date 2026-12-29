@@ -13,6 +13,24 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.32.0] — 2026-12-29
+
+### Added
+- **Prompt Composer: a + menu.** Pass `onAddFiles` and `onAddLink`, and a + button in the bottom left corner offers File, Image and Link. Links are checked first: only http and https addresses reach your app. Dropped files arrive in `onAddFiles` too.
+- **Prompt Composer: model and mode.** Pass `models` and two buttons appear beside Send. Each model carries its own modes ("Effort", "Thinking"), so people only see what that model accepts, and `onModelChange` always hands back a pair that works together. Both stay usable while the AI is answering.
+- **Prompt Composer: images, links and upload states.** An attachment can now be a file, an image with a thumbnail, or a link, and can be uploading, processing or failed. Send waits until uploads finish.
+- **Model Picker:** `ModelModePicker` and `modeFor` for a model's modes, `group` for lists from several providers, and `disabled`.
+- **Attachment**, shadcn's part for a file, image or link someone has added, with a guide and stories. Its failure text is full-strength red here; the stock 80% was too faint to read at that size.
+- **AI Home, AI Chat and AI Side Panel** take `composer`, which passes all of the above to their message box.
+
+### Changed
+- Model Picker's menu closes once a model is chosen. It used to stay open.
+- A disabled composer fades as one box. Its buttons used to fade a second time on their own.
+- In a composer narrower than 448px with a model button, tool chips such as "Web search" move to a row above, so + and Send keep their corners.
+
+### Removed
+- **Prompt Composer's mode tabs** (Ask, Agent): the `modes`, `showModes`, `mode` and `onModeChange` props and the `ComposerMode` type. No installed app used them. To switch between modes of your own, put Quill's Tabs above the composer.
+
 ## [1.31.14] — 2026-11-30
 
 ### Changed
