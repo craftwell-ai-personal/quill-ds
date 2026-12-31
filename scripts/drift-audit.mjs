@@ -18,8 +18,9 @@
  * accent copy, generated-file sync, changelog, registry file paths) live in the
  * test suite and run on every PR instead.
  *
- * The Paper mirror is intentionally NOT here: Paper is reachable only from a
- * Mac with the app open. See scripts/DRIFT-AUDIT.md, Tier 3.
+ * The design files are intentionally NOT here. Figma has its own daily workflow
+ * (figma-parity.yml), and Paper is reachable only from a Mac with the app open.
+ * See scripts/DRIFT-AUDIT.md, Tiers 3 and 3b.
  */
 import { execSync } from 'node:child_process'
 import { readFileSync, mkdtempSync, copyFileSync, rmSync } from 'node:fs'

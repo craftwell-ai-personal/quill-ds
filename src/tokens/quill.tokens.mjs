@@ -189,7 +189,7 @@ export const tokens = {
   // The line height each `text-*` utility carries. Not new values: these are
   // what the classes have always rendered — Tailwind's default pairings,
   // inherited silently when Quill re-cut the sizes (`text-sm` = 13.6px on a
-  // 142.857% line). Declared so the docs, Paper and the apps read
+  // 142.857% line). Declared so Figma's text styles, the docs and the apps read
   // one number instead of each typing their own. `2xs` is Quill's own size and
   // has no pairing on purpose: it inherits from its parent.
   textLeading: {
@@ -308,7 +308,8 @@ export const tokens = {
     'sidebar-accent': 'var(--paper-deep)', 'sidebar-accent-foreground': 'var(--ink)',
     'sidebar-border': 'var(--line-faint)', 'sidebar-ring': 'var(--accent-pigment-text)',
   },
-  // Roles the contract has no word for: the accent mechanism and status. Each gets a text
+  // Roles the contract has no word for: the accent mechanism and status. They sit
+  // beside the contract in Figma's one `semantic` group. Each also gets a text
   // class (`text-success`) — without one, six of them had no reader anywhere and
   // an agent had no way to write a success or warning colour. The exception is a
   // key that already starts with `text-`, which would make `text-text-…`.
@@ -329,8 +330,10 @@ export const tokens = {
     'queued': 'var(--ink-muted)',
   },
   // The opacities the system uses on purpose: a role or a pigment at a fixed alpha.
-  // Code writes the Tailwind modifier (`bg-destructive/10`); the docs name each as
-  // `tint/destructive/10`. `of` is a contract role or a pigment's CSS name.
+  // Code writes the Tailwind modifier (`bg-destructive/10`); Figma needs a variable
+  // per tint (`tint/destructive/10`), because a paint opacity on a bound colour dies
+  // inside a nested instance. `of` is a contract role or a pigment's CSS name;
+  // `text` marks a tint that colours text, so Figma offers it for text fills.
   // What each is for: src/usage/roles.mjs (TINT_INTENTS).
   tints: [
     { of: 'destructive', pct: 10 },
@@ -338,9 +341,10 @@ export const tokens = {
     { of: 'foreground', pct: 10 }, { of: 'input', pct: 30 },
     { of: 'chart-1', pct: 20 }, { of: 'chart-2', pct: 20 },
     { of: 'muted', pct: 50 }, { of: 'primary', pct: 10 },
-    { of: 'sidebar-border', pct: 8 }, { of: 'sidebar-foreground', pct: 70 },
+    { of: 'sidebar-border', pct: 8 }, { of: 'sidebar-foreground', pct: 70, text: true },
     // The state rings every control shares: focus is `ring-ring/50`, invalid is
-    // `ring-destructive/20`; a disabled field washes with `bg-input/50`.
+    // `ring-destructive/20`; a disabled field washes with `bg-input/50`. Declared so
+    // the Figma State variants can bind them (CRA-221).
     { of: 'ring', pct: 50 }, { of: 'destructive', pct: 20 }, { of: 'input', pct: 50 },
     // Button states: the default button hovers to `bg-primary/80`; the secondary one to
     // `color-mix(secondary, foreground 5%)`, which two stacked fills render exactly; the
@@ -348,12 +352,20 @@ export const tokens = {
     { of: 'primary', pct: 80 }, { of: 'foreground', pct: 5 }, { of: 'destructive', pct: 40 },
     // A secondary badge rendered as a link hovers to `bg-secondary/80`.
     { of: 'secondary', pct: 80 },
+    // An attachment that failed to upload is outlined with `border-destructive/30`.
+    { of: 'destructive', pct: 30 },
+    // The slider and progress tracks mix 10% `input` into `muted`, which two stacked fills
+    // render; an inactive tab's label is `text-foreground/75`.
+    { of: 'input', pct: 10 }, { of: 'foreground', pct: 75, text: true },
+    // The usage meter's track and ring mix 15% `input` into `muted`, stacked the same way.
+    { of: 'input', pct: 15 },
   ],
   // Retired 0.10.0, removed from the CSS 0.13.0. A second vocabulary for what the
   // contract already says (`--surface-card` is `--card`), which no shipped component
   // and no utility ever used while DESIGN.md told agents to reach for it. No longer
   // emitted anywhere: the list stays so `@quill/check` can name each one with the
-  // value it had (retired-tokens.test.mjs).
+  // value it had (retired-tokens.test.mjs), and so Figma keeps its variable parked
+  // under `deprecated/*` — the Icon vector fill is still bound to one.
   retired: {
     'surface-page': 'var(--paper)', 'surface-card': 'var(--paper-warm)', 'surface-well': 'var(--paper-deep)',
     'text-strong': 'var(--ink)', 'text-body': 'var(--ink-soft)', 'text-muted-color': 'var(--ink-muted)',

@@ -2,7 +2,7 @@
 
 Quill's components, blocks and page templates, drawn into the Paper file **Quill Design System** by script and kept in step with the code.
 
-Paper is Quill's design file; Figma was retired on 2026-10-11 and is not kept in sync any more. Code is the source. Paper is a picture of it that a designer can open, measure and copy from. **To change what Paper shows, change the code and re-run the sync.**
+Code is the source, and Quill has two design files that mirror it: the Figma library and this Paper file (Figma was retired on 2026-10-11 and came back on 2026-12-31). Paper is a picture of the code that a designer can open, measure and copy from. **To change what Paper shows, change the code and re-run the sync.**
 
 **Every page in this file belongs to the sync. Design in your own Paper file and copy frames from here.**
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { REGRESSION_PCT, REGRESSION_PX } from './png-diff.mjs'
-import { acceptInto, check, compareValues, isOurExport, keyNodes, measured, parseTreeSummary, renderSummary, resolveColor, stylesOf, resolveLength, verdictOf } from './check.mjs'
+import { acceptInto, check, compareValues, expandBorders, isOurExport, keyNodes, measured, parseTreeSummary, readStyles, renderSummary, resolveColor, stylesOf, resolveLength, verdictOf } from './check.mjs'
 import { serialize } from './convert.mjs'
 import { orderState, planPages, upsertPiece } from './file.mjs'
 import { ARTBOARD, artboardStyles, header, section } from './page.mjs'
@@ -54,6 +54,19 @@ test('a big piece\'s styles are asked for 100 layers at a time, the most Paper t
   assert.deepEqual(asked, [100, 100, 30])
   assert.deepEqual([Object.keys(styles).length, styles.n229.gap], [230, 'n229'])
   assert.deepEqual(await stylesOf(paper, []), {})
+})
+
+test('a border written on one line is read as its width and its colour', () => {
+  assert.deepEqual(expandBorders({ border: '1px solid color-mix(var(--color-input) 30%, transparent)' }), { border: '1px solid color-mix(var(--color-input) 30%, transparent)', borderWidth: '1px', borderColor: 'color-mix(var(--color-input) 30%, transparent)' })
+  assert.equal(expandBorders({ borderTop: '2px solid #00000000' }).borderTopColor, '#00000000')
+  assert.deepEqual(expandBorders({ borderWidth: '1px', borderColor: 'var(--color-border)' }), { borderWidth: '1px', borderColor: 'var(--color-border)' })
+})
+
+test('both shapes Paper has answered styles in are read, and an unknown one stops the check', () => {
+  const styles = { color: 'var(--color-ink)' }
+  assert.deepEqual(readStyles({ styles: { 'a-0': styles } }, ['a-0']), { 'a-0': styles })
+  assert.deepEqual(readStyles({ 'a-0': { styles, inherited: { color: 'red', fontSize: '12px' } } }, ['a-0']), { 'a-0': { fontSize: '12px', color: 'var(--color-ink)' } })
+  assert.throws(() => readStyles({ nodes: [] }, ['a-0']), /updated itself/)
 })
 
 test('Paper\'s stored values resolve through its tokens', () => {

@@ -65,8 +65,9 @@ export const STATUS_INTENTS = {
 }
 
 /**
- * Sanctioned opacity forms: a role or pigment at a fixed alpha, written as the Tailwind
- * opacity modifier. Keyed by the tint's name (`tint/<of>/<pct>`); `code` is what an agent types.
+ * Sanctioned opacity forms. Figma holds each as a `tint/*` variable because a paint
+ * opacity on a bound colour dies inside a nested instance; code writes the Tailwind
+ * opacity modifier. Keyed by the Figma name; `code` is what an agent types.
  */
 export const TINT_INTENTS = {
   'tint/destructive/10': { code: '`bg-destructive/10`', use: 'The fill of the destructive button and badge, and the focused destructive menu item.', never: 'A whole alert or panel. The destructive Alert stays on `card`; only its text turns.' },
@@ -89,6 +90,10 @@ export const TINT_INTENTS = {
   'tint/foreground/5': { code: '`hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]`', use: 'The secondary button under the pointer: 5% ink over its fill. Built into the primitive.', never: 'A wash on anything else; the general hover wash is `muted` or `accent`.' },
   'tint/destructive/40': { code: '`focus-visible:border-destructive/40`', use: 'The border of a focused destructive button, with its `ring-destructive/20` ring.', never: 'A fill or text; the invalid-field border is full `destructive`.' },
   'tint/secondary/80': { code: '`[a]:hover:bg-secondary/80`', use: 'A secondary badge, rendered as a link, under the pointer. Built into the primitive.', never: 'A resting fill.' },
+  'tint/destructive/30': { code: '`border-destructive/30`', use: 'The outline of an attachment that failed to upload. Built into the primitive.', never: 'The edge of an invalid field, which is full `destructive`.' },
+  'tint/input/10': { code: '`bg-[color-mix(in_oklab,var(--input)_10%,var(--muted))]`', use: 'The empty part of a slider or progress track: 10% `input` over `muted`. Built into the primitives.', never: 'A well or a card fill. Those stay plain `muted`.' },
+  'tint/foreground/75': { code: '`text-foreground/75`', use: 'The label of a tab that is not selected. Built into the primitive.', never: 'Secondary copy. That is `muted-foreground`.' },
+  'tint/input/15': { code: '`bg-[color-mix(in_oklab,var(--input)_15%,var(--muted))]`', use: 'The empty part of the usage meter, as a bar or a ring: 15% `input` over `muted`. Built into the primitive.', never: 'A slider or progress track, which mixes 10%.' },
 }
 
 const primitive = (ref) => ref.replace(/^var\(--|\)$/g, '')

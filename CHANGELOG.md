@@ -13,6 +13,20 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.33.0] — 2026-12-31
+
+### Added
+- **Figma is a kept mirror again, beside Paper.** The Figma library was retired in 1.26.0. It is back, brought in step with the code: all 194 variables match in four themes, and 54 block and template pages were compared with Storybook and corrected. A visual change is now finished when the code, Figma and Paper all show it (see AGENTS.md, "Design files: Figma and Paper").
+- **Four see-through colours are named in the guidance**, each already used by a component: `destructive/30` (a failed attachment's outline), `input/10` and `input/15` (the empty part of a track), `foreground/75` (a tab that is not selected).
+- The Figma export also carries sizes, opacity and layers.
+
+### Fixed
+- **The Paper check works with Paper's latest update**, which changed how it reports styles, borders and empty boxes. Without this, every drawing would be reported as wrong.
+- **Paper cuts long text where the browser does.** Item's description stops after two lines with "…", as in the code; it used to run on.
+- **Open menus are measured the same way every time.** The empty room Storybook leaves under an open menu was sometimes counted and sometimes not, which reported Dropdown Menu as changed when it was not.
+
+Design files, checks and guidance only. No component and no theme value changed.
+
 ## [1.32.1] — 2026-12-29
 
 ### Changed

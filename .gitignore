@@ -69,7 +69,7 @@ public/storybook
 # reports from npm run test-storybook:theme (scripts/theme-qa)
 .theme-qa/
 
-# leftovers from the retired Figma tooling (2026-10-11); safe to delete locally
+# scratch for scripts/figma-type-audit and scripts/figma-visual-diff.mjs (static Storybook + pair images)
 .figma-type-audit/
 .visual/
 

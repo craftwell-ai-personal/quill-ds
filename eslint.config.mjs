@@ -19,7 +19,9 @@ const eslintConfig = defineConfig([
     "public/storybook/**",
     "storybook-static/**",
     ".vercel/**",
-    // Scratch (gitignored): theme-qa reports, and leftovers from the retired Figma tooling:
+    // Figma plugin-sandbox scripts: they run inside Figma, not here:
+    "figma/**",
+    // Scratch (gitignored): theme-qa reports and the Figma audit and picture-check output:
     ".theme-qa/**",
     ".figma-type-audit/**",
     ".visual/**",

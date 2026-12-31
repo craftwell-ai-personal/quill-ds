@@ -77,11 +77,36 @@ async function paperTree(file, nodeId, asked = new Set()) {
   return nodes
 }
 
+/** `border: '1px solid var(--x)'` → `borderWidth` and `borderColor`, the names the comparison reads (Paper has sent both spellings). One side works the same: `borderTop` → `borderTopWidth` … */
+export function expandBorders(styles) {
+  const out = { ...styles }
+  for (const side of ['border', 'borderTop', 'borderRight', 'borderBottom', 'borderLeft']) {
+    const parts = String(styles[side] ?? '').match(/^(\S+)\s+(solid|dashed|dotted|double)\s+(.+)$/)
+    if (!parts) continue
+    out[`${side}Width`] ??= parts[1]
+    out[`${side}Color`] ??= parts[3]
+  }
+  return out
+}
+
+/**
+ * The styles in one `get_computed_styles` answer, by layer id. Paper has sent them two ways: `{ styles: { id: {…} } }`,
+ * and since 2026-12-31 `{ id: { styles: {…}, inherited: {…} } }`. An answer in neither shape stops the check: read as
+ * "no styles", it would report every drawing as wrong.
+ */
+export function readStyles(answer, nodeIds) {
+  if (answer.styles) return Object.fromEntries(Object.entries(answer.styles).map(([id, styles]) => [id, expandBorders(styles)]))
+  const found = Object.fromEntries(nodeIds.filter((id) => answer[id]?.styles).map((id) => [id, expandBorders({ ...answer[id].inherited, ...answer[id].styles })]))
+  if (nodeIds.length && !Object.keys(found).length) throw new Error('Paper answered get_computed_styles in a shape this check does not know: it may have updated itself (see readStyles in scripts/paper/check.mjs)')
+  return found
+}
+
 /** Every layer's styles, by id. Paper answers for at most 100 layers per request. */
 export async function stylesOf(file, nodeIds) {
   const styles = {}
   for (let start = 0; start < nodeIds.length; start += 100) {
-    Object.assign(styles, (await file.data('get_computed_styles', { nodeIds: nodeIds.slice(start, start + 100) })).styles)
+    const asked = nodeIds.slice(start, start + 100)
+    Object.assign(styles, readStyles(await file.data('get_computed_styles', { nodeIds: asked }), asked))
   }
   return styles
 }
@@ -149,10 +174,12 @@ export function compareValues(kind, paperStyles, used, table) {
   } else {
     color('background-color', paperStyles.backgroundColor, used.backgroundColor)
     const radius = Math.min(parseFloat(used.borderTopLeftRadius), 9999)
-    if (radius > 0 || paperStyles.borderRadius) {
-      const paperRadius = resolveLength(String(paperStyles.borderRadius ?? '0px').split(/\s+/)[0], table)
+    // Paper reports a radius that differs per corner as four corners; the browser value compared is the top left one
+    const storedRadius = paperStyles.borderRadius ?? paperStyles.borderTopLeftRadius
+    if (radius > 0 || storedRadius) {
+      const paperRadius = resolveLength(String(storedRadius ?? '0px').split(/\s+/)[0], table)
       // a pill is a pill at any radius past half the box
-      rows.push({ property: 'border-radius', paper: String(paperStyles.borderRadius), browser: used.borderTopLeftRadius, ok: Math.abs(paperRadius - radius) <= SIZE_TOLERANCE || paperRadius >= 9999 })
+      rows.push({ property: 'border-radius', paper: String(storedRadius), browser: used.borderTopLeftRadius, ok: Math.abs(paperRadius - radius) <= SIZE_TOLERANCE || paperRadius >= 9999 })
     }
     // Paper reports padding however it stored it: `padding`, the logical pair, or single sides
     const padding = fourSides(paperStyles.padding, table)
@@ -283,7 +310,8 @@ async function checkStory(file, page, piece, story, { table, out, base, open, st
     // values: pair each key element with the Paper layer in the same position (the piece itself only)
     if (recorded.part === 'main') {
       const keys = keyNodes(live.tree)
-      const frames = nodes.filter((node) => node.type === 'Frame').map((node) => node.id)
+      // an empty box (a separator line) is a Rectangle in newer Paper versions and a Frame in older ones
+      const frames = nodes.filter((node) => node.type === 'Frame' || node.type === 'Rectangle').map((node) => node.id)
       // when the story IS a button, the layer carries the story's name, not `button`
       const paperIds = { text: texts[0]?.id, button: keys.button === live.tree ? recorded.nodeId : nodes.find((node) => node.type === 'Frame' && node.name === 'button')?.id }
       const wanted = [...new Set([...frames, paperIds.text].filter(Boolean))]
