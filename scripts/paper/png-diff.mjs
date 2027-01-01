@@ -4,8 +4,12 @@
 
 import { PNG } from 'pngjs'
 import pixelmatch from 'pixelmatch'
+import { tokens } from '../../src/tokens/quill.tokens.mjs'
+import { SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
+import { parseColor } from './color.mjs'
 
-const PAPER = [0xf5, 0xed, 0xdd] // Dawn page ground: what surrounds a piece in both renders
+const ground = parseColor(tokens.color.paper.base[SHOWCASE_MODE.key])
+const PAPER = [ground.r, ground.g, ground.b] // the theme's page ground: what surrounds a piece in both renders
 export const REGRESSION_PCT = 1.0 // points of diffPct above the accepted value
 export const REGRESSION_PX = 8 // CSS px of width or height drift
 const SCALE = 2

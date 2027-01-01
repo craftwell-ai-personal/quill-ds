@@ -53,6 +53,8 @@ Three commands, run on this Mac. All of them start their own Storybook; the firs
 | `npm run paper:check` | Reads Paper back and compares it with Storybook (below). `-- --only …` narrows it. Exits 1 when something got worse. `-- --accept --only button` records what it measured for those pieces as the accepted baseline (`--accept --all` for everything, on purpose); a story whose text does not match is never accepted without `--force`. |
 | `npm run paper:status` | Lists what is stale, pending, in error or declined. Works anywhere: it only reads files. `-- --record-pending` brings the record in line with the code without Paper (see below). |
 
+**Which theme it shows** is `SHOWCASE_MODE` in `src/tokens/themes.mjs`, the same setting Storybook opens in. Each piece and the tokens record the theme they were drawn in, so changing it makes all of them stale and the next `paper:sync` redraws them. Merge a theme change before the daily job next runs: until then that job works from `main` and turns the colours back.
+
 A full sync of everything takes about 20 minutes; a normal run touches a handful of pieces and takes under a minute.
 
 ### Why this runs on a Mac and not on GitHub
@@ -145,7 +147,7 @@ Logs: `~/Library/Logs/quill-paper-sync/`, one file per run, the last 14 kept.
 |---|---|---|
 | **Linked components** (a main component with instances and variants) | Every button on every page is a separate copy. Editing one changes nothing else. You can copy a Quill piece into a design, but it will not update when Quill does: it has to be copied again. | Draw each piece once as a component and place instances; give variants their own properties instead of separate sections. |
 | **Shared libraries** | The tokens and frames live in this one file. Another Paper file cannot subscribe to them. | Publish this file as the library; stop pushing tokens file by file. |
-| **Themes** (one token, several values) | The file is Dawn, with the moss accent. Dusk, the two Classic themes, Intelligent and the other accents are not there. | Push all five themes as modes of the same tokens and drop the Dawn-only rule. |
+| **Themes** (one token, several values) | The file is Classic Light, with the moss accent. Dawn, Dusk, Classic Dark, Intelligent and the other accents are not there. | Push all five themes as modes of the same tokens and drop the one-theme rule. |
 | **Remote access** | Scripts can only reach Paper on a Mac with the app open. GitHub cannot check or repair it, so there is a daily job on this Mac instead of a bot in the cloud. | Move the sync and the check into a GitHub workflow, like the other bots. |
 | **A way back to code** | Paper can show that someone changed a frame, but a frame has no identity that says "this is Quill's Button", and the layers inside are re-made on every sync. Edits made in Paper cannot be pulled into code. | Decide then whether value edits made in Paper should flow back into code. |
 | **Token types for shadow, motion, and font-axis settings** | Shadows and the Fraunces settings are written on each layer as plain values, not tokens. Change a shadow token and Paper only follows after a sync. | Push them as tokens and bind them. |
@@ -184,6 +186,7 @@ Written by `paper:sync`, in a fixed key order so a change shows up as a small di
     "page": "❖ Usage Meter", "pageId": "p-…", "artboardId": "…",
     "sources": ["registry/lib/usage-meter.tsx", "src/stories/usage-meter.stories.tsx", "src/usage/usage-meter.usage.mjs"],
     "sourceHash": "…",           // hash of those files, comments and whitespace ignored: differs from the code → stale
+    "theme": "classic-light",    // the theme it was drawn in (none means Dawn): differs from SHOWCASE_MODE → stale
     "syncedAt": "2026-10-07",
     "counts": { "stories", "nodes", "approximated", "bound", "bindable", "bindingRate" },
     "notes": ["…"],              // an overlay that could not be opened, a wider artboard, stories trimmed by the cap

@@ -13,6 +13,14 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.33.2] — 2026-12-31
+
+### Changed
+- **The Paper file shows every component, block and template in Classic Light**, the theme Storybook opens in. All 131 pages and the Foundations page are redrawn. Token names are the same; 37 colour values changed.
+- **One setting picks the theme for both**: `SHOWCASE_MODE` in `src/tokens/themes.mjs`. Changing it marks every Paper page as out of date, and the next sync redraws them.
+
+Design file and Storybook only. Nothing an app installs has changed, and apps still get Dawn by default. Figma's pages are still in Dawn.
+
 ## [1.33.1] — 2026-12-31
 
 ### Changed

@@ -17,19 +17,19 @@
       "spacing": 19,
       "radius": 9
     },
-    "payloadHash": "71cf75424667a16d",
+    "payloadHash": "4fe13c4460647fb3",
     "sourceHash": "6234c6e2bb774a01",
-    "theme": "light",
+    "theme": "classic-light",
     "notRepresentable": 148,
-    "syncedAt": "2026-12-31"
+    "syncedAt": "2027-01-01"
   },
   "foundations": {
     "page": "Foundations",
     "pageId": "p-1-0",
     "artboardId": "21M-0",
     "sections": 8,
-    "htmlHash": "49cd2d4103c3b552",
-    "syncedAt": "2026-12-31"
+    "htmlHash": "de663b5af3b47e8c",
+    "syncedAt": "2027-01-01"
   },
   "pages": {
     "Foundations": "p-1-0",
@@ -315,7 +315,7 @@
         "src/usage/accordion.usage.mjs"
       ],
       "sourceHash": "8192549e16ba8092",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 69,
@@ -338,7 +338,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4525-0",
+              "nodeId": "a57CF",
               "size": [
                 320,
                 126.22
@@ -358,7 +358,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4532-0",
+              "nodeId": "a57DC",
               "size": [
                 320,
                 175.03
@@ -378,7 +378,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4542-0",
+              "nodeId": "a57EC",
               "size": [
                 320,
                 223.84
@@ -387,7 +387,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "agent-steps",
@@ -403,7 +404,7 @@
         "src/usage/agent-steps.usage.mjs"
       ],
       "sourceHash": "33277e29a1c7936b",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 111,
@@ -426,12 +427,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WV5-0",
+              "nodeId": "a57FK",
               "size": [
                 448,
                 224.44
               ],
-              "htmlHash": "43b8741468de614c"
+              "htmlHash": "c01619a6e81b124b"
             }
           ]
         },
@@ -446,12 +447,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WX4-0",
+              "nodeId": "a57HJ",
               "size": [
                 448,
                 90.81
               ],
-              "htmlHash": "d12634f49d50fbc4"
+              "htmlHash": "190153ec8550932b"
             }
           ]
         },
@@ -466,12 +467,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WXX-0",
+              "nodeId": "a57IC",
               "size": [
                 448,
                 90.81
               ],
-              "htmlHash": "0a85deef8fe60233"
+              "htmlHash": "77e1f1be7ed7800f"
             }
           ]
         },
@@ -486,16 +487,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WYN-0",
+              "nodeId": "a57J2",
               "size": [
                 448,
                 124.22
               ],
-              "htmlHash": "b22717f6f8fc9e8b"
+              "htmlHash": "9b9a1d1b5c8b671b"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-badge",
@@ -511,7 +513,7 @@
         "src/usage/ai-badge.usage.mjs"
       ],
       "sourceHash": "95b0096bb0c3c053",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 12,
@@ -534,7 +536,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WZV-0",
+              "nodeId": "a57KA",
               "size": [
                 75.13,
                 20
@@ -554,7 +556,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X06-0",
+              "nodeId": "a57KL",
               "size": [
                 95.23,
                 20
@@ -574,7 +576,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X0H-0",
+              "nodeId": "a57KW",
               "size": [
                 182.17,
                 20
@@ -583,7 +585,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-button",
@@ -599,7 +602,7 @@
         "src/usage/ai-button.usage.mjs"
       ],
       "sourceHash": "f0e2ca249612d5e9",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 21,
@@ -622,7 +625,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X10-0",
+              "nodeId": "a57LF",
               "size": [
                 84.83,
                 32
@@ -642,7 +645,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X1C-0",
+              "nodeId": "a57LR",
               "size": [
                 117.8,
                 32
@@ -662,7 +665,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X1O-0",
+              "nodeId": "a57M3",
               "size": [
                 534.86,
                 36
@@ -671,7 +674,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-feedback",
@@ -687,7 +691,7 @@
         "src/usage/ai-feedback.usage.mjs"
       ],
       "sourceHash": "61e1390eb1cd44bb",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 49,
@@ -712,12 +716,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WB0-0",
+              "nodeId": "a57N7",
               "size": [
                 480,
                 208
               ],
-              "htmlHash": "e6636fd2277dcf81"
+              "htmlHash": "9555ed57ff061089"
             }
           ]
         },
@@ -732,7 +736,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WBT-0",
+              "nodeId": "a57O0",
               "size": [
                 480,
                 20
@@ -752,12 +756,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WC7-0",
+              "nodeId": "a57OE",
               "size": [
                 480,
                 166
               ],
-              "htmlHash": "f19c205b6c3c8b3d"
+              "htmlHash": "b2eb224ac1454359"
             }
           ]
         },
@@ -772,7 +776,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WCU-0",
+              "nodeId": "a57P1",
               "size": [
                 480,
                 91.11
@@ -781,7 +785,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-mark",
@@ -797,7 +802,7 @@
         "src/usage/ai-mark.usage.mjs"
       ],
       "sourceHash": "b1ebc2c6da4bcc65",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 7,
@@ -820,7 +825,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X2S-0",
+              "nodeId": "a57Q2",
               "size": [
                 18,
                 18
@@ -840,7 +845,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X32-0",
+              "nodeId": "a57QC",
               "size": [
                 162,
                 28
@@ -849,7 +854,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-message",
@@ -865,7 +871,7 @@
         "src/usage/ai-message.usage.mjs"
       ],
       "sourceHash": "69709ff781ab5916",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 7,
         "nodes": 101,
@@ -888,7 +894,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X3V-0",
+              "nodeId": "a57R5",
               "size": [
                 576,
                 167.63
@@ -908,7 +914,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X4X-0",
+              "nodeId": "a57S7",
               "size": [
                 576,
                 139.63
@@ -928,7 +934,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X5S-0",
+              "nodeId": "a57T2",
               "size": [
                 576,
                 86.75
@@ -948,12 +954,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X6I-0",
+              "nodeId": "a57TS",
               "size": [
                 576,
                 63.41
               ],
-              "htmlHash": "4834d519907343e9"
+              "htmlHash": "993c2266a3849e85"
             }
           ]
         },
@@ -968,7 +974,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X77-0",
+              "nodeId": "a57UH",
               "size": [
                 576,
                 113.11
@@ -988,7 +994,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X7Z-0",
+              "nodeId": "a57V9",
               "size": [
                 576,
                 50
@@ -1008,7 +1014,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X8L-0",
+              "nodeId": "a57VV",
               "size": [
                 576,
                 82.66
@@ -1017,7 +1023,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-notice",
@@ -1033,7 +1040,7 @@
         "src/usage/ai-notice.usage.mjs"
       ],
       "sourceHash": "b82c12fcdfcc6238",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 5,
@@ -1056,7 +1063,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45MI-0",
+              "nodeId": "a57WO",
               "size": [
                 336.88,
                 16
@@ -1076,7 +1083,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45MQ-0",
+              "nodeId": "a57WW",
               "size": [
                 421.17,
                 16
@@ -1085,7 +1092,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-popover",
@@ -1101,7 +1109,7 @@
         "src/usage/ai-popover.usage.mjs"
       ],
       "sourceHash": "f5bb505abe9671a7",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 67,
@@ -1126,7 +1134,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4X9H-0",
+              "nodeId": "a57XE",
               "size": [
                 416,
                 66.23
@@ -1135,12 +1143,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4XA0-0",
+              "nodeId": "a57XX",
               "size": [
                 384,
                 184.73
               ],
-              "htmlHash": "cb62ec05c3bf7fbd"
+              "htmlHash": "7a8e13739e0cc2dc"
             }
           ]
         },
@@ -1155,7 +1163,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XAS-0",
+              "nodeId": "a57YP",
               "size": [
                 416,
                 66.23
@@ -1164,12 +1172,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4XBB-0",
+              "nodeId": "a57Z8",
               "size": [
                 384,
                 97.41
               ],
-              "htmlHash": "331a88e7885b2704"
+              "htmlHash": "9bb8972e06053d85"
             }
           ]
         },
@@ -1184,7 +1192,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XC1-0",
+              "nodeId": "a57ZY",
               "size": [
                 416,
                 32
@@ -1193,16 +1201,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4XCD-0",
+              "nodeId": "a580A",
               "size": [
                 384,
                 184.73
               ],
-              "htmlHash": "cf864da01f9802a0"
+              "htmlHash": "20a63ca27aa9ce8c"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-thinking",
@@ -1218,7 +1227,7 @@
         "src/usage/ai-thinking.usage.mjs"
       ],
       "sourceHash": "93582ca9c8cfa644",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 19,
@@ -1241,12 +1250,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XD7-0",
+              "nodeId": "a5814",
               "size": [
                 320,
                 47.41
               ],
-              "htmlHash": "d31b18eeabf050ba"
+              "htmlHash": "289508fea32cc494"
             }
           ]
         },
@@ -1261,7 +1270,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XDP-0",
+              "nodeId": "a581M",
               "size": [
                 320,
                 95.41
@@ -1281,7 +1290,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XE8-0",
+              "nodeId": "a5825",
               "size": [
                 320,
                 19.41
@@ -1290,7 +1299,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "alert",
@@ -1306,7 +1316,7 @@
         "src/usage/alert.usage.mjs"
       ],
       "sourceHash": "23541fd8b7efa656",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 60,
@@ -1329,7 +1339,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45SF-0",
+              "nodeId": "a582L",
               "size": [
                 384,
                 58.81
@@ -1349,7 +1359,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45SX-0",
+              "nodeId": "a5833",
               "size": [
                 384,
                 58.81
@@ -1369,7 +1379,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45TF-0",
+              "nodeId": "a583L",
               "size": [
                 384,
                 78.22
@@ -1389,7 +1399,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45TS-0",
+              "nodeId": "a583Y",
               "size": [
                 384,
                 78.22
@@ -1409,7 +1419,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45UF-0",
+              "nodeId": "a584L",
               "size": [
                 384,
                 310.06
@@ -1418,7 +1428,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "alert-dialog",
@@ -1434,7 +1445,7 @@
         "src/usage/alert-dialog.usage.mjs"
       ],
       "sourceHash": "1f6903282ef3f0a8",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 40,
@@ -1460,7 +1471,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45VV-0",
+              "nodeId": "a5861",
               "size": [
                 111.2,
                 32
@@ -1469,12 +1480,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "45W0-0",
+              "nodeId": "a5866",
               "size": [
                 384,
                 164.61
               ],
-              "htmlHash": "ea64a625fbc1adad"
+              "htmlHash": "cd21daf15bb33875"
             }
           ]
         },
@@ -1489,7 +1500,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45WJ-0",
+              "nodeId": "a586P",
               "size": [
                 126.72,
                 32
@@ -1498,12 +1509,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "45WO-0",
+              "nodeId": "a586U",
               "size": [
                 384,
                 184.02
               ],
-              "htmlHash": "5ad816cfa007a1e9"
+              "htmlHash": "b161cd290661b1d3"
             }
           ]
         },
@@ -1518,7 +1529,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "45XE-0",
+              "nodeId": "a587K",
               "size": [
                 89.23,
                 32
@@ -1527,16 +1538,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "45XJ-0",
+              "nodeId": "a587P",
               "size": [
                 320,
                 164.61
               ],
-              "htmlHash": "4eaf6ee6b8c5ecc9"
+              "htmlHash": "b573febae16f9efe"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "approval-card",
@@ -1552,7 +1564,7 @@
         "src/usage/approval-card.usage.mjs"
       ],
       "sourceHash": "1a4cb21ffe435cfa",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 70,
@@ -1577,12 +1589,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XEO-0",
+              "nodeId": "a588B",
               "size": [
                 480,
                 256.44
               ],
-              "htmlHash": "d6674ab8402c8b54"
+              "htmlHash": "1d9bbbd8b442abaf"
             }
           ]
         },
@@ -1597,12 +1609,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XFW-0",
+              "nodeId": "a589J",
               "size": [
                 480,
                 117.41
               ],
-              "htmlHash": "56b7a0a64c32be13"
+              "htmlHash": "3b23bec7ce2515bc"
             }
           ]
         },
@@ -1617,16 +1629,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XGO-0",
+              "nodeId": "a58AB",
               "size": [
                 480,
                 256.44
               ],
-              "htmlHash": "7c33c374b11c9527"
+              "htmlHash": "3b5fe46f4bcf609f"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "aspect-ratio",
@@ -1642,7 +1655,7 @@
         "src/usage/aspect-ratio.usage.mjs"
       ],
       "sourceHash": "88dbab4d0f63c54c",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 29,
@@ -1665,12 +1678,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "461E-0",
+              "nodeId": "a58BK",
               "size": [
                 288,
                 162
               ],
-              "htmlHash": "b924b3c2c6ccb598"
+              "htmlHash": "93924ef3cafcda27"
             }
           ]
         },
@@ -1685,7 +1698,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "461P-0",
+              "nodeId": "a58BV",
               "size": [
                 288,
                 162
@@ -1705,7 +1718,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4623-0",
+              "nodeId": "a58C9",
               "size": [
                 288,
                 288
@@ -1725,7 +1738,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "462H-0",
+              "nodeId": "a58CN",
               "size": [
                 288,
                 80
@@ -1734,7 +1747,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "attachment",
@@ -1750,14 +1764,14 @@
         "src/usage/attachment.usage.mjs"
       ],
       "sourceHash": "49ac1facead9a3e7",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 7,
         "nodes": 91,
         "approximated": 0,
-        "bound": 300,
+        "bound": 299,
         "bindable": 313,
-        "bindingRate": 0.958
+        "bindingRate": 0.955
       },
       "notes": [],
       "lost": [
@@ -1775,7 +1789,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50RB",
+              "nodeId": "a58DL",
               "size": [
                 215.8,
                 58
@@ -1795,7 +1809,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50RV",
+              "nodeId": "a58E5",
               "size": [
                 203.38,
                 58
@@ -1815,7 +1829,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50SE",
+              "nodeId": "a58EO",
               "size": [
                 183.8,
                 172
@@ -1835,7 +1849,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50TB",
+              "nodeId": "a58FL",
               "size": [
                 320,
                 152.98
@@ -1855,7 +1869,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50U5",
+              "nodeId": "a58GF",
               "size": [
                 183.84,
                 58
@@ -1870,17 +1884,17 @@
           "opened": "none",
           "nodes": 11,
           "approximated": 0,
-          "bound": 33,
+          "bound": 32,
           "bindable": 36,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50UR",
+              "nodeId": "a58H1",
               "size": [
                 228.5,
                 58
               ],
-              "htmlHash": "8a39977bf1d69ed7"
+              "htmlHash": "5a63d28ff4cac8d1"
             }
           ]
         },
@@ -1895,7 +1909,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a50VC",
+              "nodeId": "a58HM",
               "size": [
                 216.38,
                 58
@@ -1904,7 +1918,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "avatar",
@@ -1920,7 +1935,7 @@
         "src/usage/avatar.usage.mjs"
       ],
       "sourceHash": "b1ab367abc501ac2",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 94,
@@ -1943,12 +1958,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "463F-0",
+              "nodeId": "a58IB",
               "size": [
                 32,
                 32
               ],
-              "htmlHash": "ea8599e2ad05edba"
+              "htmlHash": "f80ccc772f6a4068"
             }
           ]
         },
@@ -1963,7 +1978,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "463P-0",
+              "nodeId": "a58IL",
               "size": [
                 32,
                 32
@@ -1983,12 +1998,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4640-0",
+              "nodeId": "a58IW",
               "size": [
                 151.33,
                 64
               ],
-              "htmlHash": "16f3bc4689733134"
+              "htmlHash": "dd8309871530879b"
             }
           ]
         },
@@ -2003,12 +2018,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "465C-0",
+              "nodeId": "a58K8",
               "size": [
                 136,
                 216
               ],
-              "htmlHash": "b23405eacaac80fe"
+              "htmlHash": "0710e9b659e14fcb"
             }
           ]
         },
@@ -2023,16 +2038,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4680-0",
+              "nodeId": "a58MW",
               "size": [
                 195.23,
                 64
               ],
-              "htmlHash": "4ed07e935abc4709"
+              "htmlHash": "b258ce658c682e3f"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "badge",
@@ -2048,7 +2064,7 @@
         "src/usage/badge.usage.mjs"
       ],
       "sourceHash": "0875e78c5dabe6ba",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 8,
         "nodes": 27,
@@ -2071,7 +2087,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "469I-0",
+              "nodeId": "a58OE",
               "size": [
                 43.92,
                 20
@@ -2091,7 +2107,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "469Q-0",
+              "nodeId": "a58OM",
               "size": [
                 43.97,
                 20
@@ -2111,7 +2127,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "469Y-0",
+              "nodeId": "a58OU",
               "size": [
                 45.31,
                 20
@@ -2131,7 +2147,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46A6-0",
+              "nodeId": "a58P2",
               "size": [
                 45.89,
                 20
@@ -2151,7 +2167,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46AE-0",
+              "nodeId": "a58PA",
               "size": [
                 60.17,
                 20
@@ -2171,7 +2187,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46AM-0",
+              "nodeId": "a58PI",
               "size": [
                 85.91,
                 20
@@ -2191,7 +2207,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46AU-0",
+              "nodeId": "a58PQ",
               "size": [
                 97.2,
                 20
@@ -2211,7 +2227,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46B2-0",
+              "nodeId": "a58PY",
               "size": [
                 400.97,
                 20
@@ -2220,7 +2236,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "breadcrumb",
@@ -2236,7 +2253,7 @@
         "src/usage/breadcrumb.usage.mjs"
       ],
       "sourceHash": "c77040c340898acf",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 51,
@@ -2259,7 +2276,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46BV-0",
+              "nodeId": "a58QR",
               "size": [
                 255.02,
                 19.41
@@ -2279,7 +2296,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46CL-0",
+              "nodeId": "a58RH",
               "size": [
                 268.14,
                 20
@@ -2299,7 +2316,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46DK-0",
+              "nodeId": "a58SG",
               "size": [
                 243.48,
                 19.41
@@ -2319,7 +2336,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46E6-0",
+              "nodeId": "a58T2",
               "size": [
                 255.02,
                 19.41
@@ -2328,7 +2345,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "button",
@@ -2344,7 +2362,7 @@
         "src/usage/button.usage.mjs"
       ],
       "sourceHash": "2857523c5976c05e",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 6,
         "nodes": 41,
@@ -2369,7 +2387,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46F1-0",
+              "nodeId": "a56OA",
               "size": [
                 110.44,
                 32
@@ -2389,7 +2407,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46F9-0",
+              "nodeId": "a56OI",
               "size": [
                 78,
                 32
@@ -2409,7 +2427,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46FH-0",
+              "nodeId": "a56OQ",
               "size": [
                 112.94,
                 32
@@ -2429,7 +2447,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46FS-0",
+              "nodeId": "a56P1",
               "size": [
                 32,
                 32
@@ -2449,7 +2467,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46G1-0",
+              "nodeId": "a56PA",
               "size": [
                 458.67,
                 32
@@ -2469,7 +2487,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46GP-0",
+              "nodeId": "a56PY",
               "size": [
                 308.72,
                 88
@@ -2478,7 +2496,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "button-group",
@@ -2494,7 +2513,7 @@
         "src/usage/button-group.usage.mjs"
       ],
       "sourceHash": "711c1ff73c724c45",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 7,
         "nodes": 80,
@@ -2519,7 +2538,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46HO-0",
+              "nodeId": "a58TX",
               "size": [
                 127.41,
                 32
@@ -2539,7 +2558,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46I0-0",
+              "nodeId": "a58U9",
               "size": [
                 96,
                 32
@@ -2559,7 +2578,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46II-0",
+              "nodeId": "a58UR",
               "size": [
                 96,
                 32
@@ -2579,7 +2598,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46J0-0",
+              "nodeId": "a58V9",
               "size": [
                 84.8,
                 96
@@ -2599,7 +2618,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46JF-0",
+              "nodeId": "a58VO",
               "size": [
                 97,
                 32
@@ -2619,7 +2638,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46K0-0",
+              "nodeId": "a58W9",
               "size": [
                 224.7,
                 32
@@ -2639,7 +2658,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46KI-0",
+              "nodeId": "a58WR",
               "size": [
                 177.67,
                 320
@@ -2648,7 +2667,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "calendar",
@@ -2664,7 +2684,7 @@
         "src/usage/calendar.usage.mjs"
       ],
       "sourceHash": "9079b21fa707f67b",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 813,
@@ -2687,7 +2707,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46M3-0",
+              "nodeId": "a58YC",
               "size": [
                 212,
                 261.75
@@ -2707,7 +2727,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "46RP-0",
+              "nodeId": "a593Y",
               "size": [
                 424,
                 261.75
@@ -2727,7 +2747,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "472I-0",
+              "nodeId": "a59ER",
               "size": [
                 212,
                 261.75
@@ -2747,7 +2767,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4784-0",
+              "nodeId": "a59KD",
               "size": [
                 212,
                 261.75
@@ -2767,7 +2787,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47E0-0",
+              "nodeId": "a59Q9",
               "size": [
                 212,
                 261.75
@@ -2776,7 +2796,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "card",
@@ -2792,7 +2813,7 @@
         "src/usage/card.usage.mjs"
       ],
       "sourceHash": "87adb649835831df",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 52,
@@ -2817,12 +2838,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47JR-0",
+              "nodeId": "a56QX",
               "size": [
                 320,
                 196.11
               ],
-              "htmlHash": "46b48f051612d22b"
+              "htmlHash": "21f222116491d3df"
             }
           ]
         },
@@ -2837,12 +2858,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47KB-0",
+              "nodeId": "a56RH",
               "size": [
                 320,
                 149.89
               ],
-              "htmlHash": "5eeb2fa3ec274242"
+              "htmlHash": "a8ea679049dbdd65"
             }
           ]
         },
@@ -2857,12 +2878,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47KW-0",
+              "nodeId": "a56S2",
               "size": [
                 320,
                 74.09
               ],
-              "htmlHash": "75a6bb047bc448f9"
+              "htmlHash": "cdda8eb786dbf011"
             }
           ]
         },
@@ -2877,12 +2898,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47LB-0",
+              "nodeId": "a56SH",
               "size": [
                 320,
                 336.7
               ],
-              "htmlHash": "0beae383c83e8c8f"
+              "htmlHash": "e83c904a2adc4f58"
             }
           ]
         },
@@ -2897,16 +2918,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47LX-0",
+              "nodeId": "a56T3",
               "size": [
                 320,
                 201.8
               ],
-              "htmlHash": "f262d9a1e5bf4432"
+              "htmlHash": "3629b8d22ff809fc"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "carousel",
@@ -2922,7 +2944,7 @@
         "src/usage/carousel.usage.mjs"
       ],
       "sourceHash": "ccd8ed0e366bc8fa",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 105,
@@ -2945,12 +2967,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47MO-0",
+              "nodeId": "a59W0",
               "size": [
                 320,
                 224
               ],
-              "htmlHash": "f0cb2ffb1448231b"
+              "htmlHash": "5c24c0c66f072d12"
             }
           ]
         },
@@ -2965,12 +2987,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47O5-0",
+              "nodeId": "a59XH",
               "size": [
                 320,
                 97.59
               ],
-              "htmlHash": "60aa6b7fbc5919d6"
+              "htmlHash": "1253fa34ee38eadc"
             }
           ]
         },
@@ -2985,16 +3007,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47PS-0",
+              "nodeId": "a59Z4",
               "size": [
                 320,
                 368
               ],
-              "htmlHash": "a8556b8ef5979bc2"
+              "htmlHash": "e427783a3a027439"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "chart",
@@ -3010,14 +3033,14 @@
         "src/usage/chart.usage.mjs"
       ],
       "sourceHash": "4b61348c8eec0e42",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 23,
         "approximated": 0,
-        "bound": 50,
+        "bound": 56,
         "bindable": 164,
-        "bindingRate": 0.305
+        "bindingRate": 0.341
       },
       "notes": [],
       "lost": [],
@@ -3033,7 +3056,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47RH-0",
+              "nodeId": "a5A0T",
               "size": [
                 1200,
                 256
@@ -3048,17 +3071,17 @@
           "opened": "none",
           "nodes": 5,
           "approximated": 0,
-          "bound": 8,
+          "bound": 14,
           "bindable": 50,
           "parts": [
             {
               "part": "main",
-              "nodeId": "47UF-0",
+              "nodeId": "a5A3R",
               "size": [
                 1200,
                 256
               ],
-              "htmlHash": "674ccc304e719539"
+              "htmlHash": "8315d41b6e353af2"
             }
           ]
         },
@@ -3073,7 +3096,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "47X3-0",
+              "nodeId": "a5A6F",
               "size": [
                 1200,
                 256
@@ -3082,7 +3105,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "checkbox",
@@ -3098,7 +3122,7 @@
         "src/usage/checkbox.usage.mjs"
       ],
       "sourceHash": "9312d36422b4be3c",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 43,
@@ -3121,7 +3145,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4810-0",
+              "nodeId": "a5AAC",
               "size": [
                 206.47,
                 16
@@ -3141,7 +3165,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "481B-0",
+              "nodeId": "a5AAN",
               "size": [
                 121.92,
                 16
@@ -3161,7 +3185,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "481P-0",
+              "nodeId": "a5AB1",
               "size": [
                 143.17,
                 16
@@ -3181,12 +3205,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4820-0",
+              "nodeId": "a5ABC",
               "size": [
                 112.95,
                 16
               ],
-              "htmlHash": "d8cbed4e8f3b2271"
+              "htmlHash": "7939341b5b823a0a"
             }
           ]
         },
@@ -3201,16 +3225,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "482B-0",
+              "nodeId": "a5ABN",
               "size": [
                 154.33,
                 128
               ],
-              "htmlHash": "730038dcd9975757"
+              "htmlHash": "8ce653475f1070ae"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "citations",
@@ -3226,7 +3251,7 @@
         "src/usage/citations.usage.mjs"
       ],
       "sourceHash": "8e36c1c3ecd3fa30",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 82,
@@ -3249,7 +3274,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XHX-0",
+              "nodeId": "a5ACT",
               "size": [
                 544,
                 107.36
@@ -3269,7 +3294,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XIW-0",
+              "nodeId": "a5ADS",
               "size": [
                 544,
                 204.22
@@ -3289,7 +3314,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XKF-0",
+              "nodeId": "a5AFB",
               "size": [
                 544,
                 97.41
@@ -3309,7 +3334,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XL6-0",
+              "nodeId": "a5AG2",
               "size": [
                 544,
                 20.45
@@ -3318,7 +3343,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "collapsible",
@@ -3334,7 +3360,7 @@
         "src/usage/collapsible.usage.mjs"
       ],
       "sourceHash": "ee0ad9e8ebaacc6d",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 26,
@@ -3359,7 +3385,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "487C-0",
+              "nodeId": "a5AGO",
               "size": [
                 288,
                 28
@@ -3379,7 +3405,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "487W-0",
+              "nodeId": "a5AH8",
               "size": [
                 288,
                 138.22
@@ -3388,7 +3414,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "combobox",
@@ -3404,7 +3431,7 @@
         "src/usage/combobox.usage.mjs"
       ],
       "sourceHash": "ce96db870fc02959",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 43,
@@ -3429,7 +3456,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55XU",
+              "nodeId": "a5AI9",
               "size": [
                 256,
                 80
@@ -3438,12 +3465,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a55Y4",
+              "nodeId": "a5AIJ",
               "size": [
                 208,
                 71.41
               ],
-              "htmlHash": "3df316e5cd13549f"
+              "htmlHash": "da39fd4756e8d934"
             }
           ]
         },
@@ -3458,21 +3485,21 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55YO",
+              "nodeId": "a5AJ3",
               "size": [
                 256,
                 80
               ],
-              "htmlHash": "6ee8648186e28177"
+              "htmlHash": "2052255cdff8e07f"
             },
             {
               "part": "panel-1",
-              "nodeId": "a55Z2",
+              "nodeId": "a5AJH",
               "size": [
                 179,
                 172.44
               ],
-              "htmlHash": "b9421fad8c53c311"
+              "htmlHash": "2a1affbdc697b4e1"
             }
           ]
         },
@@ -3487,7 +3514,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55ZT",
+              "nodeId": "a5AK8",
               "size": [
                 256,
                 80
@@ -3496,7 +3523,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "command",
@@ -3512,7 +3540,7 @@
         "src/usage/command.usage.mjs"
       ],
       "sourceHash": "1daf08b05ff3d16c",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 64,
@@ -3537,12 +3565,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a528K",
+              "nodeId": "a5AKQ",
               "size": [
                 288,
                 213.22
               ],
-              "htmlHash": "02bd798f2b799565"
+              "htmlHash": "f289cfd3692e3235"
             }
           ]
         },
@@ -3557,7 +3585,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a529Z",
+              "nodeId": "a5AM5",
               "size": [
                 189.92,
                 80
@@ -3577,16 +3605,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52AD",
+              "nodeId": "a5AMJ",
               "size": [
                 288,
                 144.81
               ],
-              "htmlHash": "4c097f5ff2ded7fb"
+              "htmlHash": "52734879e84345d1"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "context-menu",
@@ -3602,7 +3631,7 @@
         "src/usage/context-menu.usage.mjs"
       ],
       "sourceHash": "7dfb589c98667350",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 76,
@@ -3628,7 +3657,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48E9-0",
+              "nodeId": "a5ANP",
               "size": [
                 256,
                 96
@@ -3637,12 +3666,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48EE-0",
+              "nodeId": "a5ANU",
               "size": [
                 144,
                 135.63
               ],
-              "htmlHash": "651275ba8f0e8d67"
+              "htmlHash": "7ddc8ae7d391427c"
             }
           ]
         },
@@ -3657,7 +3686,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48F7-0",
+              "nodeId": "a5AON",
               "size": [
                 256,
                 96
@@ -3677,7 +3706,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48FF-0",
+              "nodeId": "a5AOV",
               "size": [
                 256,
                 96
@@ -3697,7 +3726,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48FQ-0",
+              "nodeId": "a5AP6",
               "size": [
                 256,
                 96
@@ -3706,16 +3735,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48FV-0",
+              "nodeId": "a5APB",
               "size": [
                 144,
                 390.06
               ],
-              "htmlHash": "93538c475d255f6c"
+              "htmlHash": "8b2a3a40531d7319"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "dialog",
@@ -3731,7 +3761,7 @@
         "src/usage/dialog.usage.mjs"
       ],
       "sourceHash": "c4847a51331c3e04",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 46,
@@ -3756,7 +3786,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48HZ-0",
+              "nodeId": "a5ARF",
               "size": [
                 90.33,
                 32
@@ -3765,12 +3795,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48I4-0",
+              "nodeId": "a5ARK",
               "size": [
                 384,
                 310.2
               ],
-              "htmlHash": "b877162f64aa949f"
+              "htmlHash": "3431d8015e892f3a"
             }
           ]
         },
@@ -3785,7 +3815,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48J3-0",
+              "nodeId": "a5ASL",
               "size": [
                 102.75,
                 32
@@ -3794,16 +3824,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48J8-0",
+              "nodeId": "a5ASQ",
               "size": [
                 384,
                 310.2
               ],
-              "htmlHash": "b55c56f54055cfc9"
+              "htmlHash": "89642b685a4ae3bb"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "drawer",
@@ -3819,7 +3850,7 @@
         "src/usage/drawer.usage.mjs"
       ],
       "sourceHash": "453c935954a19b6f",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 49,
@@ -3844,7 +3875,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48K8-0",
+              "nodeId": "a5ATS",
               "size": [
                 104.78,
                 32
@@ -3853,7 +3884,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48KD-0",
+              "nodeId": "a5ATX",
               "size": [
                 1280,
                 336.39
@@ -3873,7 +3904,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48LD-0",
+              "nodeId": "a5AUZ",
               "size": [
                 125.84,
                 32
@@ -3882,7 +3913,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "48LI-0",
+              "nodeId": "a5AV4",
               "size": [
                 384,
                 900
@@ -3891,7 +3922,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "dropdown-menu",
@@ -3907,7 +3939,7 @@
         "src/usage/dropdown-menu.usage.mjs"
       ],
       "sourceHash": "6ff67cf525953e75",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 60,
@@ -3922,7 +3954,7 @@
         {
           "id": "components-dropdownmenu--default",
           "title": "Default",
-          "opened": "click",
+          "opened": "story",
           "nodes": 22,
           "approximated": 1,
           "bound": 89,
@@ -3930,7 +3962,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55JG",
+              "nodeId": "a5AW9",
               "size": [
                 80,
                 80.19
@@ -3939,12 +3971,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a55JP",
+              "nodeId": "a5AWI",
               "size": [
                 128,
                 150.63
               ],
-              "htmlHash": "87ff20f814643884"
+              "htmlHash": "9c0e99459fd21bc9"
             }
           ]
         },
@@ -3959,7 +3991,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55KI",
+              "nodeId": "a5AXB",
               "size": [
                 151.69,
                 80
@@ -3968,12 +4000,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a55KQ",
+              "nodeId": "a5AXJ",
               "size": [
                 192,
                 114.22
               ],
-              "htmlHash": "ba0fe191e6b08d52"
+              "htmlHash": "582495d31bcdec45"
             }
           ]
         },
@@ -3988,7 +4020,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55LI",
+              "nodeId": "a5AYB",
               "size": [
                 159.39,
                 80
@@ -3997,16 +4029,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a55LQ",
+              "nodeId": "a5AYJ",
               "size": [
                 160,
                 141.63
               ],
-              "htmlHash": "f567f13d49479b23"
+              "htmlHash": "bea9f8062f5c2900"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "empty",
@@ -4022,7 +4055,7 @@
         "src/usage/empty.usage.mjs"
       ],
       "sourceHash": "e593a7bfd92371a6",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 26,
@@ -4047,7 +4080,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48PS-0",
+              "nodeId": "a5AZG",
               "size": [
                 320,
                 257.56
@@ -4067,7 +4100,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48QF-0",
+              "nodeId": "a5B03",
               "size": [
                 320,
                 279.64
@@ -4076,7 +4109,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "field",
@@ -4092,7 +4126,7 @@
         "src/usage/field.usage.mjs"
       ],
       "sourceHash": "48e2982c31407775",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 47,
@@ -4115,7 +4149,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48R7-0",
+              "nodeId": "a5B0V",
               "size": [
                 288,
                 107.47
@@ -4135,12 +4169,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48RO-0",
+              "nodeId": "a5B1D",
               "size": [
                 288,
                 86.09
               ],
-              "htmlHash": "b6a016b95278776b"
+              "htmlHash": "3a47774afc83b5a5"
             }
           ]
         },
@@ -4155,7 +4189,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48S5-0",
+              "nodeId": "a5B1V",
               "size": [
                 288,
                 87.08
@@ -4175,7 +4209,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48SM-0",
+              "nodeId": "a5B2D",
               "size": [
                 288,
                 37.38
@@ -4195,16 +4229,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48T1-0",
+              "nodeId": "a5B2T",
               "size": [
                 288,
                 300.25
               ],
-              "htmlHash": "6efa97e91d61ffbe"
+              "htmlHash": "8199820734d7ae86"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "hover-card",
@@ -4220,7 +4255,7 @@
         "src/usage/hover-card.usage.mjs"
       ],
       "sourceHash": "830b4dfb8673b57b",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 17,
@@ -4235,7 +4270,7 @@
         {
           "id": "components-hovercard--default",
           "title": "Default",
-          "opened": "story",
+          "opened": "hover",
           "nodes": 11,
           "approximated": 1,
           "bound": 28,
@@ -4243,21 +4278,21 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48U3-0",
+              "nodeId": "a5B3Y",
               "size": [
                 62.92,
                 16
               ],
-              "htmlHash": "9b05cc45d85b4319"
+              "htmlHash": "bea529c765dba009"
             },
             {
               "part": "panel-1",
-              "nodeId": "48U5-0",
+              "nodeId": "a5B40",
               "size": [
                 256,
                 95.41
               ],
-              "htmlHash": "56f8df8b50617773"
+              "htmlHash": "d867c29093fa3034"
             }
           ]
         },
@@ -4272,25 +4307,26 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "48UU-0",
+              "nodeId": "a5B4P",
               "size": [
                 71.69,
                 16
               ],
-              "htmlHash": "bf04d5e30772beec"
+              "htmlHash": "9ae42b6657493e03"
             },
             {
               "part": "panel-1",
-              "nodeId": "48UW-0",
+              "nodeId": "a5B4R",
               "size": [
                 256,
                 99.41
               ],
-              "htmlHash": "ebf1cc86f46bded7"
+              "htmlHash": "fdc7f08fd1d6c8c7"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "icon",
@@ -4306,7 +4342,7 @@
         "src/usage/icon.usage.mjs"
       ],
       "sourceHash": "bbcb99e3bc018eb9",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 489,
@@ -4329,7 +4365,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XLS-0",
+              "nodeId": "a5B5B",
               "size": [
                 24,
                 24
@@ -4349,7 +4385,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XM1-0",
+              "nodeId": "a5B5K",
               "size": [
                 145.67,
                 19.41
@@ -4369,7 +4405,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XME-0",
+              "nodeId": "a5B5X",
               "size": [
                 20,
                 20
@@ -4389,7 +4425,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4XMN-0",
+              "nodeId": "a5B66",
               "size": [
                 1200,
                 934.5
@@ -4398,7 +4434,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "input",
@@ -4414,7 +4451,7 @@
         "src/usage/input.usage.mjs"
       ],
       "sourceHash": "011bf2e462813fdb",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 7,
         "nodes": 32,
@@ -4437,7 +4474,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49G3-0",
+              "nodeId": "a5BPY",
               "size": [
                 288,
                 32
@@ -4457,7 +4494,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49GE-0",
+              "nodeId": "a5BQA",
               "size": [
                 288,
                 32
@@ -4477,7 +4514,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49GP-0",
+              "nodeId": "a5BQM",
               "size": [
                 288,
                 32
@@ -4497,12 +4534,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49H0-0",
+              "nodeId": "a5BQY",
               "size": [
                 288,
                 32
               ],
-              "htmlHash": "50ccfa801ef4947c"
+              "htmlHash": "be827e3e78a1cdbe"
             }
           ]
         },
@@ -4517,7 +4554,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49HB-0",
+              "nodeId": "a5BRA",
               "size": [
                 288,
                 32
@@ -4537,7 +4574,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49HM-0",
+              "nodeId": "a5BRM",
               "size": [
                 288,
                 51.59
@@ -4557,16 +4594,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49I0-0",
+              "nodeId": "a5BS1",
               "size": [
                 288,
                 208
               ],
-              "htmlHash": "624a076dad624cc9"
+              "htmlHash": "077d238bd3f52ee2"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "input-group",
@@ -4582,7 +4620,7 @@
         "src/usage/input-group.usage.mjs"
       ],
       "sourceHash": "f19ea2773569f045",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 7,
         "nodes": 71,
@@ -4605,12 +4643,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49IT-0",
+              "nodeId": "a5BSZ",
               "size": [
                 320,
                 32
               ],
-              "htmlHash": "c08e466f7ef73dbf"
+              "htmlHash": "5b4b40ef9f68a8c5"
             }
           ]
         },
@@ -4625,12 +4663,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49J9-0",
+              "nodeId": "a5BTG",
               "size": [
                 320,
                 32
               ],
-              "htmlHash": "976faa7783d76ec3"
+              "htmlHash": "9cc34661bee38261"
             }
           ]
         },
@@ -4645,12 +4683,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49JS-0",
+              "nodeId": "a5BU0",
               "size": [
                 320,
                 32
               ],
-              "htmlHash": "18e684004ebd5e8b"
+              "htmlHash": "4700aa4f031b5f6d"
             }
           ]
         },
@@ -4665,12 +4703,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49K7-0",
+              "nodeId": "a5BUG",
               "size": [
                 320,
                 32
               ],
-              "htmlHash": "dbbe0d4155d95fc7"
+              "htmlHash": "8855d403bf2db615"
             }
           ]
         },
@@ -4685,12 +4723,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49KR-0",
+              "nodeId": "a5BV1",
               "size": [
                 320,
                 32
               ],
-              "htmlHash": "73f49b2c9bdec2ad"
+              "htmlHash": "c9000fad4ccf5238"
             }
           ]
         },
@@ -4705,12 +4743,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49L7-0",
+              "nodeId": "a5BVI",
               "size": [
                 320,
                 99.41
               ],
-              "htmlHash": "595fcbc2dc871f30"
+              "htmlHash": "84e30147f3800c57"
             }
           ]
         },
@@ -4725,16 +4763,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49LM-0",
+              "nodeId": "a5BVX",
               "size": [
                 320,
                 275.41
               ],
-              "htmlHash": "7298d86ec868f4c8"
+              "htmlHash": "33b52bb1b45ccfdc"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "input-otp",
@@ -4750,7 +4789,7 @@
         "src/usage/input-otp.usage.mjs"
       ],
       "sourceHash": "599eb371119f0819",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 57,
@@ -4773,7 +4812,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49MZ-0",
+              "nodeId": "a5BXE",
               "size": [
                 224.92,
                 83.41
@@ -4793,7 +4832,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49NO-0",
+              "nodeId": "a5BY3",
               "size": [
                 128,
                 59.41
@@ -4813,7 +4852,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49O5-0",
+              "nodeId": "a5BYK",
               "size": [
                 208,
                 59.41
@@ -4833,7 +4872,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49OS-0",
+              "nodeId": "a5BZ7",
               "size": [
                 223.28,
                 83.41
@@ -4842,7 +4881,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "item",
@@ -4858,7 +4898,7 @@
         "src/usage/item.usage.mjs"
       ],
       "sourceHash": "d5d16ff8507a7428",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 8,
         "nodes": 192,
@@ -4881,7 +4921,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55MN",
+              "nodeId": "a5C01",
               "size": [
                 320,
                 146.16
@@ -4901,7 +4941,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55NK",
+              "nodeId": "a5C0Y",
               "size": [
                 320,
                 146.16
@@ -4921,7 +4961,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55OH",
+              "nodeId": "a5C1V",
               "size": [
                 320,
                 146.16
@@ -4941,7 +4981,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55PE",
+              "nodeId": "a5C2S",
               "size": [
                 320,
                 140.16
@@ -4961,7 +5001,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55QB",
+              "nodeId": "a5C3P",
               "size": [
                 320,
                 126.06
@@ -4981,7 +5021,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55R8",
+              "nodeId": "a5C4M",
               "size": [
                 320,
                 293.23
@@ -5001,7 +5041,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55SN",
+              "nodeId": "a5C61",
               "size": [
                 320,
                 277.56
@@ -5021,7 +5061,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55TW",
+              "nodeId": "a5C7A",
               "size": [
                 320,
                 146.16
@@ -5030,7 +5070,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "kbd",
@@ -5046,7 +5087,7 @@
         "src/usage/kbd.usage.mjs"
       ],
       "sourceHash": "c24b052c858fca26",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 83,
@@ -5069,7 +5110,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49XR-0",
+              "nodeId": "a5C86",
               "size": [
                 20,
                 20
@@ -5089,7 +5130,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49XZ-0",
+              "nodeId": "a5C8E",
               "size": [
                 20,
                 20
@@ -5109,7 +5150,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49Y7-0",
+              "nodeId": "a5C8M",
               "size": [
                 20,
                 20
@@ -5129,7 +5170,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49YG-0",
+              "nodeId": "a5C8V",
               "size": [
                 419.64,
                 128
@@ -5149,7 +5190,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49ZN-0",
+              "nodeId": "a5CA2",
               "size": [
                 300.98,
                 56
@@ -5158,7 +5199,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "label",
@@ -5174,7 +5216,7 @@
         "src/usage/label.usage.mjs"
       ],
       "sourceHash": "89500131188f54b1",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 14,
@@ -5197,7 +5239,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A1C-0",
+              "nodeId": "a5CBR",
               "size": [
                 256,
                 51.59
@@ -5217,7 +5259,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A1O-0",
+              "nodeId": "a5CC4",
               "size": [
                 175.22,
                 16
@@ -5237,7 +5279,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A1Z-0",
+              "nodeId": "a5CCF",
               "size": [
                 256,
                 51.59
@@ -5246,7 +5288,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "menubar",
@@ -5262,7 +5305,7 @@
         "src/usage/menubar.usage.mjs"
       ],
       "sourceHash": "3772aa77ddd3ea3e",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 26,
@@ -5287,7 +5330,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A2J-0",
+              "nodeId": "a5CD0",
               "size": [
                 1200,
                 32
@@ -5296,12 +5339,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4A2V-0",
+              "nodeId": "a5CDC",
               "size": [
                 144,
                 126.63
               ],
-              "htmlHash": "93ce33831473f0bf"
+              "htmlHash": "79620bea6e827850"
             }
           ]
         },
@@ -5316,7 +5359,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A3L-0",
+              "nodeId": "a5CE2",
               "size": [
                 1200,
                 32
@@ -5325,7 +5368,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "model-picker",
@@ -5341,7 +5385,7 @@
         "src/usage/model-picker.usage.mjs"
       ],
       "sourceHash": "fda17fa726a060a6",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 87,
@@ -5367,12 +5411,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a560B",
+              "nodeId": "a5CEI",
               "size": [
                 544,
                 84
               ],
-              "htmlHash": "65192757e62062f2"
+              "htmlHash": "fea5145d805659d0"
             }
           ]
         },
@@ -5387,7 +5431,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5617",
+              "nodeId": "a5CFE",
               "size": [
                 92.64,
                 28
@@ -5407,7 +5451,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a561L",
+              "nodeId": "a5CFS",
               "size": [
                 127.13,
                 76.88
@@ -5416,12 +5460,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a561V",
+              "nodeId": "a5CG2",
               "size": [
                 288,
                 266
               ],
-              "htmlHash": "b59f6b868a28e667"
+              "htmlHash": "d4cadb8bddea573a"
             }
           ]
         },
@@ -5436,7 +5480,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a563A",
+              "nodeId": "a5CHH",
               "size": [
                 133.16,
                 76.88
@@ -5445,16 +5489,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a563K",
+              "nodeId": "a5CHR",
               "size": [
                 240,
                 192
               ],
-              "htmlHash": "7ccc1183b0538185"
+              "htmlHash": "3652555ad2fa2097"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "native-select",
@@ -5470,7 +5515,7 @@
         "src/usage/native-select.usage.mjs"
       ],
       "sourceHash": "70e6920dabcc1cab",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 6,
         "nodes": 45,
@@ -5493,7 +5538,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A6J-0",
+              "nodeId": "a5CIU",
               "size": [
                 256,
                 32
@@ -5513,7 +5558,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A6Y-0",
+              "nodeId": "a5CJA",
               "size": [
                 256,
                 57.41
@@ -5533,7 +5578,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A7F-0",
+              "nodeId": "a5CJS",
               "size": [
                 256,
                 32
@@ -5553,7 +5598,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A7U-0",
+              "nodeId": "a5CK8",
               "size": [
                 256,
                 28.7
@@ -5573,7 +5618,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A89-0",
+              "nodeId": "a5CKO",
               "size": [
                 256,
                 32
@@ -5593,7 +5638,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A8O-0",
+              "nodeId": "a5CL4",
               "size": [
                 256,
                 160.7
@@ -5602,7 +5647,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "navigation-menu",
@@ -5618,7 +5664,7 @@
         "src/usage/navigation-menu.usage.mjs"
       ],
       "sourceHash": "6d7423bb8e6ac28c",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 40,
@@ -5643,7 +5689,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4A9T-0",
+              "nodeId": "a5CMD",
               "size": [
                 245.66,
                 36
@@ -5652,12 +5698,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4AAE-0",
+              "nodeId": "a5CMY",
               "size": [
                 392,
                 127.41
               ],
-              "htmlHash": "2228b9eb63602c07"
+              "htmlHash": "27d1c8ffb352b049"
             }
           ]
         },
@@ -5672,7 +5718,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AB6-0",
+              "nodeId": "a5CNQ",
               "size": [
                 237.2,
                 36
@@ -5681,7 +5727,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "pagination",
@@ -5697,7 +5744,7 @@
         "src/usage/pagination.usage.mjs"
       ],
       "sourceHash": "610573aaf28f70a9",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 106,
@@ -5720,7 +5767,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AC0-0",
+              "nodeId": "a5COK",
               "size": [
                 336.41,
                 32.19
@@ -5740,7 +5787,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AD6-0",
+              "nodeId": "a5CPQ",
               "size": [
                 336.41,
                 32.19
@@ -5760,7 +5807,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AEC-0",
+              "nodeId": "a5CQW",
               "size": [
                 336.41,
                 32.19
@@ -5780,7 +5827,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AFI-0",
+              "nodeId": "a5CS2",
               "size": [
                 404.41,
                 32.19
@@ -5789,7 +5836,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "popover",
@@ -5805,7 +5853,7 @@
         "src/usage/popover.usage.mjs"
       ],
       "sourceHash": "874c0c8eb11c7534",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 51,
@@ -5830,7 +5878,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a564Q",
+              "nodeId": "a5CTP",
               "size": [
                 161.14,
                 80
@@ -5839,12 +5887,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a564Y",
+              "nodeId": "a5CTX",
               "size": [
                 288,
                 139.91
               ],
-              "htmlHash": "615edc237cfdbc61"
+              "htmlHash": "bd4142ff3b965709"
             }
           ]
         },
@@ -5859,7 +5907,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a565N",
+              "nodeId": "a5CUM",
               "size": [
                 195.45,
                 80
@@ -5868,12 +5916,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a565V",
+              "nodeId": "a5CUU",
               "size": [
                 288,
                 161.31
               ],
-              "htmlHash": "2421bde97ca5586d"
+              "htmlHash": "98191afeac9c91c0"
             }
           ]
         },
@@ -5888,7 +5936,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a566O",
+              "nodeId": "a5CVN",
               "size": [
                 512,
                 320
@@ -5897,16 +5945,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a5673",
+              "nodeId": "a5CW2",
               "size": [
                 288,
                 57.72
               ],
-              "htmlHash": "c46e74ed7b660c7d"
+              "htmlHash": "247eeda0f65b2a97"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "progress",
@@ -5922,7 +5971,7 @@
         "src/usage/progress.usage.mjs"
       ],
       "sourceHash": "b086adc6771054df",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 53,
@@ -5945,12 +5994,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AJY-0",
+              "nodeId": "a5CWK",
               "size": [
                 288,
                 35.41
               ],
-              "htmlHash": "60550f3458f6b555"
+              "htmlHash": "7dfa6185cfe065e9"
             }
           ]
         },
@@ -5965,12 +6014,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AKF-0",
+              "nodeId": "a5CX1",
               "size": [
                 288,
                 35.41
               ],
-              "htmlHash": "94b90cea8085da0a"
+              "htmlHash": "b119a7936aeb70d9"
             }
           ]
         },
@@ -5985,12 +6034,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AKW-0",
+              "nodeId": "a5CXI",
               "size": [
                 288,
                 35.41
               ],
-              "htmlHash": "366f9eb30e8f8213"
+              "htmlHash": "af586fc5017d891a"
             }
           ]
         },
@@ -6005,16 +6054,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ALD-0",
+              "nodeId": "a5CXZ",
               "size": [
                 288,
                 241.03
               ],
-              "htmlHash": "ffe7c75510f6e45a"
+              "htmlHash": "5789d09d89036582"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "prompt-composer",
@@ -6030,14 +6080,14 @@
         "src/usage/prompt-composer.usage.mjs"
       ],
       "sourceHash": "1b504c51f7aba575",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 14,
         "nodes": 390,
         "approximated": 20,
-        "bound": 903,
+        "bound": 901,
         "bindable": 964,
-        "bindingRate": 0.937
+        "bindingRate": 0.935
       },
       "notes": [],
       "lost": [
@@ -6056,12 +6106,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a541R",
+              "nodeId": "a5CZC",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "0c0ff688414594aa"
+              "htmlHash": "f04894d517790709"
             }
           ]
         },
@@ -6076,12 +6126,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5430",
+              "nodeId": "a5D0L",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "6183ffd8a80ae911"
+              "htmlHash": "21bdaac83a1e40cb"
             }
           ]
         },
@@ -6096,12 +6146,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a543T",
+              "nodeId": "a5D1E",
               "size": [
                 576,
                 84
               ],
-              "htmlHash": "99c15e7119375b08"
+              "htmlHash": "324fe4206a4d5f79"
             }
           ]
         },
@@ -6116,12 +6166,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a544M",
+              "nodeId": "a5D27",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "2c1f57be956fc0d2"
+              "htmlHash": "9f6b2d987e0fef72"
             }
           ]
         },
@@ -6136,12 +6186,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a545F",
+              "nodeId": "a5D30",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "a3dce58609cc5213"
+              "htmlHash": "cb28045b464ed972"
             }
           ]
         },
@@ -6156,12 +6206,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5468",
+              "nodeId": "a5D3T",
               "size": [
                 576,
                 133.41
               ],
-              "htmlHash": "24ab9ab33fb5889d"
+              "htmlHash": "6334128593105cbb"
             }
           ]
         },
@@ -6176,12 +6226,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5470",
+              "nodeId": "a5D4L",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "012b634504851db2"
+              "htmlHash": "75a34202468b1328"
             }
           ]
         },
@@ -6196,12 +6246,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a547S",
+              "nodeId": "a5D5D",
               "size": [
                 576,
                 166
               ],
-              "htmlHash": "3839529d1af935ea"
+              "htmlHash": "c74b52da9b0285c1"
             }
           ]
         },
@@ -6211,17 +6261,17 @@
           "opened": "none",
           "nodes": 91,
           "approximated": 2,
-          "bound": 223,
+          "bound": 221,
           "bindable": 238,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a549K",
+              "nodeId": "a5D75",
               "size": [
                 576,
                 328
               ],
-              "htmlHash": "3bea98167baaa763"
+              "htmlHash": "d07bed839c8d8039"
             }
           ]
         },
@@ -6236,21 +6286,21 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54D8",
+              "nodeId": "a5DAT",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "4eb0dbecc5cfb24f"
+              "htmlHash": "8d914fa911cc2b01"
             },
             {
               "part": "panel-1",
-              "nodeId": "a54E4",
+              "nodeId": "a5DBP",
               "size": [
                 192,
                 102.22
               ],
-              "htmlHash": "6d8289736073c9ea"
+              "htmlHash": "7efa7e1195d6eabb"
             }
           ]
         },
@@ -6265,21 +6315,21 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54ES",
+              "nodeId": "a5DCD",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "0b81797290cc3857"
+              "htmlHash": "a67b7b2b46293299"
             },
             {
               "part": "panel-1",
-              "nodeId": "a54FY",
+              "nodeId": "a5DDJ",
               "size": [
                 288,
                 314
               ],
-              "htmlHash": "5bcbf4d1cb1f8f20"
+              "htmlHash": "22c228f84d633127"
             }
           ]
         },
@@ -6294,12 +6344,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54HF",
+              "nodeId": "a5DF0",
               "size": [
                 576,
                 122
               ],
-              "htmlHash": "513294ed65630397"
+              "htmlHash": "9254f9b766f97331"
             }
           ]
         },
@@ -6314,12 +6364,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54J3",
+              "nodeId": "a5DGO",
               "size": [
                 576,
                 84
               ],
-              "htmlHash": "d4850cb025f5f64e"
+              "htmlHash": "f60f9456925b35ba"
             }
           ]
         },
@@ -6334,16 +6384,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54JW",
+              "nodeId": "a5DHH",
               "size": [
                 576,
                 108
               ],
-              "htmlHash": "16958e7dc3014d60"
+              "htmlHash": "b6546b365c86b579"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "question-card",
@@ -6359,7 +6410,7 @@
         "src/usage/question-card.usage.mjs"
       ],
       "sourceHash": "1d06e5717aeb51f7",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 6,
         "nodes": 224,
@@ -6384,12 +6435,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YHR-0",
+              "nodeId": "a5DIF",
               "size": [
                 480,
                 321.03
               ],
-              "htmlHash": "bac23877f360f7f1"
+              "htmlHash": "3a13c9cc060afbce"
             }
           ]
         },
@@ -6404,12 +6455,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YJD-0",
+              "nodeId": "a5DK1",
               "size": [
                 480,
                 361.03
               ],
-              "htmlHash": "82a472cb090027aa"
+              "htmlHash": "9e233c86f0f5ea2d"
             }
           ]
         },
@@ -6424,12 +6475,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YL2-0",
+              "nodeId": "a5DLR",
               "size": [
                 480,
                 321.03
               ],
-              "htmlHash": "4ff3f21196bee79c"
+              "htmlHash": "ceec4289ac94af7e"
             }
           ]
         },
@@ -6444,12 +6495,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YMK-0",
+              "nodeId": "a5DN9",
               "size": [
                 480,
                 190.22
               ],
-              "htmlHash": "adac1fb3ab808a59"
+              "htmlHash": "3f00f2940d2bb863"
             }
           ]
         },
@@ -6464,12 +6515,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YNH-0",
+              "nodeId": "a5DO6",
               "size": [
                 480,
                 305.03
               ],
-              "htmlHash": "1a3d8f7c9fb21923"
+              "htmlHash": "cfceee688b9554e1"
             }
           ]
         },
@@ -6484,16 +6535,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YOZ-0",
+              "nodeId": "a5DPO",
               "size": [
                 480,
                 321.03
               ],
-              "htmlHash": "859a76adecdc168b"
+              "htmlHash": "ff6a28fd813aee03"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "radio-group",
@@ -6509,7 +6561,7 @@
         "src/usage/radio-group.usage.mjs"
       ],
       "sourceHash": "477af01994482219",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 100,
@@ -6532,7 +6584,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B4H-0",
+              "nodeId": "a5DRD",
               "size": [
                 105.66,
                 64
@@ -6552,7 +6604,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B54-0",
+              "nodeId": "a5DS0",
               "size": [
                 105.66,
                 40
@@ -6572,12 +6624,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B5M-0",
+              "nodeId": "a5DSI",
               "size": [
                 244.02,
                 67.41
               ],
-              "htmlHash": "c563b0e63a5ae7e9"
+              "htmlHash": "698f04d3e7ed41c2"
             }
           ]
         },
@@ -6592,7 +6644,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B64-0",
+              "nodeId": "a5DT0",
               "size": [
                 152.02,
                 95.41
@@ -6612,16 +6664,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B6U-0",
+              "nodeId": "a5DTQ",
               "size": [
                 244.02,
                 311.63
               ],
-              "htmlHash": "fcfb8e239656f767"
+              "htmlHash": "1e1ac30360d14b49"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "resizable",
@@ -6637,7 +6690,7 @@
         "src/usage/resizable.usage.mjs"
       ],
       "sourceHash": "ad0aa2087ed379d0",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 57,
@@ -6660,7 +6713,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B8F-0",
+              "nodeId": "a5DVB",
               "size": [
                 448,
                 192
@@ -6680,7 +6733,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B8Z-0",
+              "nodeId": "a5DVV",
               "size": [
                 384,
                 256
@@ -6700,7 +6753,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4B9J-0",
+              "nodeId": "a5DWF",
               "size": [
                 448,
                 192
@@ -6720,7 +6773,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BA4-0",
+              "nodeId": "a5DX0",
               "size": [
                 672,
                 192
@@ -6729,7 +6782,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "scroll-area",
@@ -6745,7 +6799,7 @@
         "src/usage/scroll-area.usage.mjs"
       ],
       "sourceHash": "8c89bdb30b30d0ca",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 117,
@@ -6768,7 +6822,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BB3-0",
+              "nodeId": "a5DXZ",
               "size": [
                 224,
                 256
@@ -6788,7 +6842,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BCZ-0",
+              "nodeId": "a5DZV",
               "size": [
                 224,
                 256
@@ -6808,7 +6862,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BEV-0",
+              "nodeId": "a5E1R",
               "size": [
                 288,
                 80
@@ -6817,7 +6871,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "select",
@@ -6833,7 +6888,7 @@
         "src/usage/select.usage.mjs"
       ],
       "sourceHash": "6c8855b6390dfba8",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 125,
@@ -6858,7 +6913,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a567O",
+              "nodeId": "a5E2X",
               "size": [
                 256,
                 32
@@ -6867,12 +6922,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a5680",
+              "nodeId": "a5E39",
               "size": [
                 256,
                 210.03
               ],
-              "htmlHash": "69f1fcb04610b499"
+              "htmlHash": "890840425afefe62"
             }
           ]
         },
@@ -6887,7 +6942,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5691",
+              "nodeId": "a5E4A",
               "size": [
                 256,
                 32
@@ -6896,12 +6951,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a569D",
+              "nodeId": "a5E4M",
               "size": [
                 256,
                 210.03
               ],
-              "htmlHash": "3023e3c22205dd07"
+              "htmlHash": "a264bd5c78265190"
             }
           ]
         },
@@ -6916,7 +6971,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a56AH",
+              "nodeId": "a5E5Q",
               "size": [
                 256,
                 51.59
@@ -6925,12 +6980,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a56AV",
+              "nodeId": "a5E64",
               "size": [
                 256,
                 210.03
               ],
-              "htmlHash": "752c0be8aa56472b"
+              "htmlHash": "dd104941c0295153"
             }
           ]
         },
@@ -6945,7 +7000,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a56BW",
+              "nodeId": "a5E75",
               "size": [
                 256,
                 28
@@ -6954,12 +7009,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "a56C8",
+              "nodeId": "a5E7H",
               "size": [
                 256,
                 210.03
               ],
-              "htmlHash": "e4923e9dea35a431"
+              "htmlHash": "e6a8010ff5e713f4"
             }
           ]
         },
@@ -6974,7 +7029,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a56D6",
+              "nodeId": "a5E8F",
               "size": [
                 256,
                 32
@@ -6983,7 +7038,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "separator",
@@ -6999,7 +7055,7 @@
         "src/usage/separator.usage.mjs"
       ],
       "sourceHash": "0c4ea2f43bf6d8cc",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 37,
@@ -7022,7 +7078,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BM3-0",
+              "nodeId": "a5E8Z",
               "size": [
                 256,
                 63.81
@@ -7042,7 +7098,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BMI-0",
+              "nodeId": "a5E9E",
               "size": [
                 256,
                 108.22
@@ -7062,7 +7118,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BN1-0",
+              "nodeId": "a5E9X",
               "size": [
                 256,
                 19.41
@@ -7082,7 +7138,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BNK-0",
+              "nodeId": "a5EAG",
               "size": [
                 256,
                 155.22
@@ -7091,7 +7147,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "sheet",
@@ -7107,7 +7164,7 @@
         "src/usage/sheet.usage.mjs"
       ],
       "sourceHash": "3d8b3ed0497dc3d3",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 59,
@@ -7132,7 +7189,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BOJ-0",
+              "nodeId": "a5EBF",
               "size": [
                 112.19,
                 32
@@ -7141,12 +7198,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BOO-0",
+              "nodeId": "a5EBK",
               "size": [
                 384,
                 900
               ],
-              "htmlHash": "0908886cad929b0b"
+              "htmlHash": "13f3f8d8c504d250"
             }
           ]
         },
@@ -7161,7 +7218,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BPO-0",
+              "nodeId": "a5ECM",
               "size": [
                 128.31,
                 32
@@ -7170,12 +7227,12 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BPT-0",
+              "nodeId": "a5ECR",
               "size": [
                 384,
                 900
               ],
-              "htmlHash": "f3b3b74c9767a9e9"
+              "htmlHash": "55a2ea23268263a4"
             }
           ]
         },
@@ -7190,7 +7247,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BQM-0",
+              "nodeId": "a5EDK",
               "size": [
                 107.31,
                 32
@@ -7199,16 +7256,17 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BQR-0",
+              "nodeId": "a5EDP",
               "size": [
                 1280,
                 237.2
               ],
-              "htmlHash": "3b2c6418a5c84a5a"
+              "htmlHash": "bfeeb8ffffd13f80"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "sidebar",
@@ -7224,14 +7282,14 @@
         "src/usage/sidebar.usage.mjs"
       ],
       "sourceHash": "01d5dbd1bb3a18a8",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 246,
         "approximated": 4,
-        "bound": 738,
+        "bound": 742,
         "bindable": 746,
-        "bindingRate": 0.989
+        "bindingRate": 0.995
       },
       "notes": [],
       "lost": [],
@@ -7242,17 +7300,17 @@
           "opened": "none",
           "nodes": 71,
           "approximated": 1,
-          "bound": 209,
+          "bound": 210,
           "bindable": 211,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BRI-0",
+              "nodeId": "a5EEG",
               "size": [
                 1232,
                 900
               ],
-              "htmlHash": "94bca77527b730c7"
+              "htmlHash": "5f59b26b40d70afe"
             }
           ]
         },
@@ -7262,17 +7320,17 @@
           "opened": "none",
           "nodes": 56,
           "approximated": 2,
-          "bound": 148,
+          "bound": 149,
           "bindable": 150,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BUQ-0",
+              "nodeId": "a5EHO",
               "size": [
                 1232,
                 900
               ],
-              "htmlHash": "feeedd84a421be1e"
+              "htmlHash": "7a23970d91a22a41"
             }
           ]
         },
@@ -7282,17 +7340,17 @@
           "opened": "none",
           "nodes": 63,
           "approximated": 0,
-          "bound": 218,
+          "bound": 219,
           "bindable": 220,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BXH-0",
+              "nodeId": "a5EKF",
               "size": [
                 1232,
                 900
               ],
-              "htmlHash": "1457d3b8aa3e3c1f"
+              "htmlHash": "f0911ad8ab11231b"
             }
           ]
         },
@@ -7302,21 +7360,22 @@
           "opened": "none",
           "nodes": 56,
           "approximated": 1,
-          "bound": 163,
+          "bound": 164,
           "bindable": 165,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BZW-0",
+              "nodeId": "a5EMU",
               "size": [
                 1232,
                 900
               ],
-              "htmlHash": "71f3f34de3c53773"
+              "htmlHash": "4d9fb5891a186d0b"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "skeleton",
@@ -7332,7 +7391,7 @@
         "src/usage/skeleton.usage.mjs"
       ],
       "sourceHash": "a67f223533abead3",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 39,
@@ -7355,7 +7414,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C2N-0",
+              "nodeId": "a5EPL",
               "size": [
                 288,
                 16
@@ -7375,7 +7434,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C2V-0",
+              "nodeId": "a5EPT",
               "size": [
                 288,
                 286
@@ -7395,7 +7454,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C3H-0",
+              "nodeId": "a5EQF",
               "size": [
                 288,
                 468
@@ -7404,7 +7463,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "slider",
@@ -7420,7 +7480,7 @@
         "src/usage/slider.usage.mjs"
       ],
       "sourceHash": "181484a033c5515c",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 60,
@@ -7443,12 +7503,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C4M-0",
+              "nodeId": "a5ERK",
               "size": [
                 288,
                 26
               ],
-              "htmlHash": "654209d701b2043c"
+              "htmlHash": "9df5a67203c4776b"
             }
           ]
         },
@@ -7463,12 +7523,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C55-0",
+              "nodeId": "a5ES3",
               "size": [
                 288,
                 4
               ],
-              "htmlHash": "6b16a4f08a486b15"
+              "htmlHash": "6d0c3358cc4f2e5f"
             }
           ]
         },
@@ -7483,12 +7543,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C5O-0",
+              "nodeId": "a5ESM",
               "size": [
                 288,
                 4
               ],
-              "htmlHash": "6091138c690a29c8"
+              "htmlHash": "0d5460b693262e5a"
             }
           ]
         },
@@ -7503,12 +7563,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C65-0",
+              "nodeId": "a5ET3",
               "size": [
                 288,
                 4
               ],
-              "htmlHash": "3f1fcbdbb89fb431"
+              "htmlHash": "725d57281aaa4dbb"
             }
           ]
         },
@@ -7523,16 +7583,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C6M-0",
+              "nodeId": "a5ETK",
               "size": [
                 288,
                 176
               ],
-              "htmlHash": "12f5f998709576dc"
+              "htmlHash": "8d5dc777d779aaa5"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "sonner",
@@ -7548,7 +7609,7 @@
         "src/usage/sonner.usage.mjs"
       ],
       "sourceHash": "688e00785174f557",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 29,
@@ -7571,7 +7632,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C80-0",
+              "nodeId": "a5EUY",
               "size": [
                 92.23,
                 32
@@ -7580,7 +7641,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4C85-0",
+              "nodeId": "a5EV3",
               "size": [
                 356,
                 53.5
@@ -7600,7 +7661,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C8J-0",
+              "nodeId": "a5EVH",
               "size": [
                 431.97,
                 32
@@ -7609,7 +7670,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4C94-0",
+              "nodeId": "a5EW2",
               "size": [
                 356,
                 53.5
@@ -7629,7 +7690,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4C9I-0",
+              "nodeId": "a5EWG",
               "size": [
                 130.88,
                 32
@@ -7638,7 +7699,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4C9N-0",
+              "nodeId": "a5EWL",
               "size": [
                 356,
                 58
@@ -7647,7 +7708,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "spinner",
@@ -7663,7 +7725,7 @@
         "src/usage/spinner.usage.mjs"
       ],
       "sourceHash": "77b092d85aae079a",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 26,
@@ -7686,7 +7748,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CA5-0",
+              "nodeId": "a5EX3",
               "size": [
                 129.38,
                 19.41
@@ -7706,7 +7768,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CAG-0",
+              "nodeId": "a5EXE",
               "size": [
                 132,
                 199.41
@@ -7715,7 +7777,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "suggested-prompts",
@@ -7731,7 +7794,7 @@
         "src/usage/suggested-prompts.usage.mjs"
       ],
       "sourceHash": "6b588439513cac1d",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 42,
@@ -7754,7 +7817,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YQO-0",
+              "nodeId": "a5EYN",
               "size": [
                 640,
                 32
@@ -7774,7 +7837,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YR9-0",
+              "nodeId": "a5EZ8",
               "size": [
                 640,
                 59.41
@@ -7794,7 +7857,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YS5-0",
+              "nodeId": "a5F04",
               "size": [
                 640,
                 81.81
@@ -7803,7 +7866,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "switch",
@@ -7819,7 +7883,7 @@
         "src/usage/switch.usage.mjs"
       ],
       "sourceHash": "af3d344749890220",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 54,
@@ -7842,12 +7906,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CDY-0",
+              "nodeId": "a5F0W",
               "size": [
                 155.17,
                 18.39
               ],
-              "htmlHash": "d3078abc91bf4fcd"
+              "htmlHash": "5d48a4f302246ec2"
             }
           ]
         },
@@ -7862,12 +7926,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CEA-0",
+              "nodeId": "a5F18",
               "size": [
                 123.78,
                 48.78
               ],
-              "htmlHash": "fc8b82f2f19028c1"
+              "htmlHash": "d31442bbdcbc52de"
             }
           ]
         },
@@ -7882,12 +7946,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CES-0",
+              "nodeId": "a5F1Q",
               "size": [
                 151.61,
                 103.2
               ],
-              "htmlHash": "b8c4161356734b86"
+              "htmlHash": "225932b27fdf2488"
             }
           ]
         },
@@ -7902,16 +7966,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CFG-0",
+              "nodeId": "a5F2E",
               "size": [
                 155.17,
                 109.56
               ],
-              "htmlHash": "6e974ee5e4fb06ac"
+              "htmlHash": "4023b6955f5dccdc"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "table",
@@ -7927,7 +7992,7 @@
         "src/usage/table.usage.mjs"
       ],
       "sourceHash": "74b69f043a3bf680",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 143,
@@ -7950,7 +8015,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CGF-0",
+              "nodeId": "a5F3D",
               "size": [
                 1200,
                 259.31
@@ -7970,7 +8035,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CIL-0",
+              "nodeId": "a5F5J",
               "size": [
                 1200,
                 222.91
@@ -7990,7 +8055,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CKJ-0",
+              "nodeId": "a5F7H",
               "size": [
                 1200,
                 184.13
@@ -7999,7 +8064,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "tabs",
@@ -8015,7 +8081,7 @@
         "src/usage/tabs.usage.mjs"
       ],
       "sourceHash": "ca9761d0ab642dcb",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 97,
@@ -8038,12 +8104,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CLO-0",
+              "nodeId": "a5F8M",
               "size": [
                 320,
                 110.81
               ],
-              "htmlHash": "bf25ed6e9764b588"
+              "htmlHash": "135d84c728dcc67b"
             }
           ]
         },
@@ -8058,7 +8124,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CMA-0",
+              "nodeId": "a5F98",
               "size": [
                 320,
                 71.41
@@ -8078,12 +8144,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CMW-0",
+              "nodeId": "a5F9U",
               "size": [
                 320,
                 82.22
               ],
-              "htmlHash": "eaf3fa2686cd0d38"
+              "htmlHash": "d3c1f55813e22e73"
             }
           ]
         },
@@ -8098,16 +8164,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CNH-0",
+              "nodeId": "a5FAF",
               "size": [
                 320,
                 492.44
               ],
-              "htmlHash": "dc34bb71fb477e42"
+              "htmlHash": "29b7ae57a9f60904"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "textarea",
@@ -8123,7 +8190,7 @@
         "src/usage/textarea.usage.mjs"
       ],
       "sourceHash": "55e834fb489e3611",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 41,
@@ -8146,7 +8213,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CPK-0",
+              "nodeId": "a5FCI",
               "size": [
                 320,
                 85.59
@@ -8166,7 +8233,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CPZ-0",
+              "nodeId": "a5FCX",
               "size": [
                 320,
                 85.59
@@ -8186,12 +8253,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CQE-0",
+              "nodeId": "a5FDC",
               "size": [
                 320,
                 109.59
               ],
-              "htmlHash": "cb000239f411caa7"
+              "htmlHash": "81f2f4f68584f50b"
             }
           ]
         },
@@ -8206,16 +8273,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CQV-0",
+              "nodeId": "a5FDT",
               "size": [
                 320,
                 402.59
               ],
-              "htmlHash": "97e1aea6fdfb6cda"
+              "htmlHash": "338cd21efbac089c"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "toggle",
@@ -8231,7 +8299,7 @@
         "src/usage/toggle.usage.mjs"
       ],
       "sourceHash": "940d0b63378a95de",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 44,
@@ -8254,7 +8322,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CRX-0",
+              "nodeId": "a5FEV",
               "size": [
                 36,
                 32
@@ -8274,7 +8342,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CS6-0",
+              "nodeId": "a5FF4",
               "size": [
                 38,
                 32
@@ -8294,7 +8362,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CSF-0",
+              "nodeId": "a5FFD",
               "size": [
                 69.72,
                 32
@@ -8314,7 +8382,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CSQ-0",
+              "nodeId": "a5FFO",
               "size": [
                 122,
                 276.19
@@ -8323,7 +8391,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "toggle-group",
@@ -8339,7 +8408,7 @@
         "src/usage/toggle-group.usage.mjs"
       ],
       "sourceHash": "2c546d3428add085",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 97,
@@ -8362,7 +8431,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CUE-0",
+              "nodeId": "a5FHC",
               "size": [
                 124,
                 32
@@ -8382,7 +8451,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CUW-0",
+              "nodeId": "a5FHU",
               "size": [
                 124,
                 32
@@ -8402,7 +8471,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CVE-0",
+              "nodeId": "a5FIC",
               "size": [
                 130,
                 32
@@ -8422,7 +8491,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CVW-0",
+              "nodeId": "a5FIU",
               "size": [
                 100,
                 80
@@ -8442,7 +8511,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CWO-0",
+              "nodeId": "a5FJM",
               "size": [
                 130,
                 536
@@ -8451,7 +8520,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "tone-badge",
@@ -8467,7 +8537,7 @@
         "src/usage/tone-badge.usage.mjs"
       ],
       "sourceHash": "c92dec1d85caa80b",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 4,
         "nodes": 33,
@@ -8490,7 +8560,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CZB-0",
+              "nodeId": "a5FM9",
               "size": [
                 77.03,
                 20
@@ -8510,7 +8580,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CZJ-0",
+              "nodeId": "a5FMH",
               "size": [
                 78.94,
                 20
@@ -8530,7 +8600,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CZR-0",
+              "nodeId": "a5FMP",
               "size": [
                 74.94,
                 16
@@ -8550,7 +8620,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4CZZ-0",
+              "nodeId": "a5FMX",
               "size": [
                 454.02,
                 48
@@ -8559,7 +8629,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "tooltip",
@@ -8575,7 +8646,7 @@
         "src/usage/tooltip.usage.mjs"
       ],
       "sourceHash": "1d3c71e9126bdd07",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 22,
@@ -8598,7 +8669,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D15-0",
+              "nodeId": "a5FO3",
               "size": [
                 83.66,
                 32
@@ -8607,7 +8678,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4D1A-0",
+              "nodeId": "a5FO8",
               "size": [
                 129.78,
                 28
@@ -8627,7 +8698,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D1N-0",
+              "nodeId": "a5FOL",
               "size": [
                 24,
                 35.19
@@ -8636,7 +8707,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4D1T-0",
+              "nodeId": "a5FOR",
               "size": [
                 263.7,
                 28
@@ -8656,7 +8727,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D26-0",
+              "nodeId": "a5FP4",
               "size": [
                 247.66,
                 28
@@ -8665,7 +8736,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4D2L-0",
+              "nodeId": "a5FPJ",
               "size": [
                 100.3,
                 28
@@ -8674,7 +8745,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "usage-meter",
@@ -8690,7 +8762,7 @@
         "src/usage/usage-meter.usage.mjs"
       ],
       "sourceHash": "cd3de501a5bbdab8",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 97,
@@ -8713,12 +8785,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D30-0",
+              "nodeId": "a5FPY",
               "size": [
                 380,
                 271.2
               ],
-              "htmlHash": "aa70f25ae2acda38"
+              "htmlHash": "9222427927b66632"
             }
           ]
         },
@@ -8733,12 +8805,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D4C-0",
+              "nodeId": "a5FRA",
               "size": [
                 380,
                 34.8
               ],
-              "htmlHash": "647a0f3f3846eede"
+              "htmlHash": "080983e3932ffe9a"
             }
           ]
         },
@@ -8753,12 +8825,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D4Z-0",
+              "nodeId": "a5FRX",
               "size": [
                 380,
                 271.2
               ],
-              "htmlHash": "1bcb46d9a7edae0c"
+              "htmlHash": "2d13964b88f2038f"
             }
           ]
         },
@@ -8773,12 +8845,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D6E-0",
+              "nodeId": "a5FTC",
               "size": [
                 380,
                 18
               ],
-              "htmlHash": "a376e5c8475736a2"
+              "htmlHash": "9c0555323b9d1178"
             }
           ]
         },
@@ -8793,16 +8865,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4D6W-0",
+              "nodeId": "a5FTU",
               "size": [
                 380,
                 18
               ],
-              "htmlHash": "d723d1b9fa1e588a"
+              "htmlHash": "aca51fb52063e860"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "activity-feed",
@@ -8818,7 +8891,7 @@
         "src/usage/activity-feed.usage.mjs"
       ],
       "sourceHash": "10c9e8686288a509",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 70,
@@ -8841,16 +8914,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4YSX-0",
+              "nodeId": "a5FUH",
               "size": [
                 448,
                 321.86
               ],
-              "htmlHash": "9f95c8173ec75292"
+              "htmlHash": "5a728acd8bac2504"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-chat",
@@ -8866,7 +8940,7 @@
         "src/usage/ai-chat.usage.mjs"
       ],
       "sourceHash": "cbdb8641a71f6f15",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 5,
         "nodes": 462,
@@ -8891,12 +8965,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54KU",
+              "nodeId": "a56TU",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "f72f995b295f4038"
+              "htmlHash": "5d58ce3739c5d46b"
             }
           ]
         },
@@ -8911,12 +8985,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54P2",
+              "nodeId": "a56Y2",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "ea929d64784755bc"
+              "htmlHash": "6436677fcb15a27c"
             }
           ]
         },
@@ -8931,12 +9005,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54RV",
+              "nodeId": "a570V",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "84c585a0f0f3c896"
+              "htmlHash": "c6f1c43d94465629"
             }
           ]
         },
@@ -8951,12 +9025,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54TX",
+              "nodeId": "a572X",
               "size": [
                 1232,
                 640
               ],
-              "htmlHash": "fc45b6f5accd26e1"
+              "htmlHash": "e1585c6daa2e5caa"
             }
           ]
         },
@@ -8971,16 +9045,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a54WQ",
+              "nodeId": "a575Q",
               "size": [
                 1232,
                 1369.31
               ],
-              "htmlHash": "8ba08288b32d1df8"
+              "htmlHash": "64862173ed6b9865"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-home",
@@ -8996,7 +9071,7 @@
         "src/usage/ai-home.usage.mjs"
       ],
       "sourceHash": "c9a63476273edd66",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 46,
@@ -9021,16 +9096,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52RT",
+              "nodeId": "a5FX3",
               "size": [
                 1232,
                 480
               ],
-              "htmlHash": "c2ccaf48ca1592af"
+              "htmlHash": "095916307e97ebe1"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "ai-side-panel",
@@ -9046,7 +9122,7 @@
         "src/usage/ai-side-panel.usage.mjs"
       ],
       "sourceHash": "bd016a814ab0dbd3",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 123,
@@ -9071,12 +9147,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55DZ",
+              "nodeId": "a5FZ5",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "eb99704b95835a2b"
+              "htmlHash": "1199bfe5267f9db3"
             }
           ]
         },
@@ -9091,12 +9167,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55G6",
+              "nodeId": "a5G1C",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "00992a145248c327"
+              "htmlHash": "e78b3cc940acb47e"
             }
           ]
         },
@@ -9111,16 +9187,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55I5",
+              "nodeId": "a5G3B",
               "size": [
                 384,
                 560
               ],
-              "htmlHash": "cce85e9a54dfe78e"
+              "htmlHash": "0071d4236c98461e"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "alerts",
@@ -9136,7 +9213,7 @@
         "src/usage/alerts.usage.mjs"
       ],
       "sourceHash": "7d500ba27562184f",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -9159,7 +9236,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Z4W-0",
+              "nodeId": "a5G4J",
               "size": [
                 560,
                 208.44
@@ -9168,7 +9245,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "analytics-charts",
@@ -9184,7 +9262,7 @@
         "src/usage/analytics-charts.usage.mjs"
       ],
       "sourceHash": "9faf621c7f2c517c",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 33,
@@ -9207,16 +9285,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4LO3-0",
+              "nodeId": "a5G5L",
               "size": [
                 880,
                 316.3
               ],
-              "htmlHash": "27080f842d50b145"
+              "htmlHash": "6735308aa98bfeaf"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "announcement-banner",
@@ -9232,7 +9311,7 @@
         "src/usage/announcement-banner.usage.mjs"
       ],
       "sourceHash": "ce888821b518981f",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 21,
@@ -9257,16 +9336,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Z5Y-0",
+              "nodeId": "a5GBU",
               "size": [
                 880,
                 120
               ],
-              "htmlHash": "9e5dab235b683744"
+              "htmlHash": "0a444a4e598fb894"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "badge-on-card",
@@ -9282,7 +9362,7 @@
         "src/usage/badge-on-card.usage.mjs"
       ],
       "sourceHash": "f71fa0a2e15d7164",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 8,
@@ -9305,16 +9385,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4LVC-0",
+              "nodeId": "a5GCU",
               "size": [
                 320,
                 52
               ],
-              "htmlHash": "414c33c186227def"
+              "htmlHash": "5ea892dc734615c4"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "calendar-page",
@@ -9330,7 +9411,7 @@
         "src/usage/calendar-page.usage.mjs"
       ],
       "sourceHash": "87a48fbc3086fee3",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 165,
@@ -9353,16 +9434,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4LVZ-0",
+              "nodeId": "a5GDH",
               "size": [
                 510,
                 352.58
               ],
-              "htmlHash": "6ff5ff65d3f9d77f"
+              "htmlHash": "a97d38746454a995"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "calendar-range",
@@ -9378,7 +9460,7 @@
         "src/usage/calendar-range.usage.mjs"
       ],
       "sourceHash": "f15e0aeb119ad391",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 303,
@@ -9403,16 +9485,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4EGY-0",
+              "nodeId": "a5GKC",
               "size": [
                 458,
                 449.58
               ],
-              "htmlHash": "170e778b26b1e5d9"
+              "htmlHash": "dec2ec2418f4991f"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "chat",
@@ -9428,7 +9511,7 @@
         "src/usage/chat.usage.mjs"
       ],
       "sourceHash": "4623cb41b09c4ccd",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 25,
@@ -9453,16 +9536,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Z6Y-0",
+              "nodeId": "a5GWS",
               "size": [
                 384,
                 480
               ],
-              "htmlHash": "a136a0935c0404ee"
+              "htmlHash": "9ebf8a77be52a4e9"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "checkout",
@@ -9478,7 +9562,7 @@
         "src/usage/checkout.usage.mjs"
       ],
       "sourceHash": "c4f9fc09c51da8f8",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 63,
@@ -9503,16 +9587,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4Z81-0",
+              "nodeId": "a5GXW",
               "size": [
                 880,
                 461.67
               ],
-              "htmlHash": "958d741a97672153"
+              "htmlHash": "475242a9977f25d7"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "command-palette",
@@ -9528,7 +9613,7 @@
         "src/usage/command-palette.usage.mjs"
       ],
       "sourceHash": "b33b2ffb75a37942",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 43,
@@ -9551,16 +9636,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52TV",
+              "nodeId": "a5H0I",
               "size": [
                 448,
                 274.03
               ],
-              "htmlHash": "85420f4336f88421"
+              "htmlHash": "18f5c514bb61f9ad"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "contact-form",
@@ -9576,7 +9662,7 @@
         "src/usage/contact-form.usage.mjs"
       ],
       "sourceHash": "e155886d7be59fda",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 40,
@@ -9601,16 +9687,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4M8A-0",
+              "nodeId": "a5H2E",
               "size": [
                 448,
                 465.67
               ],
-              "htmlHash": "f68af104a42d54aa"
+              "htmlHash": "c40017ddcb20195f"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "conversation-history",
@@ -9626,7 +9713,7 @@
         "src/usage/conversation-history.usage.mjs"
       ],
       "sourceHash": "619146c9cd167b06",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 3,
         "nodes": 108,
@@ -9649,12 +9736,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZCE-0",
+              "nodeId": "a5H44",
               "size": [
                 300,
                 350
               ],
-              "htmlHash": "3fcd5b731d681e46"
+              "htmlHash": "418849b8059545af"
             }
           ]
         },
@@ -9669,12 +9756,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZDX-0",
+              "nodeId": "a5H5N",
               "size": [
                 300,
                 582
               ],
-              "htmlHash": "daee689ee2efc746"
+              "htmlHash": "3780274c13466e7d"
             }
           ]
         },
@@ -9689,16 +9776,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZGB-0",
+              "nodeId": "a5H81",
               "size": [
                 300,
                 89.41
               ],
-              "htmlHash": "eab82ec02d6b4bd2"
+              "htmlHash": "c89aa38424b4d5f1"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "cookie-consent",
@@ -9714,7 +9802,7 @@
         "src/usage/cookie-consent.usage.mjs"
       ],
       "sourceHash": "346d52d6533ba377",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 12,
@@ -9739,16 +9827,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZGW-0",
+              "nodeId": "a5H8M",
               "size": [
                 560,
                 110.81
               ],
-              "htmlHash": "8999b9f59f6d0161"
+              "htmlHash": "5c4d172d1f540967"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "dashboard",
@@ -9764,7 +9853,7 @@
         "src/usage/dashboard.usage.mjs"
       ],
       "sourceHash": "f50bc4fa295f9e95",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 59,
@@ -9789,16 +9878,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZHL-0",
+              "nodeId": "a5H9B",
               "size": [
                 1232,
                 560
               ],
-              "htmlHash": "52638305e932ab96"
+              "htmlHash": "5d58507ca2e87e4b"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "data-table",
@@ -9814,7 +9904,7 @@
         "src/usage/data-table.usage.mjs"
       ],
       "sourceHash": "325e3caba48a0997",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 77,
@@ -9839,7 +9929,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZKA-0",
+              "nodeId": "a5HC1",
               "size": [
                 1200,
                 295.13
@@ -9848,7 +9938,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "empty-state",
@@ -9864,7 +9955,7 @@
         "src/usage/empty-state.usage.mjs"
       ],
       "sourceHash": "3d3fd02405ea80e1",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 9,
@@ -9889,7 +9980,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZN9-0",
+              "nodeId": "a5HF1",
               "size": [
                 448,
                 246.03
@@ -9898,7 +9989,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "error-404",
@@ -9914,7 +10006,7 @@
         "src/usage/error-404.usage.mjs"
       ],
       "sourceHash": "25ea1078f6069b6f",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 11,
@@ -9939,7 +10031,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZNX-0",
+              "nodeId": "a5HFP",
               "size": [
                 1232,
                 480
@@ -9948,7 +10040,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "faq",
@@ -9964,7 +10057,7 @@
         "src/usage/faq.usage.mjs"
       ],
       "sourceHash": "2179ce3d78dabc59",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 37,
@@ -9987,16 +10080,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4MM5-0",
+              "nodeId": "a5HGE",
               "size": [
                 560,
                 419.5
               ],
-              "htmlHash": "d9945c215502310f"
+              "htmlHash": "2ed4944b6b184c65"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "feature-section",
@@ -10012,7 +10106,7 @@
         "src/usage/feature-section.usage.mjs"
       ],
       "sourceHash": "51b2c5d8ea1c47f9",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -10035,7 +10129,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZOM-0",
+              "nodeId": "a5HI1",
               "size": [
                 1200,
                 406.63
@@ -10044,7 +10138,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "file-upload",
@@ -10060,7 +10155,7 @@
         "src/usage/file-upload.usage.mjs"
       ],
       "sourceHash": "be4abf56a3b673c7",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 46,
@@ -10085,16 +10180,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZPT-0",
+              "nodeId": "a5HJ8",
               "size": [
                 448,
                 483.7
               ],
-              "htmlHash": "8e1c3313930615e7"
+              "htmlHash": "bad9311dbc646881"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "footer",
@@ -10110,7 +10206,7 @@
         "src/usage/footer.usage.mjs"
       ],
       "sourceHash": "5d40571601c333a6",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 33,
@@ -10133,7 +10229,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4MR1-0",
+              "nodeId": "a5HLA",
               "size": [
                 1232,
                 306.03
@@ -10142,7 +10238,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "forgot-password",
@@ -10158,7 +10255,7 @@
         "src/usage/forgot-password.usage.mjs"
       ],
       "sourceHash": "06479f73d0cd0f70",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 16,
@@ -10183,16 +10280,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZRV-0",
+              "nodeId": "a5HMM",
               "size": [
                 384,
                 268.3
               ],
-              "htmlHash": "7b77ca51c88a8e9f"
+              "htmlHash": "a50c9000b1ac9003"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "hero",
@@ -10208,7 +10306,7 @@
         "src/usage/hero.usage.mjs"
       ],
       "sourceHash": "aa325ecea9205beb",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 12,
@@ -10233,7 +10331,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZSP-0",
+              "nodeId": "a5HNH",
               "size": [
                 1232,
                 610.77
@@ -10242,7 +10340,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "invoice",
@@ -10258,7 +10357,7 @@
         "src/usage/invoice.usage.mjs"
       ],
       "sourceHash": "476bd0a544ac78ff",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 71,
@@ -10281,16 +10380,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZTH-0",
+              "nodeId": "a5HO9",
               "size": [
                 672,
                 429.97
               ],
-              "htmlHash": "9e63ba6ad5516aac"
+              "htmlHash": "12440ae65a5dfcbe"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "kanban",
@@ -10306,7 +10406,7 @@
         "src/usage/kanban.usage.mjs"
       ],
       "sourceHash": "8fe6b6393fa30f52",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 70,
@@ -10329,16 +10429,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZW6-0",
+              "nodeId": "a5HQY",
               "size": [
                 1200,
                 258.22
               ],
-              "htmlHash": "923ed43fe82d7372"
+              "htmlHash": "7742474092f611ca"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "list-detail",
@@ -10354,7 +10455,7 @@
         "src/usage/list-detail.usage.mjs"
       ],
       "sourceHash": "c971805a373049df",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 44,
@@ -10377,7 +10478,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4ZYW-0",
+              "nodeId": "a5HTO",
               "size": [
                 1232,
                 560
@@ -10386,7 +10487,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "login",
@@ -10402,7 +10504,7 @@
         "src/usage/login.usage.mjs"
       ],
       "sourceHash": "bb3b925c874d4104",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 24,
@@ -10427,16 +10529,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4N14-0",
+              "nodeId": "a5HVE",
               "size": [
                 384,
                 348.48
               ],
-              "htmlHash": "efe6cdd024c17b79"
+              "htmlHash": "23d9c9d3cbe7f796"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "login-minimal",
@@ -10452,7 +10555,7 @@
         "src/usage/login-minimal.usage.mjs"
       ],
       "sourceHash": "d56559f353eabdd6",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 14,
@@ -10477,7 +10580,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "500M-0",
+              "nodeId": "a5HWH",
               "size": [
                 320,
                 236.61
@@ -10486,7 +10589,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "login-oauth",
@@ -10502,7 +10606,7 @@
         "src/usage/login-oauth.usage.mjs"
       ],
       "sourceHash": "17459e2c551d0e3c",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 32,
@@ -10527,7 +10631,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "501F-0",
+              "nodeId": "a5HXB",
               "size": [
                 320,
                 424.02
@@ -10536,7 +10640,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "login-split-panel",
@@ -10552,7 +10657,7 @@
         "src/usage/login-split-panel.usage.mjs"
       ],
       "sourceHash": "e63fabc2cd454179",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 34,
@@ -10577,7 +10682,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "502W-0",
+              "nodeId": "a5HYT",
               "size": [
                 1232,
                 560
@@ -10586,7 +10691,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "mail-shell",
@@ -10602,7 +10708,7 @@
         "src/usage/mail-shell.usage.mjs"
       ],
       "sourceHash": "1fb5da7552c0fe4a",
-      "syncedAt": "2026-12-31",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 74,
@@ -10627,7 +10733,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a55US",
+              "nodeId": "a5I0H",
               "size": [
                 1232,
                 560
@@ -10636,7 +10742,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "navbar",
@@ -10652,7 +10759,7 @@
         "src/usage/navbar.usage.mjs"
       ],
       "sourceHash": "01d6d973b7419d3e",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 22,
@@ -10677,7 +10784,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "507F-0",
+              "nodeId": "a5I3G",
               "size": [
                 1232,
                 56
@@ -10686,7 +10793,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "newsletter",
@@ -10702,7 +10810,7 @@
         "src/usage/newsletter.usage.mjs"
       ],
       "sourceHash": "e3e49e345882967a",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 13,
@@ -10727,16 +10835,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "508F-0",
+              "nodeId": "a5I4G",
               "size": [
                 560,
                 299.81
               ],
-              "htmlHash": "84bab6e48e3937d2"
+              "htmlHash": "869e797c926c9951"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "notifications",
@@ -10752,7 +10861,7 @@
         "src/usage/notifications.usage.mjs"
       ],
       "sourceHash": "1f298a70b0904699",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 38,
@@ -10775,16 +10884,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "5097-0",
+              "nodeId": "a5I59",
               "size": [
                 384,
                 266.44
               ],
-              "htmlHash": "34e459b67e9fe201"
+              "htmlHash": "7b0c0123bff3a3af"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "onboarding",
@@ -10800,7 +10910,7 @@
         "src/usage/onboarding.usage.mjs"
       ],
       "sourceHash": "d10d2303f23a9c80",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 26,
@@ -10823,16 +10933,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50AS-0",
+              "nodeId": "a5I6U",
               "size": [
                 384,
                 276.3
               ],
-              "htmlHash": "519ca66226f34380"
+              "htmlHash": "84d3fb6236b59aa9"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "order-summary",
@@ -10848,7 +10959,7 @@
         "src/usage/order-summary.usage.mjs"
       ],
       "sourceHash": "dbadc588b7896c37",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 27,
@@ -10873,16 +10984,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50BW-0",
+              "nodeId": "a5I7Y",
               "size": [
                 384,
                 326.73
               ],
-              "htmlHash": "43f9e7545d266316"
+              "htmlHash": "5570d904b195c8df"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "otp-verification",
@@ -10898,7 +11010,7 @@
         "src/usage/otp-verification.usage.mjs"
       ],
       "sourceHash": "d0f97f9343e244ab",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 27,
@@ -10923,16 +11035,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NEK-0",
+              "nodeId": "a5I94",
               "size": [
                 384,
                 257.3
               ],
-              "htmlHash": "4b9b50942cf328ba"
+              "htmlHash": "d523c6cc08a89c07"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "page-header",
@@ -10948,7 +11061,7 @@
         "src/usage/page-header.usage.mjs"
       ],
       "sourceHash": "26c0fe3c9ed97ffb",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 24,
@@ -10973,7 +11086,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50D1-0",
+              "nodeId": "a5IA9",
               "size": [
                 1200,
                 97.47
@@ -10982,7 +11095,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "pricing",
@@ -10998,7 +11112,7 @@
         "src/usage/pricing.usage.mjs"
       ],
       "sourceHash": "bd25df8530851549",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 75,
@@ -11023,16 +11137,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50E5-0",
+              "nodeId": "a5IBD",
               "size": [
                 1200,
                 328.52
               ],
-              "htmlHash": "d7ec5f9eb2c9d2a9"
+              "htmlHash": "b6c9c20773a33a38"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "profile-card",
@@ -11048,7 +11163,7 @@
         "src/usage/profile-card.usage.mjs"
       ],
       "sourceHash": "93483397c14adeb7",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 26,
@@ -11073,16 +11188,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50H6-0",
+              "nodeId": "a5IEE",
               "size": [
                 320,
                 331.83
               ],
-              "htmlHash": "708eb97b1768c565"
+              "htmlHash": "58403dc2a2946385"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "search-results",
@@ -11098,7 +11214,7 @@
         "src/usage/search-results.usage.mjs"
       ],
       "sourceHash": "4548b7fab46b5df9",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 44,
@@ -11121,7 +11237,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50IA-0",
+              "nodeId": "a5IFI",
               "size": [
                 448,
                 314.63
@@ -11130,7 +11246,8 @@
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "settings",
@@ -11146,7 +11263,7 @@
         "src/usage/settings.usage.mjs"
       ],
       "sourceHash": "de4fd9634345a4ba",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 35,
@@ -11171,16 +11288,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NIN-0",
+              "nodeId": "a5IHD",
               "size": [
                 560,
                 386.48
               ],
-              "htmlHash": "6010868769fe2d52"
+              "htmlHash": "119f8c11188015e2"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "sidebar-nav",
@@ -11196,7 +11314,7 @@
         "src/usage/sidebar-nav.usage.mjs"
       ],
       "sourceHash": "9c843332433aece0",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 90,
@@ -11219,16 +11337,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NJZ-0",
+              "nodeId": "a5IIR",
               "size": [
                 1232,
                 560
               ],
-              "htmlHash": "7a1be25b97e89cbf"
+              "htmlHash": "6c805c60832ffbce"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "signup",
@@ -11244,7 +11363,7 @@
         "src/usage/signup.usage.mjs"
       ],
       "sourceHash": "f00a3f69332d7b38",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 26,
@@ -11269,16 +11388,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NNV-0",
+              "nodeId": "a5IMN",
               "size": [
                 384,
                 368.08
               ],
-              "htmlHash": "47586b5719225256"
+              "htmlHash": "72dd17689d35097a"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "signup-social",
@@ -11294,7 +11414,7 @@
         "src/usage/signup-social.usage.mjs"
       ],
       "sourceHash": "04d0b4f722b92ae0",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 30,
@@ -11319,16 +11439,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50K4-0",
+              "nodeId": "a5INT",
               "size": [
                 384,
                 428.88
               ],
-              "htmlHash": "c297484633dd324b"
+              "htmlHash": "ac8613ed07295d85"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "stat-cards",
@@ -11344,7 +11465,7 @@
         "src/usage/stat-cards.usage.mjs"
       ],
       "sourceHash": "272d14a4d86fcb7f",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 38,
@@ -11367,16 +11488,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4GL1-0",
+              "nodeId": "a5IPC",
               "size": [
                 1200,
                 134.06
               ],
-              "htmlHash": "fadfa1a7037b5f93"
+              "htmlHash": "1c73d53f2dc582c9"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "stats-band",
@@ -11392,7 +11514,7 @@
         "src/usage/stats-band.usage.mjs"
       ],
       "sourceHash": "25d7aaffd0bd3cb3",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 25,
@@ -11415,16 +11537,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NQF-0",
+              "nodeId": "a5IQU",
               "size": [
                 880,
                 250.06
               ],
-              "htmlHash": "5db90514f74973f0"
+              "htmlHash": "1f77690393a9d373"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "tabs-page",
@@ -11440,7 +11563,7 @@
         "src/usage/tabs-page.usage.mjs"
       ],
       "sourceHash": "afbf971383f2ffda",
-      "syncedAt": "2026-10-17",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 25,
@@ -11463,16 +11586,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4NRH-0",
+              "nodeId": "a5IRW",
               "size": [
                 560,
                 251.48
               ],
-              "htmlHash": "0dc343e43a03ee18"
+              "htmlHash": "037b01f859f75d0d"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "team-section",
@@ -11488,7 +11612,7 @@
         "src/usage/team-section.usage.mjs"
       ],
       "sourceHash": "55031ea4d3518a0f",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 59,
@@ -11511,16 +11635,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50LL-0",
+              "nodeId": "a5IT1",
               "size": [
                 880,
                 332.28
               ],
-              "htmlHash": "7e04487195d03b62"
+              "htmlHash": "b7cb86eddcaa4886"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "testimonial",
@@ -11536,7 +11661,7 @@
         "src/usage/testimonial.usage.mjs"
       ],
       "sourceHash": "209c343f5cb1cb67",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 8,
@@ -11559,16 +11684,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50NV-0",
+              "nodeId": "a5IVB",
               "size": [
                 560,
                 319.95
               ],
-              "htmlHash": "9e9bdcf1ace4d6d5"
+              "htmlHash": "98faace7d2c47c8d"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "theme-selector",
@@ -11584,7 +11710,7 @@
         "src/usage/theme-selector.usage.mjs"
       ],
       "sourceHash": "06e2c818e87e5467",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 2,
         "nodes": 27,
@@ -11609,7 +11735,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50OF-0",
+              "nodeId": "a5IVV",
               "size": [
                 92.05,
                 28
@@ -11629,16 +11755,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50OT-0",
+              "nodeId": "a5IW9",
               "size": [
                 520,
                 366.5
               ],
-              "htmlHash": "458de4269a324c9f"
+              "htmlHash": "ed718c6a5e9d448b"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "wizard",
@@ -11654,7 +11781,7 @@
         "src/usage/wizard.usage.mjs"
       ],
       "sourceHash": "8c9f8a06e7d49f60",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 37,
@@ -11679,16 +11806,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "50PU-0",
+              "nodeId": "a5IXA",
               "size": [
                 448,
                 312.48
               ],
-              "htmlHash": "f1b208cdebfeec6e"
+              "htmlHash": "ff47956a182a6428"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "example-app-page",
@@ -11705,7 +11833,7 @@
         "src/usage/examples.mjs"
       ],
       "sourceHash": "6b21b6df9d29e5a8",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 208,
@@ -11730,16 +11858,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4HAX-0",
+              "nodeId": "a5IYS",
               "size": [
                 1232,
                 560
               ],
-              "htmlHash": "2e9252566544e7e8"
+              "htmlHash": "582dae09310ab9a2"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "example-auth-page",
@@ -11756,14 +11885,14 @@
         "src/usage/examples.mjs"
       ],
       "sourceHash": "145f3924fc63578d",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 35,
         "approximated": 1,
-        "bound": 119,
+        "bound": 120,
         "bindable": 122,
-        "bindingRate": 0.975
+        "bindingRate": 0.984
       },
       "notes": [],
       "lost": [
@@ -11776,21 +11905,22 @@
           "opened": "none",
           "nodes": 35,
           "approximated": 1,
-          "bound": 119,
+          "bound": 120,
           "bindable": 122,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4HJ2-0",
+              "nodeId": "a5J6Y",
               "size": [
                 1232,
                 900
               ],
-              "htmlHash": "115e199622ce1cb3"
+              "htmlHash": "f8d839ff39ec41bc"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     },
     {
       "slug": "example-marketing-page",
@@ -11807,7 +11937,7 @@
         "src/usage/examples.mjs"
       ],
       "sourceHash": "c685f9ca553326d1",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2027-01-01",
       "counts": {
         "stories": 1,
         "nodes": 176,
@@ -11832,16 +11962,17 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4WDV-0",
+              "nodeId": "a5J8P",
               "size": [
                 1232,
                 2411.89
               ],
-              "htmlHash": "45773bd3eae868ad"
+              "htmlHash": "072119936fc6689d"
             }
           ]
         }
-      ]
+      ],
+      "theme": "classic-light"
     }
   ]
 }

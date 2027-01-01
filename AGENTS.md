@@ -35,7 +35,7 @@ npm run build:tokens && npm run build:icons && npm run build:usage && npm run bu
 | Path | Role |
 |---|---|
 | `src/tokens/quill.tokens.mjs` | token source of truth |
-| `src/tokens/themes.mjs` | `ALL_MODES`, `DEFAULT_MODE`, `DEFAULT_ACCENT` — import theme lists, never type them |
+| `src/tokens/themes.mjs` | `ALL_MODES`, `DEFAULT_MODE` (what an app gets), `SHOWCASE_MODE` (what Storybook and Paper show), `DEFAULT_ACCENT` — import theme lists, never type them |
 | `registry/themes/quill.css` | the **shipped** token layer, what consumers receive |
 | `src/app/globals.css` | the **site's** cut — has an `@theme` block the shipped one does not |
 | `registry/blocks/*.tsx` | block source of truth |
@@ -89,7 +89,7 @@ npx tsc --noEmit
 
 | | Figma | Paper |
 |---|---|---|
-| What it is | a component library: variables, styles, variants, four themes | a picture of every story, Dawn only |
+| What it is | a component library: variables, styles, variants, four themes | a picture of every story, in Classic Light |
 | How it is updated | `/figma-push <name>` in a session with the Figma connection, then `node scripts/figma-stamp.mjs --block <name>` or `--tokens` | `npm run paper:sync`, with the Paper app open |
 | What fails a pull request | code that moved without its Figma page (`figma-restamp`, `figma-pattern-parity`, `figma-component-coverage`) | a piece with no entry in the record (`paper-coverage`) |
 | What only reports | the monthly picture check in `figma-parity`, and its daily check when a layer's structure moved | `npm run paper:status`, `npm run paper:check` |
@@ -116,7 +116,7 @@ The Paper file "Quill Design System" has one page per component (`❖`), block (
 - **Never hand-edit the generated frames in Paper.** They are redrawn from code; a manual change is lost on the next sync. Change the code, then `npm run paper:sync` (needs the Paper desktop app open on this Mac).
 - **Every component, block and template needs an entry in `paper/sync-state.json`**: `synced`, `pending`, or `declined` with a reason. `paper-coverage.test.mjs` fails on a missing one and prints the command to run. Adding a file under `src/components/ui`, `registry/lib`, `registry/blocks` or `registry/examples` means running `npm run paper:sync`, or `npm run paper:status -- --record-pending` when Paper is not at hand.
 - **Stale is not a failure.** CI cannot reach Paper, so a piece whose code moved is reported by `npm run paper:status`, not by the build.
-- Paper has no components, themes or shared libraries: the file is Dawn only and every piece is plain frames.
+- Paper has no components, themes or shared libraries: the file is Classic Light only (`SHOWCASE_MODE`, the theme Storybook opens in) and every piece is plain frames.
 
 ## Skills and commands
 
