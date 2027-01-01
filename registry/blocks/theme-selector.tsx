@@ -64,10 +64,10 @@ export function ThemeSelector({
   storageKey = 'quill-theme',
   accentStorageKey = 'quill-accent',
 }: {
-  /** Controlled theme. Omit to let the selector own `data-theme` on <html>. */
+  /** Controlled theme. Omit to let the selector own `data-theme` on `<html>`. */
   value?: ThemeValue
   onValueChange?: (theme: ThemeValue) => void
-  /** Controlled accent. Omit to let the selector own `data-accent` on <html>. */
+  /** Controlled accent. Omit to let the selector own `data-accent` on `<html>`. */
   accent?: AccentValue
   onAccentChange?: (accent: AccentValue) => void
   /** localStorage keys used in uncontrolled mode. */

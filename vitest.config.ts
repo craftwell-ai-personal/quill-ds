@@ -7,6 +7,8 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
 import { playwright } from '@vitest/browser-playwright';
 
+import { DEFAULT_MODE } from './src/tokens/themes.mjs';
+
 const dirname =
   typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,7 +26,8 @@ export default defineConfig({
         plugins: [
           // The plugin will run tests for the stories defined in your Storybook config
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({ configDir: path.join(dirname, '.storybook') }),
+          // Storybook opens stories in Classic Light; the tests keep to the theme an app gets by default.
+          storybookTest({ configDir: path.join(dirname, '.storybook'), initialGlobals: { theme: DEFAULT_MODE.attr } }),
         ],
         test: {
           name: 'storybook',

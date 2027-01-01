@@ -72,6 +72,7 @@ npx tsc --noEmit
 - **A version bump needs `npm run build:check && npm run build:registry && npm run build:llms`** — `llms.txt` and the `check` script both embed the version string, so the bump alone leaves them stale and fails CI.
 - **Shipped code may only use tokens consumers receive.** `consumer-reachability.test.mjs` enumerates every utility in shipped code and checks it resolves from `registry/themes/quill.css`. A utility that works on the site but is not in the shipped theme fails.
 - **Five themes, four accents, two separate axes.** `data-theme` on `<html>`: unset/`light` → Dawn (default), `dark` → Dusk, `classic-light`, `classic-dark`, `intelligent`. `data-accent`: `moss` (default), `terracotta`, `indigo`, `gold`. Derive both from `ALL_MODES`/`DEFAULT_ACCENT`; `theme-enumeration.test.mjs` fails on a hand-typed list that disagrees.
+- **Storybook opens stories in Classic Light; its own frame and docs pages stay Dawn.** Dawn is still the default an app gets, so a script or test that opens a story must name its theme (`&globals=theme:light`), never rely on Storybook's default.
 - **The base item's description must name the default accent** (`moss accents`) — `registry-meta.test.mjs` guards it.
 - **Merge `main` before any release-bump task.** Bots move `main` under long-running branches.
 
