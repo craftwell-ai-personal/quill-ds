@@ -19,7 +19,7 @@ A self-hosted [shadcn registry](https://ui.shadcn.com/docs/registry) — a token
 `src/tokens/quill.tokens.mjs` is the single source of truth for colour, type, spacing, radius, shadow and motion. CI regenerates and diffs these paths on every PR (`ci.yml:33-37`) — hand-editing any of them fails the build:
 
 ```
-src/app/globals.css   src/tokens/generated   registry/themes
+src/app/globals.css   src/tokens/generated   registry/themes   tokens/quill.figma.json
 src/components/ui/icons.core.mjs   src/components/ui/icons.generated.d.ts   public/icons
 registry.json   registry/agent-rules   registry/check   public/r   public/llms.txt   DESIGN.md (the spans between generated:… markers)
 ```
@@ -79,14 +79,29 @@ npx tsc --noEmit
 
 - `main` is protected. The required check is `Lint · types · tests · build`. Land work through a PR.
 - **Never tag or publish a release manually.** The release bot tags and publishes after merge — it fires within a minute, and a manual tag races it.
-- Nine workflows run automation (`drift-audit`, `self-heal`, `library-sync`, `pattern-scan`, `release`, three `dependabot-*`, `claude-repair`). They all open PRs; nothing writes to `main` directly. See `scripts/DRIFT-AUDIT.md`.
+- Ten workflows run automation (`drift-audit`, `self-heal`, `library-sync`, `figma-parity`, `pattern-scan`, `release`, three `dependabot-*`, `claude-repair`). They all open PRs; nothing writes to `main` directly. See `scripts/DRIFT-AUDIT.md`.
 - Releases are pushed downstream into consumer apps by `library-sync`. A change to the shipped theme reaches real apps — treat `registry/themes/quill.css` and `registry.json` as public API.
 
-## Paper
+## Design files: Figma and Paper
 
-The Paper file "Quill Design System" is Quill's design file: one page per component (`❖`), block (`◆`) and template (`▣`), drawn from Storybook by script. Code is the source and Paper mirrors it, one way (code → Paper). Read `paper/README.md` first.
+**Code is the source. Figma and Paper both mirror it, and both stay in step with it.** A visual change (a component, block, template, token or story) is finished when the code, the Figma file and the Paper file all show it. Neither file is the source for the other: each is checked against the code, so when both match the code they match each other.
 
-**Figma is retired (2026-10-11).** Do not connect to, read from, or update Figma for Quill work, and do not add Figma tooling back. A visual change is finished when the code is merged and Paper is redrawn.
+| | Figma | Paper |
+|---|---|---|
+| What it is | a component library: variables, styles, variants, four themes | a picture of every story, Dawn only |
+| How it is updated | `/figma-push <name>` in a session with the Figma connection, then `node scripts/figma-stamp.mjs --block <name>` or `--tokens` | `npm run paper:sync`, with the Paper app open |
+| What fails a pull request | code that moved without its Figma page (`figma-restamp`, `figma-pattern-parity`, `figma-component-coverage`) | a piece with no entry in the record (`paper-coverage`) |
+| What only reports | the monthly picture check in `figma-parity`, and its daily check when a layer's structure moved | `npm run paper:status`, `npm run paper:check` |
+| What can change code | the daily `figma-parity` run: a swapped token or an edited text in Figma becomes a pull request that merges itself once CI is green | nothing |
+| What it needs | the `FIGMA_TOKEN` secret, and in `.env` for local runs | the Paper app, open on this Mac |
+| Read first | `figma/README.md`, `figma/components/README.md` | `paper/README.md` |
+
+- Never re-stamp a Figma page to make the test pass: update the page, compare it with Storybook, then stamp.
+- Publishing the Figma library is a click in the Figma app. No script can do it, so say so when a change needs it.
+
+### Paper
+
+The Paper file "Quill Design System" has one page per component (`❖`), block (`◆`) and template (`▣`), drawn from Storybook by script.
 
 | Path | Role |
 |---|---|
@@ -102,6 +117,9 @@ The Paper file "Quill Design System" is Quill's design file: one page per compon
 - **Stale is not a failure.** CI cannot reach Paper, so a piece whose code moved is reported by `npm run paper:status`, not by the build.
 - Paper has no components, themes or shared libraries: the file is Dawn only and every piece is plain frames.
 
-## Commands
+## Skills and commands
 
-Three commands in `.claude/commands` route a prompt to the shadcn-studio MCP server and follow the instructions it returns: `/cui` (create), `/rui` (refine), `/iui` (inspire). That server lives in your own Claude Code settings, not in this repo, and the `@ss-*` registries in `components.json` need a shadcn-studio licence (`EMAIL` and `LICENSE_KEY` in `.env`), so the commands only work where both are set up. They generate UI from outside Quill's own system, so anything they produce still has to be reconciled against `DESIGN.md` and the documented tokens before it lands.
+- `/figma-pull` — bring a component's Figma edits into its code twin
+- `/figma-push` — push a code component's state onto its Figma twin
+
+Four commands in `.claude/commands` route a prompt to the shadcn-studio MCP server and follow the instructions it returns: `/cui` (create), `/rui` (refine), `/iui` (inspire), `/ftc` (Figma-to-code). That server lives in your own Claude Code settings, not in this repo, and the `@ss-*` registries in `components.json` need a shadcn-studio licence (`EMAIL` and `LICENSE_KEY` in `.env`), so the commands only work where both are set up. They generate UI from outside Quill's own system, so anything they produce still has to be reconciled against `DESIGN.md` and the documented tokens before it lands.

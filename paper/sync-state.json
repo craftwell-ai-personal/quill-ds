@@ -18,10 +18,10 @@
       "radius": 9
     },
     "payloadHash": "71cf75424667a16d",
-    "sourceHash": "cfd115cbbdbe3056",
+    "sourceHash": "6234c6e2bb774a01",
     "theme": "light",
     "notRepresentable": 148,
-    "syncedAt": "2026-12-29"
+    "syncedAt": "2026-12-31"
   },
   "foundations": {
     "page": "Foundations",
@@ -29,7 +29,7 @@
     "artboardId": "21M-0",
     "sections": 8,
     "htmlHash": "49cd2d4103c3b552",
-    "syncedAt": "2026-10-20"
+    "syncedAt": "2026-12-31"
   },
   "pages": {
     "Foundations": "p-1-0",
@@ -3404,14 +3404,14 @@
         "src/usage/combobox.usage.mjs"
       ],
       "sourceHash": "ce96db870fc02959",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 3,
         "nodes": 43,
         "approximated": 1,
-        "bound": 191,
+        "bound": 193,
         "bindable": 197,
-        "bindingRate": 0.97
+        "bindingRate": 0.98
       },
       "notes": [
         "components-combobox--with-groups: could not be opened; drawn closed (trigger only)"
@@ -3424,26 +3424,26 @@
           "opened": "story",
           "nodes": 15,
           "approximated": 0,
-          "bound": 60,
+          "bound": 61,
           "bindable": 61,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5263",
+              "nodeId": "a55XU",
               "size": [
                 256,
-                157.41
+                80
               ],
-              "htmlHash": "de272a25c77048c0"
+              "htmlHash": "3dee5a7dd55f29d1"
             },
             {
               "part": "panel-1",
-              "nodeId": "a526D",
+              "nodeId": "a55Y4",
               "size": [
                 208,
                 71.41
               ],
-              "htmlHash": "eab4a725c1071821"
+              "htmlHash": "3df316e5cd13549f"
             }
           ]
         },
@@ -3453,26 +3453,26 @@
           "opened": "click",
           "nodes": 22,
           "approximated": 1,
-          "bound": 111,
+          "bound": 112,
           "bindable": 116,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a526X",
+              "nodeId": "a55YO",
               "size": [
                 256,
-                258.44
+                80
               ],
-              "htmlHash": "03fef6dd9c3415cd"
+              "htmlHash": "6ee8648186e28177"
             },
             {
               "part": "panel-1",
-              "nodeId": "a527B",
+              "nodeId": "a55Z2",
               "size": [
                 179,
                 172.44
               ],
-              "htmlHash": "2ec2b140d58b113c"
+              "htmlHash": "b9421fad8c53c311"
             }
           ]
         },
@@ -3487,7 +3487,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a5282",
+              "nodeId": "a55ZT",
               "size": [
                 256,
                 80
@@ -3907,14 +3907,14 @@
         "src/usage/dropdown-menu.usage.mjs"
       ],
       "sourceHash": "6ff67cf525953e75",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 3,
         "nodes": 60,
         "approximated": 1,
-        "bound": 253,
+        "bound": 256,
         "bindable": 256,
-        "bindingRate": 0.988
+        "bindingRate": 1
       },
       "notes": [],
       "lost": [],
@@ -3922,29 +3922,29 @@
         {
           "id": "components-dropdownmenu--default",
           "title": "Default",
-          "opened": "story",
+          "opened": "click",
           "nodes": 22,
           "approximated": 1,
-          "bound": 88,
+          "bound": 89,
           "bindable": 89,
           "parts": [
             {
               "part": "main",
-              "nodeId": "48ML-0",
+              "nodeId": "a55JG",
               "size": [
                 80,
-                157.22
+                80.19
               ],
-              "htmlHash": "49ecf7597052affe"
+              "htmlHash": "f5b870e69478af9c"
             },
             {
               "part": "panel-1",
-              "nodeId": "48MU-0",
+              "nodeId": "a55JP",
               "size": [
                 128,
                 150.63
               ],
-              "htmlHash": "bded948b5dff5889"
+              "htmlHash": "87ff20f814643884"
             }
           ]
         },
@@ -3954,26 +3954,26 @@
           "opened": "click",
           "nodes": 18,
           "approximated": 0,
-          "bound": 76,
+          "bound": 77,
           "bindable": 77,
           "parts": [
             {
               "part": "main",
-              "nodeId": "48NN-0",
+              "nodeId": "a55KI",
               "size": [
                 151.69,
-                198.22
+                80
               ],
-              "htmlHash": "d666435a22d1160e"
+              "htmlHash": "d961cc46c3f8e063"
             },
             {
               "part": "panel-1",
-              "nodeId": "48NV-0",
+              "nodeId": "a55KQ",
               "size": [
                 192,
                 114.22
               ],
-              "htmlHash": "a790c6312ed56c7f"
+              "htmlHash": "ba0fe191e6b08d52"
             }
           ]
         },
@@ -3983,26 +3983,26 @@
           "opened": "click",
           "nodes": 20,
           "approximated": 0,
-          "bound": 89,
+          "bound": 90,
           "bindable": 90,
           "parts": [
             {
               "part": "main",
-              "nodeId": "48ON-0",
+              "nodeId": "a55LI",
               "size": [
                 159.39,
-                225.63
+                80
               ],
-              "htmlHash": "4eadee490e344e28"
+              "htmlHash": "854e4dbcd35d34ab"
             },
             {
               "part": "panel-1",
-              "nodeId": "48OV-0",
+              "nodeId": "a55LQ",
               "size": [
                 160,
                 141.63
               ],
-              "htmlHash": "cd1a67b9aa0b3187"
+              "htmlHash": "f567f13d49479b23"
             }
           ]
         }
@@ -4858,7 +4858,7 @@
         "src/usage/item.usage.mjs"
       ],
       "sourceHash": "d5d16ff8507a7428",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 8,
         "nodes": 192,
@@ -4881,12 +4881,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49PM-0",
+              "nodeId": "a55MN",
               "size": [
                 320,
                 146.16
               ],
-              "htmlHash": "1f9fd8a6b31883e8"
+              "htmlHash": "35f5533784432b71"
             }
           ]
         },
@@ -4901,12 +4901,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49QJ-0",
+              "nodeId": "a55NK",
               "size": [
                 320,
                 146.16
               ],
-              "htmlHash": "3d183a984634e105"
+              "htmlHash": "53ecbaf204ac9b7a"
             }
           ]
         },
@@ -4921,12 +4921,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49RG-0",
+              "nodeId": "a55OH",
               "size": [
                 320,
                 146.16
               ],
-              "htmlHash": "fc867848f53c15c0"
+              "htmlHash": "22d3464e468050ca"
             }
           ]
         },
@@ -4941,12 +4941,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49SD-0",
+              "nodeId": "a55PE",
               "size": [
                 320,
                 140.16
               ],
-              "htmlHash": "0e7c47ec6b73d803"
+              "htmlHash": "5c5d3b801969a0d9"
             }
           ]
         },
@@ -4961,7 +4961,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49TA-0",
+              "nodeId": "a55QB",
               "size": [
                 320,
                 126.06
@@ -4981,12 +4981,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49U7-0",
+              "nodeId": "a55R8",
               "size": [
                 320,
                 293.23
               ],
-              "htmlHash": "e728c56e772ecad6"
+              "htmlHash": "b7ea9eb34ca00b84"
             }
           ]
         },
@@ -5001,12 +5001,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49VM-0",
+              "nodeId": "a55SN",
               "size": [
                 320,
                 277.56
               ],
-              "htmlHash": "ff04fe1d02a6f3c0"
+              "htmlHash": "fa8ae916fcb93842"
             }
           ]
         },
@@ -5021,12 +5021,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "49WV-0",
+              "nodeId": "a55TW",
               "size": [
                 320,
                 146.16
               ],
-              "htmlHash": "fd42dacfd0648798"
+              "htmlHash": "eda47be0e2261765"
             }
           ]
         }
@@ -5341,14 +5341,14 @@
         "src/usage/model-picker.usage.mjs"
       ],
       "sourceHash": "fda17fa726a060a6",
-      "syncedAt": "2026-12-29",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 4,
         "nodes": 87,
         "approximated": 3,
-        "bound": 240,
+        "bound": 242,
         "bindable": 249,
-        "bindingRate": 0.964
+        "bindingRate": 0.972
       },
       "notes": [],
       "lost": [
@@ -5367,7 +5367,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52VR",
+              "nodeId": "a560B",
               "size": [
                 544,
                 84
@@ -5387,7 +5387,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52WN",
+              "nodeId": "a5617",
               "size": [
                 92.64,
                 28
@@ -5402,26 +5402,26 @@
           "opened": "story",
           "nodes": 41,
           "approximated": 2,
-          "bound": 115,
+          "bound": 116,
           "bindable": 117,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52X1",
+              "nodeId": "a561L",
               "size": [
                 127.13,
-                211.94
+                76.88
               ],
-              "htmlHash": "fc16892e4a66f4ca"
+              "htmlHash": "0444620acc34530d"
             },
             {
               "part": "panel-1",
-              "nodeId": "a52XB",
+              "nodeId": "a561V",
               "size": [
                 288,
                 266
               ],
-              "htmlHash": "0667f3c3821377a9"
+              "htmlHash": "b59f6b868a28e667"
             }
           ]
         },
@@ -5431,26 +5431,26 @@
           "opened": "click",
           "nodes": 28,
           "approximated": 0,
-          "bound": 86,
+          "bound": 87,
           "bindable": 88,
           "parts": [
             {
               "part": "main",
-              "nodeId": "a52YQ",
+              "nodeId": "a563A",
               "size": [
                 133.16,
-                272.94
+                76.88
               ],
-              "htmlHash": "8f09291bbecb61c9"
+              "htmlHash": "69c4db5afc4fdb8f"
             },
             {
               "part": "panel-1",
-              "nodeId": "a52Z0",
+              "nodeId": "a563K",
               "size": [
                 240,
                 192
               ],
-              "htmlHash": "190029b9a3a48d96"
+              "htmlHash": "7ccc1183b0538185"
             }
           ]
         }
@@ -5805,14 +5805,14 @@
         "src/usage/popover.usage.mjs"
       ],
       "sourceHash": "874c0c8eb11c7534",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 3,
         "nodes": 51,
         "approximated": 1,
-        "bound": 233,
+        "bound": 235,
         "bindable": 243,
-        "bindingRate": 0.959
+        "bindingRate": 0.967
       },
       "notes": [],
       "lost": [
@@ -5825,21 +5825,21 @@
           "opened": "click",
           "nodes": 16,
           "approximated": 0,
-          "bound": 67,
+          "bound": 68,
           "bindable": 71,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AH5-0",
+              "nodeId": "a564Q",
               "size": [
                 161.14,
-                223.91
+                80
               ],
-              "htmlHash": "5bc62dc4100f9b40"
+              "htmlHash": "84cd99fca7109c27"
             },
             {
               "part": "panel-1",
-              "nodeId": "4AHD-0",
+              "nodeId": "a564Y",
               "size": [
                 288,
                 139.91
@@ -5854,21 +5854,21 @@
           "opened": "click",
           "nodes": 20,
           "approximated": 0,
-          "bound": 82,
+          "bound": 83,
           "bindable": 88,
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AI1-0",
+              "nodeId": "a565N",
               "size": [
                 195.45,
-                245.31
+                80
               ],
-              "htmlHash": "e181e1c45ebdfc60"
+              "htmlHash": "1261888f79e06a3a"
             },
             {
               "part": "panel-1",
-              "nodeId": "4AI9-0",
+              "nodeId": "a565V",
               "size": [
                 288,
                 161.31
@@ -5888,7 +5888,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4AJ1-0",
+              "nodeId": "a566O",
               "size": [
                 512,
                 320
@@ -5897,7 +5897,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4AJG-0",
+              "nodeId": "a5673",
               "size": [
                 288,
                 57.72
@@ -6833,7 +6833,7 @@
         "src/usage/select.usage.mjs"
       ],
       "sourceHash": "6c8855b6390dfba8",
-      "syncedAt": "2026-10-12",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 5,
         "nodes": 125,
@@ -6858,7 +6858,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BG1-0",
+              "nodeId": "a567O",
               "size": [
                 256,
                 32
@@ -6867,7 +6867,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BGD-0",
+              "nodeId": "a5680",
               "size": [
                 256,
                 210.03
@@ -6887,7 +6887,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BHE-0",
+              "nodeId": "a5691",
               "size": [
                 256,
                 32
@@ -6896,7 +6896,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BHQ-0",
+              "nodeId": "a569D",
               "size": [
                 256,
                 210.03
@@ -6916,7 +6916,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BIU-0",
+              "nodeId": "a56AH",
               "size": [
                 256,
                 51.59
@@ -6925,7 +6925,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BJ8-0",
+              "nodeId": "a56AV",
               "size": [
                 256,
                 210.03
@@ -6945,7 +6945,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BK9-0",
+              "nodeId": "a56BW",
               "size": [
                 256,
                 28
@@ -6954,7 +6954,7 @@
             },
             {
               "part": "panel-1",
-              "nodeId": "4BKL-0",
+              "nodeId": "a56C8",
               "size": [
                 256,
                 210.03
@@ -6974,7 +6974,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "4BLJ-0",
+              "nodeId": "a56D6",
               "size": [
                 256,
                 32
@@ -9045,8 +9045,8 @@
         "src/stories/patterns/AiSidePanel.stories.tsx",
         "src/usage/ai-side-panel.usage.mjs"
       ],
-      "sourceHash": "c9fd6248ae2646f6",
-      "syncedAt": "2026-12-29",
+      "sourceHash": "bd016a814ab0dbd3",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 3,
         "nodes": 123,
@@ -9071,7 +9071,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a520M",
+              "nodeId": "a55DZ",
               "size": [
                 384,
                 560
@@ -9091,7 +9091,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a522T",
+              "nodeId": "a55G6",
               "size": [
                 384,
                 560
@@ -9111,7 +9111,7 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "a524S",
+              "nodeId": "a55I5",
               "size": [
                 384,
                 560
@@ -10602,7 +10602,7 @@
         "src/usage/mail-shell.usage.mjs"
       ],
       "sourceHash": "1fb5da7552c0fe4a",
-      "syncedAt": "2026-10-20",
+      "syncedAt": "2026-12-31",
       "counts": {
         "stories": 1,
         "nodes": 74,
@@ -10627,12 +10627,12 @@
           "parts": [
             {
               "part": "main",
-              "nodeId": "504I-0",
+              "nodeId": "a55US",
               "size": [
                 1232,
                 560
               ],
-              "htmlHash": "86f61aa552a48cce"
+              "htmlHash": "658d01635c0fbc98"
             }
           ]
         }

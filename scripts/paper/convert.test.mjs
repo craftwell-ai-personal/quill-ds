@@ -322,6 +322,12 @@ test('a button: text inside a flex box becomes its own layer beside the icon; th
   assert.match(html, /<span style="[^"]*font-weight:var\(--font-weight-medium\)[^"]*color:var\(--color-primary-foreground\);white-space:nowrap">Send email<\/span><\/div>$/)
 })
 
+test('text cut after a number of lines stays cut, except in a flex box, where the browser ignores it', () => {
+  const clamped = (display) => serialize(convertTree(el('p', { used: { display, webkitLineClamp: '2', overflowX: 'hidden', overflowY: 'hidden' }, children: [{ text: 'A long description' }] }), TABLE).root)
+  assert.match(clamped('flow-root'), /-webkit-line-clamp:2/)
+  assert.doesNotMatch(clamped('flex'), /line-clamp/)
+})
+
 test('rich text is split into one-style runs on a baseline, keeps its space, and is counted as approximated', () => {
   const tree = el('span', { children: [el('span', { used: { display: 'inline', fontWeight: '600' }, children: [{ text: '1,500' }] }), { text: ' left' }] })
   const { root, stats } = convertTree(tree, TABLE)

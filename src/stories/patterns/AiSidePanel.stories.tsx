@@ -17,16 +17,17 @@ import { compositeOver, contrastRatio, surfaceBehind, washedTop } from '../contr
 import { expectFocusRing, tabTo } from '../focus-ring'
 
 // In the canvas the panel gives way to a window shorter than itself, keeping the wrapper's 24px margin (3rem both sides);
-// on the Docs page the window is the whole long page, so it keeps its full height.
+// on the Docs page the window is the whole long page, so it keeps its full height. The story is tagged `framed` so the
+// Figma picture check adds those 48px to its window and still captures the 560px panel.
 const fitHeight = (viewMode: string, docs: string, canvas: string) => (viewMode === 'docs' ? docs : canvas)
 
 const meta = {
   title: 'Patterns / AI / AI Side Panel',
   component: AiSidePanel,
-  tags: ['autodocs'],
+  tags: ['autodocs', 'framed'],
   // Centred by the theme wrapper in .storybook/preview.tsx, not by Storybook's own `layout: 'centered'`: that is a
   // class on the preview page, which the test runner's page does not have, so the guard tests below could not see it.
-  // The panel stays the wrapper's only element, which is what Paper draws and paper:check screenshots.
+  // The panel stays the wrapper's only element, which is what Paper draws and both picture checks screenshot.
   parameters: { layout: 'fullscreen', quillCentered: true, docs: { description: { component: renderUsageDocs(usage) } } },
   args: { onSubmit: fn(), onHistory: fn(), onScopeRemove: fn(), onOpenChange: fn() },
   afterEach: async ({ canvasElement, viewMode }) => {

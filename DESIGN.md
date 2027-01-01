@@ -34,8 +34,8 @@ the text between the markers; the same renderer feeds llms.txt.
 that of an exclusive, premium and trusted product agency that sells apps — warm, unhurried and quietly confident.
 
 Source of truth for all token values: `src/tokens/quill.tokens.mjs` — edit
-there, then `npm run build:tokens` regenerates the CSS token blocks and the
-generated exports.
+there, then `npm run build:tokens` regenerates the CSS token blocks, the Figma
+token JSON, and the generated exports.
 
 ---
 
@@ -141,6 +141,10 @@ A role at a fixed opacity. These are the only opacity forms the system uses on p
 - `hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]` — The secondary button under the pointer: 5% ink over its fill. Built into the primitive. **Never:** A wash on anything else; the general hover wash is `muted` or `accent`.
 - `focus-visible:border-destructive/40` — The border of a focused destructive button, with its `ring-destructive/20` ring. **Never:** A fill or text; the invalid-field border is full `destructive`.
 - `[a]:hover:bg-secondary/80` — A secondary badge, rendered as a link, under the pointer. Built into the primitive. **Never:** A resting fill.
+- `border-destructive/30` — The outline of an attachment that failed to upload. Built into the primitive. **Never:** The edge of an invalid field, which is full `destructive`.
+- `bg-[color-mix(in_oklab,var(--input)_10%,var(--muted))]` — The empty part of a slider or progress track: 10% `input` over `muted`. Built into the primitives. **Never:** A well or a card fill. Those stay plain `muted`.
+- `text-foreground/75` — The label of a tab that is not selected. Built into the primitive. **Never:** Secondary copy. That is `muted-foreground`.
+- `bg-[color-mix(in_oklab,var(--input)_15%,var(--muted))]` — The empty part of the usage meter, as a bar or a ring: 15% `input` over `muted`. Built into the primitive. **Never:** A slider or progress track, which mixes 10%.
 
 #### Two rules the names hide
 - **Hover has two names and one colour.** Items in a list or menu highlight with `accent`; standalone controls (buttons, toggles) and table rows wash with `muted`.

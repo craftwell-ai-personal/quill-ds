@@ -589,6 +589,8 @@ function textStyles(used, classes, context) {
     'font-variant-numeric': used.fontVariantNumeric,
   }
   if (used.textOverflow === 'ellipsis' && used.overflowX !== 'visible') { style.overflow = 'hidden'; style['text-overflow'] = 'ellipsis' }
+  // `line-clamp-2`: cut after so many lines. A flex box ignores the clamp in the browser, so it is not passed on there.
+  if (/^\d+$/.test(used.webkitLineClamp ?? '') && !isFlex(used.display)) Object.assign(style, { display: '-webkit-box', '-webkit-box-orient': 'vertical', '-webkit-line-clamp': used.webkitLineClamp, overflow: 'hidden' })
   return style
 }
 
@@ -1188,7 +1190,7 @@ const USED = ['display', 'order', 'position', 'visibility', 'flexDirection', 'fl
   'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft', 'overflowX', 'overflowY', 'backgroundColor', 'backgroundImage', 'backgroundSize', 'backgroundPosition', 'backgroundRepeat', 'backgroundClip',
   'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth', 'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
   'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius', 'boxShadow', 'opacity', 'outlineStyle', 'outlineWidth', 'outlineColor', 'outlineOffset',
-  'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color', 'textAlign', 'whiteSpace', 'textTransform', 'textDecorationLine', 'textOverflow', 'fontVariationSettings', 'fontVariantNumeric',
+  'fontFamily', 'fontSize', 'fontWeight', 'fontStyle', 'lineHeight', 'letterSpacing', 'color', 'textAlign', 'whiteSpace', 'textTransform', 'textDecorationLine', 'textOverflow', 'webkitLineClamp', 'fontVariationSettings', 'fontVariantNumeric',
   'verticalAlign', 'transform', 'zIndex', 'clipPath', 'maskImage', 'filter', 'backdropFilter', 'objectFit', 'rotate', 'scale', 'translate', 'aspectRatio']
 const SPEC = { width: 'width', height: 'height', minWidth: 'min-width', maxWidth: 'max-width', minHeight: 'min-height', maxHeight: 'max-height', flexBasis: 'flex-basis', marginTop: 'margin-top', marginRight: 'margin-right', marginBottom: 'margin-bottom', marginLeft: 'margin-left', top: 'top', right: 'right', bottom: 'bottom', left: 'left' }
 
@@ -1650,6 +1652,13 @@ export async function captureStory(page, storyId, { base = STORYBOOK, screenshot
     await openStory(page, storyId, base)
     opened = 'crashed'
   }
+  // Storybook's frame grows under a story to make room for an open menu (.storybook/use-overlay-space.ts), by an amount
+  // that depends on when it is read. Paper draws the panel beside its trigger, so the frame keeps its own margin.
+  const margin = await page.evaluate(() => { const frame = document.querySelector('#storybook-root > div'); return frame && getComputedStyle(frame).paddingTop })
+  if (margin) {
+    await page.addStyleTag({ content: `#storybook-root > div { padding-bottom: ${margin} !important; }` })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  }
   const { roots, images, unread } = await page.evaluate(captureInPage, { usedProperties: USED, specProperties: SPEC, panelSelector: PANELS, breakMark: BREAK, maxImageBytes: MAX_IMAGE_BYTES, unwrap: staged })
   if (!roots.length) throw new Error(`${storyId}: the story rendered nothing visible`)
   for (const root of roots) root.tree = inVisualOrder(root.tree)
@@ -1678,7 +1687,12 @@ export async function captureStory(page, storyId, { base = STORYBOOK, screenshot
     // A centred story sits on a fraction of a pixel, which smears every edge by one device pixel against
     // Paper's export. Slide each root onto the pixel grid (a paint-only move: layout is already captured).
     await page.evaluate(() => { for (const target of document.querySelectorAll('[data-paper-root]')) { const box = target.getBoundingClientRect(); target.style.translate = `${Math.round(box.x) - box.x}px ${Math.round(box.y) - box.y}px` } })
-    for (const root of roots) root.png = await page.locator(`[data-paper-root="${root.part}"]`).screenshot({ type: 'png' })
+    for (const root of roots) {
+      // An open panel floats over its trigger here; Paper draws them side by side. So the panels are see-through while
+      // the piece itself is photographed. See-through, not hidden: a menu closes when its trigger or its focus goes.
+      await page.evaluate((opacity) => { for (const panel of document.querySelectorAll('[data-paper-root]:not([data-paper-root="main"])')) panel.style.opacity = opacity }, root.part === 'main' && roots.length > 1 ? '0' : '')
+      root.png = await page.locator(`[data-paper-root="${root.part}"]`).screenshot({ type: 'png' })
+    }
   }
   return { roots, images, opened, crash }
 }

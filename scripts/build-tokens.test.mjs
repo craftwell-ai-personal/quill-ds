@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { transform } from 'lightningcss'
 import { readFileSync } from 'node:fs'
-import { renderCss, injectMarkers, cssVarName, registryBlock, registryPayload, renderManager, darkVariant, MODES, renderAiUtilities, AI_UTILITIES, AI_RULES, FORCED_COLORS_RULES, renderForcedColors, stockRedirects, TAILWIND_STEPS } from './build-tokens.mjs'
+import { renderCss, injectMarkers, cssVarName, registryBlock, registryPayload, renderManager, renderDtcg, darkVariant, MODES, renderAiUtilities, AI_UTILITIES, AI_RULES, FORCED_COLORS_RULES, renderForcedColors, stockRedirects, TAILWIND_STEPS } from './build-tokens.mjs'
 import { tokens } from '../src/tokens/quill.tokens.mjs'
 import { renderPrinciples } from '../src/usage/foundations.mjs'
 
@@ -256,7 +256,7 @@ test('a leading or tracking role never reuses one of Tailwind\'s own names', () 
 test('the sanctioned tints are declared in the token source, each cut from a real colour', () => {
   // Which opacities the system uses on purpose is a design decision, so it lives in the
   // token source; src/usage/roles.mjs says what each is for.
-  assert.equal(tokens.tints.length, 20)
+  assert.equal(tokens.tints.length, 24)
   const colours = new Set()
   const walk = (o, path) => { for (const [k, v] of Object.entries(o)) { if (v && 'light' in v && 'dark' in v) colours.add(cssVarName([...path, k]).slice(2)); else if (v && typeof v === 'object') walk(v, [...path, k]) } }
   walk(tokens.color, [])
@@ -566,4 +566,104 @@ test("the icon steps are Mantis's icon scale, name for name", () => {
   // written out here: change both systems together.
   const px = Object.fromEntries(Object.entries(tokens.size.icon).map(([k, v]) => [k, parseFloat(v) * 16]))
   assert.deepEqual(px, { 'icon-3xs': 8, 'icon-2xs': 10, 'icon-xs': 12, 'icon-sm': 14, 'icon-md': 16, 'icon-lg': 18, 'icon-xl': 20, 'icon-2xl': 24, 'icon-3xl': 28 })
+})
+
+test('DTCG color tokens carry all four Figma modes', () => {
+  const d = renderDtcg(tokens)
+  const paper = d.Primitives.color.paper.base
+  assert.equal(paper.$extensions['com.figma'].modes['Classic Light'], '#FFFFFF')
+  assert.equal(paper.$extensions['com.figma'].modes['Classic Dark'], '#000000')
+})
+
+test('DTCG Primitives.font entries have fontFamily type and correct value', () => {
+  const d = renderDtcg(tokens)
+  assert.equal(d.Primitives.font.sans.$type, 'fontFamily')
+  assert.equal(d.Primitives.font.sans.$value, tokens.font.sans)
+  assert.equal(d.Primitives.font.display.$type, 'fontFamily')
+  assert.equal(d.Primitives.font.display.$value, tokens.font.display)
+  assert.equal(d.Primitives.font.heading.$type, 'fontFamily')
+  assert.equal(d.Primitives.font.mono.$type, 'fontFamily')
+})
+
+test('DTCG export types + modes + Figma-friendly grouping', () => {
+  const d = renderDtcg(tokens)
+  const paper = d.Primitives.color.paper.base
+  assert.equal(paper.$type, 'color')
+  assert.equal(paper.$extensions['com.figma'].modes.Light, '#F5EDDD')
+  assert.equal(paper.$extensions['com.figma'].modes.Dark, '#20180E')
+  assert.equal(d.Primitives.radius.lg.$type, 'dimension')
+  assert.equal(d.Primitives.elevation.pop.$type, 'shadow')
+  // motion is explicitly non-variable
+  assert.equal(d.Primitives.motion.dur.$type, 'other')
+  // semantic aliases must resolve to real $type-bearing leaves in the document
+  const resolveAlias = (val) => {
+    const match = val.match(/^\{(.+)\}$/)
+    assert.ok(match, `$value '${val}' is not a DTCG alias reference`)
+    return match[1].split('.').reduce((node, seg) => {
+      assert.ok(node && typeof node === 'object', `path segment '${seg}' not found in document`)
+      return node[seg]
+    }, d)
+  }
+  // spot-check: text-accent-color must resolve to Primitives.color.pigment.moss.deep
+  const accentAlias = d.Theme.semantic['text-accent-color']
+  assert.equal(accentAlias.$value, '{Primitives.color.pigment.moss.deep}')
+  const accentLeaf = resolveAlias(accentAlias.$value)
+  assert.equal(accentLeaf.$type, 'color', `text-accent-color alias did not resolve to a color leaf`)
+  // iterate every Theme.*.*  alias and assert it resolves to a leaf with $type
+  for (const [bucket, entries] of Object.entries(d.Theme)) {
+    for (const [tokenName, tokenObj] of Object.entries(entries)) {
+      const leaf = resolveAlias(tokenObj.$value)
+      assert.ok(
+        leaf && typeof leaf.$type === 'string',
+        `Theme.${bucket}['${tokenName}'] alias '${tokenObj.$value}' does not resolve to a leaf with $type`,
+      )
+    }
+  }
+})
+
+test('the sanctioned tints are declared in the token source and exported for Figma', () => {
+  // They lived in a table inside the Figma sync snippet: a design decision (which
+  // opacities the system uses on purpose) that the token source knew nothing about.
+  assert.equal(tokens.tints.length, 24)
+  const d = renderDtcg(tokens)
+  assert.equal(d.Tints.length, tokens.tints.length)
+  assert.deepEqual(d.Tints.find((t) => t.name === 'tint/ring/50'), { name: 'tint/ring/50', base: 'semantic/ring', alpha: 0.5, cssVar: '--ring', text: false })
+  const names = new Set()
+  const collect = (o) => { for (const v of Object.values(o)) { if (!v || typeof v !== 'object') continue; const f = v.$extensions?.['com.figma']; if (f?.name) names.add(f.name); else collect(v) } }
+  collect(d.Primitives); collect(d.Theme)
+  for (const t of d.Tints) {
+    assert.match(t.name, /^tint\/[a-z0-9-]+\/\d+$/)
+    assert.ok(names.has(t.base), `${t.name}: base '${t.base}' is not a variable the export produces`)
+    assert.ok(t.alpha > 0 && t.alpha < 1)
+    assert.match(t.cssVar, /^--[a-z0-9-]+$/)
+  }
+  const byName = Object.fromEntries(d.Tints.map((t) => [t.name, t]))
+  assert.deepEqual(byName['tint/destructive/10'], { name: 'tint/destructive/10', base: 'semantic/destructive', alpha: 0.1, cssVar: '--destructive', text: false })
+  assert.equal(byName['tint/moss/20'].base, 'color/moss')
+  assert.equal(byName['tint/sidebar-foreground/70'].text, true) // a text tint gets text scopes in Figma
+})
+
+test('the Figma export carries line heights and tracking as plain numbers', () => {
+  const d = renderDtcg(tokens)
+  assert.equal(d.Primitives.lineHeight.sm.$type, 'number')
+  assert.ok(Math.abs(d.Primitives.lineHeight.sm.$value - 1.25 / 0.875) < 1e-6)
+  assert.equal(d.Primitives.lineHeight['5xl'].$value, 1)
+  assert.equal(d.Primitives.lineHeight['2xs'], undefined)
+  assert.equal(d.Primitives.leading.reading.$value, 1.7)
+  // Figma takes letter spacing as a percentage of the font size: -0.03em is -3.
+  assert.equal(d.Primitives.tracking.display.$value, -3)
+  assert.equal(d.Primitives.tracking.eyebrow.$value, 15)
+})
+
+test('every token group reaches the Figma export, so a new one cannot be forgotten', () => {
+  // The four groups added while Figma was retired (size, opacity, layer, duration) had no
+  // Figma side at all. A group added later must be exported or listed here with its reason.
+  const EXPORTED = { font: 'font', color: 'color', radius: 'radius', spacing: 'spacing', borderWidth: 'borderWidth', size: 'size', text: 'type', textLeading: 'lineHeight', leading: 'leading', tracking: 'tracking', shadow: 'elevation', motion: 'motion', opacity: 'opacity', layer: 'layer', fraunces: 'fraunces' }
+  const ELSEWHERE = { radiusBase: 'the base radius the radius scale is cut from', duration: 'names for motion keys', accents: 'switched at runtime; the export pins the default', semantic: 'Theme.semantic', status: 'Theme.semantic', tints: 'Tints', retired: 'Deprecated' }
+  assert.deepEqual(Object.keys(tokens).filter((k) => !(k in EXPORTED) && !(k in ELSEWHERE)), [])
+  const d = renderDtcg(tokens)
+  for (const [source, target] of Object.entries(EXPORTED)) assert.ok(Object.keys(d.Primitives[target]).length > 0, `${source} exports nothing`)
+  assert.equal(Object.keys(d.Primitives.size).length, Object.keys(tokens.size.width).length + Object.keys(tokens.size.height).length + Object.keys(tokens.size.icon).length)
+  assert.deepEqual(d.Primitives.opacity.disabled.$value, 50)
+  assert.equal(d.Primitives.size['icon-md'].$extensions['com.figma'].name, 'size/icon-md')
 })

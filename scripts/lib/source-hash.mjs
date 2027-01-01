@@ -1,6 +1,6 @@
-// Content hashes that say whether code has moved since Paper last drew it.
+// Content hashes that say whether code has moved since Paper or Figma last drew it.
 // Comments and whitespace are ignored, so a JSDoc-only change does not read as drift.
-// The digests must stay byte-identical: paper/sync-state.json stores them.
+// The digests must stay byte-identical: paper/sync-state.json and figma/sync-state.json store them.
 
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
