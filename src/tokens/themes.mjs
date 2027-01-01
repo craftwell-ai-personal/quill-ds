@@ -33,6 +33,11 @@ export const DEFAULT_MODE = {
 
 export const ALL_MODES = [DEFAULT_MODE, ...MODES]
 
+// The theme components are SHOWN in: Storybook's stories and the Paper file. An app
+// still gets DEFAULT_MODE. Change it here and both follow: Storybook at once, Paper on
+// its next sync, which then redraws every piece.
+export const SHOWCASE_MODE = ALL_MODES.find((mode) => mode.key === 'classicLight')
+
 // The accent that ships unset: `--accent-pigment` at :root and the Figma DTCG
 // pin both resolve to this pigment. Single source of truth so downstream docs,
 // drift checks and preview defaults read it rather than restating it.

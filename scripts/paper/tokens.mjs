@@ -21,8 +21,9 @@
  *     `--tracking-label`) already has its namespaced name in the theme
  * - Font weights are not Quill tokens. The three the shipped theme loads Raleway in
  *   (400, 500, 600) are pushed as `--font-weight-*` so type can bind a weight, as Mantis does.
- * - Values are Dawn's. Paper tokens hold one value each, so the four other themes'
- *   prefixed copies (`--dk-*`, `--cl-*`, `--cd-*`, `--int-*`) are not pushed.
+ * - Values are the showcase theme's (SHOWCASE_MODE, Classic Light). Paper tokens hold one
+ *   value each, so the other themes are not pushed, nor the prefixed copies the theme
+ *   keeps them in (`--dk-*`, `--cl-*`, `--cd-*`, `--int-*`).
  * - Aliases stay aliases (`--color-card: var(--color-paper-warm)`): Paper follows them.
  * - Sizes go in as px (the theme writes rem), line heights as plain ratios.
  * - A font token holds one family name. Paper accepts a CSS fallback stack as a value and
@@ -33,7 +34,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tokens as source } from '../../src/tokens/quill.tokens.mjs'
-import { MODES } from '../../src/tokens/themes.mjs'
+import { DEFAULT_MODE, MODES, SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { parseColor, sameColor } from './color.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -49,15 +50,24 @@ const blockAfter = (css, opener) => {
   return css.slice(css.indexOf('{', start) + 1, css.indexOf('\n}', start))
 }
 
-/** The custom properties an app gets in Dawn: the `@theme` block, then `:root` (which wins a duplicate). */
-export function themeDeclarations(css) {
+/**
+ * The custom properties an app gets in one theme: the `@theme` block, then `:root` (which wins a duplicate and is
+ * Dawn), then the theme's own `[data-theme]` block. That block says `--paper: var(--cl-paper)`, and the prefixed
+ * copy is not a token anywhere else, so it is read through to its value.
+ */
+export function themeDeclarations(css, mode = DEFAULT_MODE) {
   const theme = declarations(blockAfter(css, '@theme inline'))
   const rootBlock = declarations(blockAfter(css, '\n:root'))
-  const modePrefixes = MODES.map((mode) => `--${mode.prefix}-`)
+  const own = mode.key === DEFAULT_MODE.key ? [] : declarations(blockAfter(css, `\n[data-theme="${mode.attr}"]`))
+  if (mode.key !== DEFAULT_MODE.key && !own.length) throw new Error(`the shipped theme has no [data-theme="${mode.attr}"] block`)
+  const modePrefixes = MODES.map((other) => `--${other.prefix}-`)
+  const isCopy = (name) => modePrefixes.some((prefix) => name.startsWith(prefix))
+  const copies = new Map([...theme, ...rootBlock].filter(([name]) => isCopy(name)))
   const merged = new Map()
-  for (const [name, value] of [...theme, ...rootBlock]) {
-    if (modePrefixes.some((prefix) => name.startsWith(prefix))) continue
-    merged.set(name, value)
+  for (const [name, value] of [...theme, ...rootBlock, ...own]) {
+    if (isCopy(name)) continue
+    const copy = aliasTarget(value)
+    merged.set(name, copy && copies.has(copy) ? copies.get(copy) : value)
   }
   return merged
 }
@@ -200,9 +210,9 @@ export function orderTokens(tokens) {
   })
 }
 
-/** The whole mapping for the checked-in theme. */
-export function quillPaperTokens(css = readFileSync(THEME_PATH, 'utf8')) {
-  const values = themeDeclarations(css)
+/** The whole mapping for the checked-in theme file, in the theme Paper shows. */
+export function quillPaperTokens(css = readFileSync(THEME_PATH, 'utf8'), mode = SHOWCASE_MODE) {
+  const values = themeDeclarations(css, mode)
   const mapped = mapTokens(values, { weights: loadedWeights(css) })
   const utilities = themeUtilities(css).map((name) => ({ name, reason: 'a CSS utility (gradient, glow or animation rule), not a value; its rendered result is written per node' }))
   return { ...mapped, skipped: [...mapped.skipped, ...utilities] }

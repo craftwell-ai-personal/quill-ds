@@ -5,6 +5,7 @@
  * what Paper has that Quill does not. It only deletes with `prune`.
  * The mapping (names, values, types, what cannot be represented) lives in ./tokens.mjs.
  */
+import { SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { tokensHash } from '../lib/source-hash.mjs'
 import { today } from './file.mjs'
 import { payloadHash, planTokenSync, quillPaperTokens, resolveValue } from './tokens.mjs'
@@ -34,7 +35,7 @@ export async function syncTokens(file, { prune = false, dryRun = false, log = co
   if (plan.retype.length && !prune) log(`  wrong type (a token cannot change type in place; --prune recreates them): ${plan.retype.map((token) => token.name).join(', ')}`)
   const byType = {}
   for (const token of tokens) byType[token.type] = (byType[token.type] ?? 0) + 1
-  const record = { count: tokens.length, byType, payloadHash: payloadHash(tokens), sourceHash: tokensHash(), theme: 'light', notRepresentable: skipped.length, syncedAt: today() }
+  const record = { count: tokens.length, byType, payloadHash: payloadHash(tokens), sourceHash: tokensHash(), theme: SHOWCASE_MODE.attr, notRepresentable: skipped.length, syncedAt: today() }
   if (dryRun || !changed) return { record, plan, skipped, changed, clean: !changed, failures: [] }
 
   const failures = []

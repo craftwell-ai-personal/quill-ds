@@ -21,6 +21,7 @@
  * The pure half (everything but `captureStory`) runs without a browser and is unit-tested.
  */
 import { createRequire } from 'node:module'
+import { SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { formatColor, mapColors, parseColor, sameColor } from './color.mjs'
 import { quillPaperTokens, resolveTokens } from './tokens.mjs'
 import { isMain } from '../lib/is-main.mjs'
@@ -1553,14 +1554,14 @@ const renderPhase = () => window.__STORYBOOK_PREVIEW__?.currentRender?.phase ?? 
 const ENDED = ['completed', 'finished', 'errored', 'aborted']
 
 /**
- * Open a story the way paper:check compares it (Dawn, motion frozen, fonts loaded) and leave the page on
+ * Open a story the way paper:check compares it (in the showcase theme, motion frozen, fonts loaded) and leave the page on
  * its END state: a story with a play function (one that types, clicks or opens something) is read only after
  * the play has finished. A story that ends in an error (a failed render, a play function that threw) is a
  * failure: it throws rather than have its error screen drawn into Paper.
  */
 export async function openStory(page, storyId, base = STORYBOOK) {
   await page.setViewportSize({ width: 1280, height: 900 })
-  await page.goto(`${base}/iframe.html?viewMode=story&id=${storyId}&globals=theme:light`, { waitUntil: 'domcontentloaded' })
+  await page.goto(`${base}/iframe.html?viewMode=story&id=${storyId}&globals=theme:${SHOWCASE_MODE.attr}`, { waitUntil: 'domcontentloaded' })
   // either the story drew something or Storybook put up its error screen
   await page.waitForFunction(() => document.querySelector('#storybook-root')?.children.length > 0 || document.body.classList.contains('sb-show-errordisplay') || document.body.classList.contains('sb-show-nopreview'), null, { timeout: 60000 })
   // the play function runs after the first render; a long one (a dozen keystrokes and waits) takes a few seconds

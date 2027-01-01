@@ -6,7 +6,7 @@ import { Toaster } from '../src/components/ui/sonner'
 import { useRef } from 'react'
 import { useOverlaySpace } from './use-overlay-space'
 import { tokens } from '../src/tokens/quill.tokens.mjs'
-import { ALL_MODES, DEFAULT_MODE, DEFAULT_ACCENT } from '../src/tokens/themes.mjs'
+import { ALL_MODES, DEFAULT_MODE, DEFAULT_ACCENT, SHOWCASE_MODE } from '../src/tokens/themes.mjs'
 
 // data-theme attribute value → preview canvas ground (the paper token per theme).
 // Derived, not typed: this map, the toolbar items and the ThemeProvider list below
@@ -17,10 +17,10 @@ const THEME_BG: Record<string, string> = Object.fromEntries(
   ALL_MODES.map((m) => [m.attr, tokens.color.paper.base[m.key as keyof typeof tokens.color.paper.base]]),
 )
 
-// Stories open in Classic Light. Storybook's own frame and docs pages stay Dawn (manager.ts, quill-theme.ts,
-// preview-head.html). An app still gets Dawn, so the story tests, the Paper sync and the Figma checks each ask for
-// Dawn by name and do not follow this.
-const STORY_MODE = ALL_MODES.find((mode) => mode.key === 'classicLight')!
+// Stories open in the showcase theme (Classic Light), as Paper draws them. Storybook's own frame and docs pages stay
+// Dawn (manager.ts, quill-theme.ts, preview-head.html). An app still gets Dawn, so the story tests and the Figma
+// checks ask for Dawn by name and do not follow this.
+const STORY_MODE = SHOWCASE_MODE!
 
 const THEME_ITEMS = ALL_MODES.map((m) => ({ value: m.attr, title: m.label }))
 const THEME_VALUES = ALL_MODES.map((m) => m.attr)

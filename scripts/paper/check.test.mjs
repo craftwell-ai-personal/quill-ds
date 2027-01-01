@@ -1,12 +1,15 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { REGRESSION_PCT, REGRESSION_PX } from './png-diff.mjs'
+import { tokens as quill } from '../../src/tokens/quill.tokens.mjs'
+import { SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
+import { tokensHash } from '../lib/source-hash.mjs'
 import { acceptInto, check, compareValues, expandBorders, isOurExport, keyNodes, measured, parseTreeSummary, readStyles, renderSummary, resolveColor, stylesOf, resolveLength, verdictOf } from './check.mjs'
 import { serialize } from './convert.mjs'
 import { orderState, planPages, upsertPiece } from './file.mjs'
 import { ARTBOARD, artboardStyles, header, section } from './page.mjs'
-import { inventory, pageName, parseStoryFile, pieceLayerName, selectStories, sourceHash, statusOf, storyId, storyTitle, titleCase } from './pieces.mjs'
-import { reconcile, renderStatus } from './status.mjs'
+import { inventory, pageName, parseStoryFile, pieceLayerName, selectStories, sourceHash, statusOf, storyId, storyTitle, titleCase, tokensInStep } from './pieces.mjs'
+import { reconcile, renderStatus, status } from './status.mjs'
 import { parseArgs, piecesToSync, stubRecord } from './sync.mjs'
 import { foundationsPage } from './sync-foundations.mjs'
 import { resolveTokens } from './tokens.mjs'
@@ -255,13 +258,27 @@ test('status from files alone: declined, pending, error, stale, in step', () => 
   // sourceHash reads real files; use one that exists so the hashes are real
   for (const piece of pieces) piece.sources = ['scripts/paper/page.mjs']
   const now = sourceHash(pieces[0])
-  const state = { pieces: [{ slug: 'a', status: 'synced', sourceHash: now, syncedAt: '2026-10-07' }, { slug: 'b', status: 'synced', sourceHash: 'moved', syncedAt: '2026-10-01' }, { slug: 'd', status: 'error', error: 'the story rendered nothing visible' }] }
+  const theme = SHOWCASE_MODE.attr
+  const state = { pieces: [{ slug: 'a', status: 'synced', sourceHash: now, theme, syncedAt: '2026-10-07' }, { slug: 'b', status: 'synced', sourceHash: 'moved', theme, syncedAt: '2026-10-01' }, { slug: 'd', status: 'error', error: 'the story rendered nothing visible' }] }
   assert.deepEqual(statusOf(state, pieces).map((row) => [row.slug, row.status]), [['a', 'in step'], ['b', 'stale'], ['c', 'declined'], ['d', 'error'], ['e', 'pending']])
   const text = renderStatus({ rows: statusOf(state, pieces), tokens: 'in step', counts: { 'in step': 1, stale: 1, pending: 1, error: 1, declined: 1 } })
   assert.match(text, /^Paper file: 5 pieces · 1 in step · 1 stale · 1 pending · 1 error · 1 declined · tokens in step/)
   assert.match(text, /❖ B\s+code changed since 2026-10-01/)
   assert.match(text, /❖ C\s+nothing to draw/)
   assert.match(text, /open Paper, then {2}npm run paper:sync/)
+})
+
+test('a piece or the tokens drawn in another theme are stale, though no code moved', () => {
+  const piece = { slug: 'a', kind: 'component', name: 'A', sources: ['scripts/paper/page.mjs'], config: {} }
+  const drawn = (theme) => ({ pieces: [{ slug: 'a', status: 'synced', sourceHash: sourceHash(piece), syncedAt: '2026-10-07', ...(theme ? { theme } : {}) }], tokens: { sourceHash: tokensHash(), ...(theme ? { theme } : {}) } })
+  assert.equal(statusOf(drawn(SHOWCASE_MODE.attr), [piece])[0].status, 'in step')
+  assert.equal(tokensInStep(drawn(SHOWCASE_MODE.attr)), true)
+  // a record from before themes were recorded is Dawn
+  for (const theme of [undefined, 'light']) {
+    assert.deepEqual(statusOf(drawn(theme), [piece]).map((row) => [row.status, row.theme]), [['stale', 'light']])
+    assert.equal(tokensInStep(drawn(theme)), false)
+  }
+  assert.match(renderStatus(status(drawn('light'), [piece])), /❖ A\s+drawn in another theme \(light\)/)
 })
 
 test('a sync writes what is not in step; --only and --all override', () => {
@@ -344,7 +361,7 @@ test('the Foundations page is drawn from the tokens: every swatch is a var, ever
   assert.deepEqual(nodes.map((node) => node.name), ['Header', 'Surfaces and text', 'Roles', 'Pigments', 'AI gradient', 'Data series', 'Type', 'Spacing', 'Radius'])
   const html = nodes.map((node) => serialize(node)).join('')
   assert.match(html, /background-color:var\(--color-card\)/)
-  assert.match(html, /paper-warm · #EFE4CE/)
+  assert.match(html, new RegExp(`paper-warm · ${quill.color.paper.warm[SHOWCASE_MODE.key]}`))
   assert.match(html, /linear-gradient\(90deg, var\(--color-ai-from\), var\(--color-ai-via\) 50%, var\(--color-ai-to\)\)/)
   assert.match(html, /text-sm · Raleway 13\.6px \/ 19\.4px/)
   assert.equal(/style="[^"]*(?:margin|display:grid|display:inline)[^"]*"/.test(html), false, 'only what Paper accepts')

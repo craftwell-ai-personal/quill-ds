@@ -20,7 +20,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { blockHash } from '../lib/source-hash.mjs'
+import { DEFAULT_MODE, SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
+import { blockHash, tokensHash } from '../lib/source-hash.mjs'
 import { canonicalStory } from './png-diff.mjs'
 import { root } from './file.mjs'
 import { CONFIG, MAX_STORIES, NAMES } from './pieces.config.mjs'
@@ -118,7 +119,7 @@ export const pieceLayerName = (piece, id, part = null) => `${piece.slug} / ${id.
 
 // ------------------------------------------------------------------ which stories are design states
 
-// the docs page; Do/Don't pairs (also `minimal-do-dont`); a `Dark` story is another theme, and this file is Dawn only
+// the docs page; Do/Don't pairs (also `minimal-do-dont`); a `Dark` story is another theme, and this file shows one
 const NEVER = [/--docs$/, /do-?dont$/, /--dark$/]
 
 /**
@@ -184,7 +185,14 @@ export function statusOf(state, pieces = inventory()) {
     if (piece.config.declined) return { ...base, status: 'declined', reason: piece.config.declined }
     if (!recorded || recorded.status === 'pending') return { ...base, status: 'pending' }
     if (recorded.status === 'error') return { ...base, status: 'error', reason: recorded.error }
-    const now = sourceHash(piece)
-    return { ...base, status: recorded.sourceHash === now ? 'in step' : 'stale', syncedAt: recorded.syncedAt }
+    const moved = recorded.sourceHash !== sourceHash(piece)
+    const repainted = drawnIn(recorded) !== SHOWCASE_MODE.attr
+    return { ...base, status: moved || repainted ? 'stale' : 'in step', syncedAt: recorded.syncedAt, ...(repainted ? { theme: drawnIn(recorded) } : {}) }
   })
 }
+
+/** The theme a record was drawn in. Records from before Paper moved to Classic Light do not say: they are Dawn. */
+const drawnIn = (record) => record.theme ?? DEFAULT_MODE.attr
+
+/** Whether Paper's tokens hold what the code says, in the theme Paper shows. */
+export const tokensInStep = (state) => state.tokens?.sourceHash === tokensHash() && drawnIn(state.tokens) === SHOWCASE_MODE.attr

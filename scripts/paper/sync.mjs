@@ -4,8 +4,8 @@
  *   tokens → Foundations page → one page per piece (see ./pieces.mjs)
  *
  * By default only what needs it is written: pieces that are new, failed last time, or
- * whose code has changed since they were drawn; tokens and Foundations when the token
- * source changed. A piece that fails is recorded with its error and the run goes on.
+ * whose code has changed since they were drawn, or that were drawn in another theme than
+ * SHOWCASE_MODE; tokens and Foundations when the token source or that theme changed. A piece that fails is recorded with its error and the run goes on.
  *
  *   npm run paper:sync                        # what changed
  *   npm run paper:sync -- --all               # everything
@@ -20,12 +20,12 @@
  * at PAPER_STORYBOOK_URL). Exit code 1 when a piece failed.
  */
 import { writeFileSync } from 'node:fs'
-import { tokensHash } from '../lib/source-hash.mjs'
+import { SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { connect, PaperError } from './client.mjs'
 import { convertStory, launch, quillTokenTable, serialize } from './convert.mjs'
 import { arrangePages, digest, ensureArtboard, FOUNDATIONS, openQuillFile, readState, today, upsertPiece, publicText, removeArtboard, writeState, writeTree } from './file.mjs'
 import { ARTBOARD, artboardStyles, frame, header, section } from './page.mjs'
-import { inventory, KINDS, pageName, pieceLayerName, selectStories, sourceHash, statusOf, storyTitle, summaryOf } from './pieces.mjs'
+import { inventory, KINDS, pageName, pieceLayerName, selectStories, sourceHash, statusOf, storyTitle, summaryOf, tokensInStep } from './pieces.mjs'
 import { ensureStorybook } from './storybook.mjs'
 import { foundationsHash, syncFoundations } from './sync-foundations.mjs'
 import { syncTokens } from './sync-tokens.mjs'
@@ -108,6 +108,7 @@ async function syncPiece({ file, page, piece, pageId, previous, index, base, tok
       artboardId: artboard.id,
       sources: piece.sources,
       sourceHash: sourceHash(piece),
+      theme: SHOWCASE_MODE.attr,
       syncedAt: today(),
       counts: { stories: stories.length, nodes: total(stories, 'nodes'), approximated: total(stories, 'approximated'), bound: total(stories, 'bound'), bindable, bindingRate: bindable ? Math.round((total(stories, 'bound') / bindable) * 1000) / 1000 : 1 },
       notes,
@@ -128,7 +129,7 @@ export async function sync({ all = false, only = [], dryRun = false, prune = fal
   if (unknown.length) throw new Error(`no such piece: ${unknown.join(', ')} (names are file names: registry/blocks/<name>.tsx, src/components/ui/<name>.tsx)`)
   let state = readState()
   const queue = piecesToSync(pieces, statusOf(state, pieces), { all, only })
-  const tokensMoved = state.tokens?.sourceHash !== tokensHash()
+  const tokensMoved = !tokensInStep(state)
   const foundationsMoved = tokensMoved || state.foundations?.htmlHash !== foundationsHash()
   if (dryRun) {
     log(`would sync: ${tokensMoved || all ? 'tokens · ' : ''}${foundationsMoved || all ? 'Foundations · ' : ''}${queue.length} piece${queue.length === 1 ? '' : 's'}${queue.length ? `: ${queue.map((piece) => piece.slug).join(', ')}` : ''}`)

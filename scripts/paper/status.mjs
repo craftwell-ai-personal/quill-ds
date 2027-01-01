@@ -3,7 +3,8 @@
  * Storybook, no network: it compares paper/sync-state.json with the code on disk.
  *
  *   in step    drawn in Paper from the code as it is now
- *   stale      drawn, but its code has changed since     → npm run paper:sync
+ *   stale      drawn, but its code has changed since,
+ *              or it was drawn in another theme          → npm run paper:sync
  *   pending    never drawn                               → npm run paper:sync
  *   error      the last sync failed for it               → read the message, fix, sync again
  *   declined   has no page, with the reason
@@ -12,22 +13,21 @@
  *
  * Always exits 0: a stale piece is a to-do for whoever has Paper open, not a failure.
  */
-import { tokensHash } from '../lib/source-hash.mjs'
 import { readState, today, writeState } from './file.mjs'
-import { inventory, pageName, statusOf, storyFiles } from './pieces.mjs'
+import { inventory, pageName, statusOf, storyFiles, tokensInStep } from './pieces.mjs'
 import { isMain } from '../lib/is-main.mjs'
 
 export function status(state = readState(), pieces = inventory()) {
   const rows = statusOf(state, pieces)
   const by = (name) => rows.filter((row) => row.status === name)
-  const tokens = !state.tokens ? 'pending' : state.tokens.sourceHash === tokensHash() ? 'in step' : 'stale'
+  const tokens = !state.tokens ? 'pending' : tokensInStep(state) ? 'in step' : 'stale'
   return { rows, tokens, counts: Object.fromEntries(['in step', 'stale', 'pending', 'error', 'declined'].map((name) => [name, by(name).length])) }
 }
 
 export function renderStatus({ rows, tokens, counts }) {
   const lines = [`Paper file: ${rows.length} pieces · ${Object.entries(counts).map(([name, count]) => `${count} ${name}`).join(' · ')} · tokens ${tokens}`]
   const list = (name, describe) => { const found = rows.filter((row) => row.status === name); if (found.length) lines.push('', `${name} (${found.length})`, ...found.map((row) => `  ${row.page.padEnd(28)} ${describe(row)}`)) }
-  list('stale', (row) => `code changed since ${row.syncedAt}`)
+  list('stale', (row) => (row.theme ? `drawn in another theme (${row.theme})` : `code changed since ${row.syncedAt}`))
   list('pending', () => 'not drawn yet')
   list('error', (row) => row.reason ?? '')
   list('declined', (row) => row.reason)

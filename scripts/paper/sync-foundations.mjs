@@ -8,6 +8,7 @@
  * read from the token list, so a re-run after a token change redraws it correctly.
  * One step of `npm run paper:sync`.
  */
+import { ALL_MODES, SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { formatColor } from './color.mjs'
 import { serialize } from './convert.mjs'
 import { digest, ensureArtboard, FOUNDATIONS, today, writeTree } from './file.mjs'
@@ -63,7 +64,7 @@ export function foundationsPage(tokens = quillPaperTokens().tokens) {
   ])
 
   return [
-    header('Quill · Foundations', 'Foundations', 'Every value on this page is a Paper token pushed from Quill’s shipped theme, in Dawn (the default theme). Paper holds one value per token, so the other four themes are not here.'),
+    header('Quill · Foundations', 'Foundations', `Every value on this page is a Paper token pushed from Quill’s shipped theme, in ${SHOWCASE_MODE.label}. Paper holds one value per token, so the other ${ALL_MODES.length - 1} themes are not here.`),
     ...SWATCH_GROUPS.map(([title, names]) => section(title, [row('Swatches', names.map(swatch).filter(Boolean))])),
     section('AI gradient', [
       bar('Bar', { 'background-image': 'linear-gradient(90deg, var(--color-ai-from), var(--color-ai-via) 50%, var(--color-ai-to))' }),

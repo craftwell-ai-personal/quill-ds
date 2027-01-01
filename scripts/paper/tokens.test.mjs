@@ -1,6 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { formatColor, mapColors, parseColor, sameColor } from './color.mjs'
+import { tokens as source } from '../../src/tokens/quill.tokens.mjs'
+import { ALL_MODES, DEFAULT_MODE, SHOWCASE_MODE } from '../../src/tokens/themes.mjs'
 import { loadedWeights, mapTokens, paperName, planTokenSync, quillPaperTokens, ratio, resolveTokens, sameTokenValue, themeDeclarations } from './tokens.mjs'
 
 const CSS = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300..900&family=Raleway:wght@400;500;600&display=swap');
@@ -26,10 +28,15 @@ const CSS = `@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght
   --leading-ui: 1.5;
   --tracking-label: 0.1em;
   --dk-paper-warm: #2A2014;
+  --cl-paper-warm: #F7F7F7;
   --int-paper-warm: #171A14;
 }
 [data-theme="dark"] {
   --paper-warm: var(--dk-paper-warm);
+}
+[data-theme="classic-light"] {
+  --paper-warm: var(--cl-paper-warm);
+  --card: var(--paper-warm);
 }`
 
 test('colours parse from every spelling a browser or Paper uses', () => {
@@ -57,6 +64,26 @@ test('the theme is read in Dawn: @theme then :root, other themes\' prefixed copi
   assert.equal(values.get('--card'), 'var(--paper-warm)')
   assert.equal(values.has('--dk-paper-warm'), false)
   assert.equal(values.has('--int-paper-warm'), false)
+})
+
+test('another theme is read through its prefixed copies, and keeps its aliases and everything it does not set', () => {
+  const classicLight = ALL_MODES.find((mode) => mode.attr === 'classic-light')
+  const values = themeDeclarations(CSS, classicLight)
+  assert.equal(values.get('--paper-warm'), '#F7F7F7', 'the value, not var(--cl-paper-warm)')
+  assert.equal(values.get('--card'), 'var(--paper-warm)', 'an alias stays an alias')
+  assert.equal(values.get('--space-4'), '1rem', 'sizes come from :root')
+  assert.deepEqual([...values.keys()], [...themeDeclarations(CSS).keys()], 'same names in the same order, so only values move in Paper')
+  assert.throws(() => themeDeclarations(CSS, ALL_MODES.find((mode) => mode.attr === 'intelligent')), /no \[data-theme="intelligent"\] block/)
+})
+
+test('Paper gets the showcase theme, with the same token names Dawn has', () => {
+  const shown = quillPaperTokens().tokens
+  const dawn = quillPaperTokens(undefined, DEFAULT_MODE).tokens
+  const end = (list, name) => resolveTokens(list).find((entry) => entry.name === name).literal
+  assert.deepEqual(shown.map((token) => token.name).sort(), dawn.map((token) => token.name).sort())
+  assert.equal(end(shown, '--color-background'), source.color.paper.base[SHOWCASE_MODE.key])
+  assert.equal(end(dawn, '--color-background'), source.color.paper.base.light)
+  assert.ok(!shown.some((token) => /var\(--(dk|cl|cd|int)-/.test(String(token.value))), 'no value points at a prefixed copy Paper does not have')
 })
 
 test('names take the Tailwind namespaces; sizes become px, line heights ratios, fonts one family', () => {
