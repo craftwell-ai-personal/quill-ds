@@ -1,7 +1,8 @@
 # Theme QA — every story, with axe, under a non-default theme
 
-`npm run test-storybook` renders every story and runs axe against it — in Dawn only, because
-the preview's theme global defaults to Dawn. This harness runs the same suite with the theme
+`npm run test-storybook` renders every story and runs axe against it in Dawn only, the theme an
+app gets by default (`vitest.config.ts` asks for it; Storybook itself opens stories in Classic
+Light). This harness runs the same suite with the theme
 forced, so Dusk, Classic Light, Classic Dark and Intelligent get the same check.
 
 ```bash

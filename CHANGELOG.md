@@ -13,6 +13,16 @@ within a minute, and that release is what triggers `library-sync` into the apps;
 manual tag races the bot and can leave a tag with no release behind it. The homepage
 footer reads `package.json` directly, so the displayed version updates with the bump.
 
+## [1.33.1] — 2026-12-31
+
+### Changed
+- **Storybook shows components in Classic Light when it opens.** The sidebar, toolbar and docs pages stay in Dawn, and the theme menu in the toolbar still switches a component to any of the five themes.
+
+### Fixed
+- **The Theme Selector page in Storybook no longer freezes the browser tab.** It froze in every theme but Dawn, and sometimes in Dawn. Two property descriptions mentioned the `html` tag unquoted, and the page tried to draw it.
+
+Storybook only, apart from those two comments in `theme-selector`. Apps still get Dawn by default, and the story tests still run in Dawn.
+
 ## [1.33.0] — 2026-12-31
 
 ### Added

@@ -17,6 +17,11 @@ const THEME_BG: Record<string, string> = Object.fromEntries(
   ALL_MODES.map((m) => [m.attr, tokens.color.paper.base[m.key as keyof typeof tokens.color.paper.base]]),
 )
 
+// Stories open in Classic Light. Storybook's own frame and docs pages stay Dawn (manager.ts, quill-theme.ts,
+// preview-head.html). An app still gets Dawn, so the story tests, the Paper sync and the Figma checks each ask for
+// Dawn by name and do not follow this.
+const STORY_MODE = ALL_MODES.find((mode) => mode.key === 'classicLight')!
+
 const THEME_ITEMS = ALL_MODES.map((m) => ({ value: m.attr, title: m.label }))
 const THEME_VALUES = ALL_MODES.map((m) => m.attr)
 
@@ -29,7 +34,7 @@ const ACCENT_ITEMS = Object.keys(tokens.accents).map((a) => ({
 export const globalTypes = {
   theme: {
     name: 'Theme',
-    defaultValue: DEFAULT_MODE.attr,
+    defaultValue: STORY_MODE.attr,
     toolbar: {
       icon: 'circlehollow',
       items: THEME_ITEMS,
@@ -50,7 +55,7 @@ export const globalTypes = {
 export const CANVAS_PADDING = 24
 
 const WithTheme: Decorator = (Story, context) => {
-  const theme = context.globals['theme'] ?? DEFAULT_MODE.attr
+  const theme = context.globals['theme'] ?? STORY_MODE.attr
   const accent = context.globals['accent'] ?? DEFAULT_ACCENT
   const isFullscreen = context.parameters.layout === 'fullscreen'
   // Opt-in (parameters.quillCentered): centre the story in the window, or in its Docs preview box. Done here rather than
